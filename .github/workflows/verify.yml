@@ -25,7 +25,7 @@ jobs:
           pip install pytest sympy scipy numpy
 
       - name: Run symbolic and numerical math test suite
-        run: python -m pytest verification/test_vsv_math.py -v
+        run: python -m pytest verification/test_vsv_math.py verification/test_ppn_m00.py -v
 
       - name: Run M00/M07 nonlinear core BVP verification
         run: python verification/solve_m07_core_bvp.py

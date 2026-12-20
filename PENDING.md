@@ -11,10 +11,12 @@ Leyenda:
 
 ## 🔴 Critico / Bloqueante (Filtro arXiv / Physical Review)
 
-- [ ] **Migrar `M08` a Ruta B (metrica acustica 1PN) tras falsacion DE421** -> ver [`plans/EXEC_01_LONGITUDINAL_AND_PPN.md`](plans/EXEC_01_LONGITUDINAL_AND_PPN.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
+- [x] **Migrar `M08` a Ruta B (metrica acustica 1PN) tras falsacion DE421** (v0.6, 2026-12-20; queda abierto solo $\dot{P}_b$ de Hulse-Taylor) -> ver [`plans/EXEC_01_LONGITUDINAL_AND_PPN.md`](plans/EXEC_01_LONGITUDINAL_AND_PPN.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
   - [x] **Falsacion numerica en JAX vs. NASA JPL DE421 (10 anos, 0p):** la fuerza radial $1/r^3$ de `M08` ($\gamma=1/6$) da `9,304.80 km` de error en Mercurio (peor que Newton `3,384.93 km`), mientras GR 1PN da `0.74 km`.
-  - [ ] Reescribir `M08` adoptando Ruta B (geodesicas temporales de la metrica acustica 1PN de `M10`), eliminando el politropo $\gamma=1/6$ y cerrando la contradiccion $c_L = c/\sqrt{6}$ con `M09`.
-  - [ ] Verificar $\gamma_{\mathrm{PPN}}, \beta_{\mathrm{PPN}}$ (Cassini/LLR) y Hulse-Taylor en la formulacion Ruta B.
+  - [x] Reescrito `M08/M08_polytropic_perihelion.tex` (v0.6): teorema no-go para cierres radiales estaticos + geodesicas temporales de la metrica acustica de `M10`; eliminados $\gamma=1/6$ y $c_L = c/\sqrt{6}$. PDF compilado (6 pp).
+  - [x] Verificados $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$, perihelio $42.98''$/siglo y nueva cota Cassini del factor conforme $|\eta| < 1.15\times 10^{-5}$ (`verification/test_ppn_m00.py`, 5 passed, agregado al CI).
+  - [ ] Hulse-Taylor: calcular $\dot{P}_b$ con modo longitudinal con brecha ($m_L = 1/\xi_h$) y confirmar supresion de radiacion dipolar escalar.
+  - [ ] Derivar el flujo PG $\mathbf{v}(r) \propto r^{-1/2}$ desde `M00` (hoy viola continuidad con $\rho$ uniforme: requiere sumidero distribuido).
 - [x] **Derivar el perfil de nucleo finito sin postular Plummer a mano (`M07` + `M00`)** -> ver [`plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md`](plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md):
   - [x] Resuelta la BVP no lineal (`verification/solve_m07_core_bvp.py`, `scipy.integrate.solve_bvp`) para $\beta \in [0, 0.22]$: confirma nucleo finito regular $f(0)^2 > 0.25$ y error relativo de Plummer `2.20%` en $\beta = 0.20$.
   - [x] Verificada cola asintotica estrictamente Yukawa ($k_{\mathrm{eff}} = 1.0000$, coincidiendo con `M02`); gravedad $1/r$ requiere modo hidrodinamico/acustico sin brecha de masa ($m_g = 0$).

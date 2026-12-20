@@ -23,8 +23,9 @@
 \newtheorem{definition}[proposition]{Definition}
 \newtheorem{hypothesis}[proposition]{Hypothesis}
 
-\title{\textbf{A Polytropic Medium Correction to Emergent Newtonian Gravity:}\\
-\textbf{A Conditional Account of Mercury's Perihelion Precession in VSV}}
+\title{\textbf{Mercury's Perihelion in VSV:}\\
+\textbf{A No-Go Theorem for Static Polytropic Closures}\\
+\textbf{and the Acoustic-Metric Geodesic Route}}
 
 \author{
     Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
@@ -33,502 +34,323 @@
     \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
 }
 
-\date{Version 0.5, March 2026}
+\date{Version 0.6, December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Within the VSV program, macroscopic gravity is modeled as a pressure-transport
-phenomenon in a regularized incompressible medium. Companion paper M7 showed
-that Newtonian gravity is recovered exactly in the far field under the
-simplifying assumption of a spatially uniform background density. The present
-note explores a conditional thermodynamic extension of that framework.
+Version 0.5 of this note proposed that a polytropic stratification
+\(P_m \propto \rho_m^\gamma\) of the VSV medium near a mass, combined with the
+emergent coupling \(G \propto 1/\rho_m\) of companion paper M7, produces a
+static \(1/r^3\) correction to the Newtonian force whose Binet precession
+matches Mercury for \(\gamma = 1/6\). We show that this mechanism fails as a
+precision orbital law. We prove an algebraic no-go theorem: any static central
+\(1/r^3\) correction calibrated to the perihelion advance shifts the circular
+mean motion by \(+6\mu/(ac^2)\), with the opposite sign to the
+\(-3\mu/(ac^2)\) of the first post-Newtonian (1PN) two-body problem, so its
+mean-motion error is three times that of pure Newtonian gravity. A 10-year
+\(N\)-body integration against NASA JPL DE421 confirms the theorem
+numerically: Mercury's endpoint error is \(9{,}304.80\,\mathrm{km}\) for the
+calibrated closure, \(3{,}384.93\,\mathrm{km}\) for Newton and
+\(0.74\,\mathrm{km}\) for 1PN geodesics.
 
-We introduce a polytropic closure
-\[
-P_m \propto \rho_m^\gamma
-\]
-for the effective medium and show that, near a massive source, the associated
-pressure depression induces a weak radial stratification of the background
-density. Because the emergent gravitational coupling of M7 scales as
-\(G \propto 1/\rho_m\), this produces an effective \(1/r^3\) correction to the
-Newtonian force law.
-
-Applying Binet's orbit equation to the resulting central force, we obtain a
-conditional expression for the apsidal precession of a massive test body. By
-matching the resulting formula to the observed anomalous perihelion precession
-of Mercury, one obtains an effective identification of the adiabatic index,
-\[
-\gamma=\frac{1}{6}\approx 0.167.
-\]
-
-The result should be read as a conditional thermodynamic extension of the VSV
-framework rather than as a closed derivation from first principles. The
-polytropic equation of state, the vacuum energy-density relation, and the
-matter/light sector split are treated here as explicit hypotheses. Within those
-assumptions, the framework yields a \(1/r^3\) correction of the correct sign and
-scale to account for Mercury's anomalous precession.
-
-We also explain why this thermodynamic mechanism is intended for massive,
-slow-moving bodies and should not be applied directly to massless wave
-propagation. In the present program, light deflection is deferred to the
-kinematic acoustic-metric sector developed separately.
+We then adopt Route~B: massive bodies follow timelike geodesics of the same
+Painlev\'e--Gullstrand acoustic metric that governs light in companion paper
+M10. The perihelion advance \(6\pi\mu/(c^2 p)\), i.e.\
+\(42.98''\) per century for Mercury, and the PPN parameters
+\(\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1\) then follow with no free
+parameter. The polytropic index \(\gamma = 1/6\), the longitudinal speed
+\(c_L = c/\sqrt{6}\) and its conflict with the incompressibility of M9 are
+removed, and the separate matter and light sectors of v0.5 become one metric.
+We derive one new constraint: a density-dependent conformal factor of the
+acoustic metric is invisible to light but renormalizes \(G\) for matter,
+giving \(\gamma_{\mathrm{eff}} = 1 - 2\eta\); Cassini bounds
+\(|\eta| < 1.15 \times 10^{-5}\), so the medium must be incompressible to that
+order in the Solar System. Route~B makes no prediction beyond GR at 1PN; we
+state its open problems explicitly.
 \end{abstract}
 
 \tableofcontents
 
 \bigskip
 
-\section{Introduction}
+\section{Introduction and change log}
 
-The anomalous precession of Mercury's perihelion, approximately \(43''\) per
-century after subtraction of Newtonian perturbations, is one of the classic
-tests of relativistic gravitation. In General Relativity (GR), this anomaly is
-accounted for by the Schwarzschild geometry, yielding
+The anomalous precession of Mercury's perihelion, \(42.98'' \pm 0.04''\) per
+century after Newtonian perturbations are removed, is fixed in General
+Relativity (GR) by
 \begin{equation}
-    \Delta\theta_{\mathrm{GR}}
-    =
-    \frac{6\pi(G_0 M)^2}{h^2 c^2},
+    \Delta\varpi_{\mathrm{GR}} = \frac{6\pi\mu}{c^2 p}
+    \quad\text{per orbit}, \qquad \mu = G_0 M,\; p = a(1-e^2).
     \label{eq:precGR}
 \end{equation}
-per revolution, where \(h\) is the specific orbital angular momentum and \(c\)
-is the speed of light.
 
-In the VSV program, gravity is modeled not as curvature of empty spacetime but
-as a pressure-gradient interaction in an effective medium. Companion paper
-M7~\cite{DiazCanoM7} showed that, for a uniform background density \(\rho_0\),
-the regularized source potential yields an emergent Newtonian force law
-\[
-F=\frac{G_0 M_1 m_2}{r^2},
-\]
-with effective coupling
-\begin{equation}
-    G_0=\frac{\mathcal{K}}{\rho_0}.
-    \label{eq:G_emergent}
-\end{equation}
-
-However, the assumption of a strictly uniform background density is a
-far-field approximation. If the surrounding medium is allowed a weak
-thermodynamic response to the source pressure field, then \(\rho_m(r)\) may
-decrease slightly near the central mass. Since \(G\propto 1/\rho_m\) in the
-M7 interaction block, this suggests a radial enhancement of the effective
-gravitational coupling and hence a post-Newtonian correction to the force law.
-
-The purpose of the present note is to formalize that idea under a simple
-polytropic closure. The logic is:
+Version 0.5 of this note reproduced \eqref{eq:precGR} with a static polytropic
+closure and fixed the adiabatic index to \(\gamma = 1/6\). Version 0.6 keeps
+that derivation (Section~\ref{sec:static}) only as the object of a no-go
+theorem (Section~\ref{sec:nogo}), and replaces it with acoustic-metric
+geodesics (Section~\ref{sec:routeB}). The changes are:
 
 \begin{enumerate}[label=\arabic*.]
-    \item introduce a polytropic equation of state for the effective medium;
-    \item derive the induced density stratification near a massive source;
-    \item obtain the resulting \(1/r^3\) correction to the Newtonian force;
-    \item compute the corresponding apsidal precession using Binet's equation;
-    \item identify the value of \(\gamma\) required to match Mercury.
+    \item The static polytropic closure is falsified, both algebraically
+    (Theorem~\ref{thm:nogo}, formalized in Lean~4) and numerically against
+    DE421.
+    \item Massive bodies and light follow the same effective metric, which
+    removes the matter and light split of v0.5.
+    \item \(\gamma = 1/6\) and \(c_L = c/\sqrt{6}\) are no longer required, so
+    the tension with M9 is closed.
+    \item A new Cassini constraint on the conformal factor of the acoustic
+    metric (Proposition~\ref{prop:conformal}).
 \end{enumerate}
 
-The result is conditional. It depends on explicit thermodynamic and kinematic
-hypotheses that are not yet derived from the foundational variational sector of
-the program.
+All symbolic claims of Sections~\ref{sec:nogo} and~\ref{sec:routeB} are checked
+in \texttt{verification/test\_ppn\_m00.py}; the no-go theorem is formalized in
+\texttt{formal/VSVFormal/M08\_NoGoStatic.lean} (0 \texttt{sorry}).
 
-\section{Thermodynamics of the Superfluid Medium}
-\label{sec:thermo}
+\section{The static polytropic closure (v0.5, superseded)}
+\label{sec:static}
 
-\subsection{Polytropic equation of state}
-
-\begin{hypothesis}[Polytropic medium]
+\begin{hypothesis}[Polytropic medium, v0.5]
 \label{hyp:polytropic}
-We model the effective background medium by a polytropic equation of state
-\begin{equation}
-    P_m = \kappa \rho_m^\gamma,
-    \label{eq:eos}
-\end{equation}
-where \(\gamma>0\) is an effective adiabatic index and \(\kappa\) is a state
-constant. This closure is adopted here as a constitutive hypothesis; its
-derivation from the variational framework of companion paper
-M2~\cite{DiazCanoM2} is not attempted in the present note.
+\(P_m = \kappa\rho_m^\gamma\), with far-field pressure
+\(P_m(r) \approx \Psi_{\mathrm{vac}} - \mathcal{K}M/r\) from M7 and
+\(\Psi_{\mathrm{vac}} = \rho_0 c^2\).
 \end{hypothesis}
 
-Taking the logarithmic differential of \eqref{eq:eos} gives
+To first order the density is stratified as
+\(\rho_m(r) = \rho_0(1 - \epsilon_m/r)\), with
+\(\epsilon_m = \mathcal{K}M/(\gamma\Psi_{\mathrm{vac}}) = \mu/(\gamma c^2)\).
+Since \(G = \mathcal{K}/\rho_m\), the force on a test body is
 \begin{equation}
-    \frac{dP_m}{P_m}=\gamma\,\frac{d\rho_m}{\rho_m}.
-    \label{eq:differential_eos}
+    \mathbf{F}(r) = -\frac{\mu m}{r^2}\left(1 + \frac{\epsilon_m}{r}\right)\hat{\mathbf{r}}.
+    \label{eq:F_static}
 \end{equation}
-
-\subsection{Density stratification near a massive source}
-
-From M7, the far-field pressure profile generated by a source of mass \(M\) is
+Binet's equation
+\(u'' + (1 - \mu\epsilon_m/h^2)u = \mu/h^2\) gives the apsidal advance
+\(\Delta\varpi = \pi\mu\epsilon_m/h^2 = \pi\epsilon_m/p\) per orbit. Setting it
+equal to \eqref{eq:precGR} gives
 \begin{equation}
-    P_m(r)\approx \Psi_{\mathrm{vac}}-\frac{\mathcal{K}M}{r},
-    \label{eq:Pm}
+    \epsilon_m c^2 = 6\mu
+    \quad\Longleftrightarrow\quad
+    \gamma = \frac{1}{6},
+    \label{eq:calib}
 \end{equation}
-where \(\Psi_{\mathrm{vac}}\) is the asymptotic background pressure.
+and the longitudinal speed \(c_L^2 = dP_m/d\rho_m = \gamma c^2 = c^2/6\).
 
-Substituting \eqref{eq:Pm} into \eqref{eq:differential_eos} and integrating
-from infinity, where \(P_m\to \Psi_{\mathrm{vac}}\) and \(\rho_m\to \rho_0\),
-gives
-\begin{equation}
-    \rho_m(r)
-    =
-    \rho_0\left(\frac{P_m(r)}{\Psi_{\mathrm{vac}}}\right)^{1/\gamma}
-    =
-    \rho_0
-    \left(1-\frac{\mathcal{K}M}{\Psi_{\mathrm{vac}}\,r}\right)^{1/\gamma}.
-\end{equation}
+\section{No-go theorem for static radial closures}
+\label{sec:nogo}
 
-For planetary orbits, we assume the perturbation is weak:
-\[
-\frac{\mathcal{K}M}{\Psi_{\mathrm{vac}}\,r}\ll 1.
-\]
-Expanding to first order gives
-\begin{equation}
-    \rho_m(r)
-    \approx
-    \rho_0\left(1-\frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}\,r}\right).
-    \label{eq:rho_profile}
-\end{equation}
+The perihelion advance measures only the \emph{difference} between the radial
+and azimuthal frequencies. A precision ephemeris also tests the mean motion
+\(n\) itself, which a static central force shifts at the same order.
 
-\begin{definition}[Thermodynamic perturbation length]
-Define
-\begin{equation}
-    \epsilon_m:=\frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}},
-    \label{eq:epsilon_def}
-\end{equation}
-so that the density profile becomes
-\begin{equation}
-    \rho_m(r)=\rho_0\left(1-\frac{\epsilon_m}{r}\right).
-    \label{eq:rho_simple}
-\end{equation}
-\end{definition}
+\begin{lemma}[Circular mean motion]
+\label{lem:meanmotion}
+On a circular orbit of radius \(a\), with \(n_0^2 = \mu/a^3\):
+\begin{enumerate}[label=(\alph*)]
+    \item the static force \eqref{eq:F_static} calibrated by \eqref{eq:calib}
+    gives \(\Delta(n^2)/n_0^2 = +\epsilon_m/a = +6\mu/(ac^2)\);
+    \item the 1PN harmonic-gauge acceleration
+    \(\mathbf{a}_{1\mathrm{PN}} = \frac{\mu}{c^2 r^3}\big[(4\mu/r - v^2)\mathbf{r}
+    + 4(\mathbf{r}\cdot\mathbf{v})\mathbf{v}\big]\), evaluated at
+    \(v^2 = \mu/a\) and \(\mathbf{r}\cdot\mathbf{v} = 0\), gives
+    \(\Delta(n^2)/n_0^2 = -3\mu/(ac^2)\).
+\end{enumerate}
+\end{lemma}
 
-\begin{remark}
-The parameter \(\epsilon_m\) is not a new free constant. It is a derived
-source-dependent length scale controlling the strength of the thermodynamic
-correction in the weak-stratification regime.
-\end{remark}
+\begin{proof}
+(a) Centripetal balance \(a n^2 = (\mu/a^2)(1 + \epsilon_m/a)\).
+(b) The 1PN term is radial and outward with magnitude
+\(\mu(4\mu - \mu)/(c^2 a^3)\), so \(a n^2 = \mu/a^2 - 3\mu^2/(c^2 a^3)\).
+\end{proof}
 
-\section{Post-Newtonian Force Correction and Orbital Precession}
-\label{sec:precession}
-
-\subsection{Variable effective coupling \(G(r)\)}
-
-In the VSV interaction law, inertial mass is interpreted as displaced volume,
-\(V_d=m/\rho_m\). A body moving in a region of lower medium density therefore
-couples through a larger effective displaced volume. Substituting
-\eqref{eq:rho_simple} into \eqref{eq:G_emergent} gives
-\begin{equation}
-    G(r)
-    =
-    \frac{\mathcal{K}}{\rho_m(r)}
-    =
-    \frac{\mathcal{K}}{\rho_0\left(1-\epsilon_m/r\right)}
-    \approx
-    G_0\left(1+\frac{\epsilon_m}{r}\right),
-    \label{eq:Gr}
-\end{equation}
-to first order in \(\epsilon_m/r\).
-
-The corresponding effective force on a test body of mass \(m\) is then
-\begin{equation}
-    F(r)
-    =
-    G(r)\frac{Mm}{r^2}
-    \approx
-    \frac{G_0Mm}{r^2}
-    +
-    \frac{G_0Mm\,\epsilon_m}{r^3}.
-    \label{eq:F_precession}
-\end{equation}
-
-Thus the thermodynamic stratification induces an attractive \(1/r^3\)
-correction to the Newtonian force.
-
-\subsection{Apsidal precession from Binet's equation}
-\label{subsec:binet}
-
-Set \(u=1/r\). For the central force
-\[
-F(r)=-\frac{G_0Mm}{r^2}-\frac{G_0Mm\epsilon_m}{r^3},
-\]
-Binet's equation gives
-\begin{equation}
-    \frac{d^2u}{d\theta^2}+u
-    =
-    -\frac{F(1/u)}{m h^2 u^2}
-    =
-    \frac{G_0M}{h^2}+\frac{G_0M\epsilon_m}{h^2}u,
-    \label{eq:binet_full}
-\end{equation}
-where \(h\) is the conserved specific angular momentum. Rearranging,
-\begin{equation}
-    \frac{d^2u}{d\theta^2}
-    +
-    \left(1-\frac{G_0M\epsilon_m}{h^2}\right)u
-    =
-    \frac{G_0M}{h^2}.
-    \label{eq:binet_ode}
-\end{equation}
-
-Define
-\[
-\alpha:=\frac{G_0M\epsilon_m}{h^2}\ll 1.
-\]
-Then the radial oscillation frequency in \(\theta\) is
-\[
-\omega_r=\sqrt{1-\alpha}.
-\]
-The angular period of the radial oscillation is
-\[
-T_\theta=\frac{2\pi}{\sqrt{1-\alpha}}
-\approx 2\pi\left(1+\frac{\alpha}{2}\right).
-\]
-Hence the apsidal advance per revolution is
-\begin{equation}
-    \Delta\theta_{\mathrm{VSV}}
-    =
-    T_\theta-2\pi
-    =
-    \pi\alpha
-    =
-    \frac{\pi G_0M\epsilon_m}{h^2}.
-    \label{eq:precession_VSV}
-\end{equation}
-
-\begin{remark}
-The correct first-order result is \(\Delta\theta=\pi\alpha\), not
-\(2\pi\alpha\). This factor matters for the identification of \(\gamma\).
-\end{remark}
-
-\section{Conditional Identification of the Adiabatic Index}
-\label{sec:fixation}
-
-\begin{hypothesis}[Vacuum energy-density scale]
-\label{hyp:energy}
-We assume that the asymptotic vacuum pressure satisfies
-\begin{equation}
-    \Psi_{\mathrm{vac}}=\rho_0 c^2,
-    \label{eq:Psi_vac}
-\end{equation}
-where \(c = \sqrt{\mu_m/\rho_0}\) denotes the transverse shear wave speed of
-companion paper M9 (not the longitudinal barotropic sound speed). This relation
-is a constitutive identification linking the background pressure scale to the
-transverse propagation speed \(c\).
-\end{hypothesis}
-
-\begin{remark}[Longitudinal vs.\ transverse wave speed]
-\label{rem:soundspeed}
-For the polytropic equation of state \(P_m = \kappa \rho_m^\gamma\), the
-longitudinal barotropic sound speed is
-\[
-c_L^2 = \left.\frac{dP_m}{d\rho_m}\right|_{\rho_0}
-= \gamma \frac{\Psi_{\mathrm{vac}}}{\rho_0}
-= \gamma c^2.
-\]
-Identifying \(c_L = c\) would force \(\gamma = 1\), inconsistent with the
-Mercury matching value \(\gamma = 1/6\) derived below. Therefore, within this
-conditional closure, \(c\) must be interpreted strictly as the transverse shear
-speed of M9, while the polytropic sector carries a slower longitudinal speed
-\(c_L = c/\sqrt{6} \approx 0.408\,c\). Reconciling this compressible
-longitudinal mode with the macroscopic incompressibility constraint of M9
-remains an open problem.
-\end{remark}
-
-Using \eqref{eq:G_emergent}, we rewrite
-\[
-\mathcal{K}=G_0\rho_0.
-\]
-Substituting this and \eqref{eq:Psi_vac} into \eqref{eq:epsilon_def} gives
-\begin{equation}
-    \epsilon_m
-    =
-    \frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}}
-    =
-    \frac{G_0\rho_0 M}{\gamma\rho_0 c^2}
-    =
-    \frac{G_0M}{\gamma c^2}.
-    \label{eq:epsilon_expanded}
-\end{equation}
-
-Substituting \eqref{eq:epsilon_expanded} into \eqref{eq:precession_VSV} gives
-\begin{equation}
-    \Delta\theta_{\mathrm{VSV}}
-    =
-    \frac{\pi G_0M}{h^2}\cdot \frac{G_0M}{\gamma c^2}
-    =
-    \frac{1}{\gamma}\,
-    \frac{\pi(G_0M)^2}{h^2c^2}.
-    \label{eq:delta_theta_final}
-\end{equation}
-
-\begin{theorem}[Conditional identification of \(\gamma\)]
-\label{thm:gamma}
-If the VSV precession formula \eqref{eq:delta_theta_final} is required to match
-the standard Mercury precession value
-\eqref{eq:precGR}, then the corresponding adiabatic index must satisfy
-\begin{equation}
-    \gamma=\frac{1}{6}.
-\end{equation}
+\begin{theorem}[No-go for static radial closures]
+\label{thm:nogo}
+For \(\mu > 0\), no static central correction \(\epsilon/r^3\) can match both
+the perihelion advance \eqref{eq:precGR} and the 1PN mean motion. The
+calibrated closure \eqref{eq:calib} has a mean-motion error
+\(9\mu/(ac^2)\), three times the Newtonian error \(3\mu/(ac^2)\).
 \end{theorem}
 
 \begin{proof}
-Set \eqref{eq:delta_theta_final} equal to \eqref{eq:precGR}:
-\[
-\frac{1}{\gamma}\,
-\frac{\pi(G_0M)^2}{h^2c^2}
-=
-\frac{6\pi(G_0M)^2}{h^2c^2}.
-\]
-Canceling the common orbital factor yields
-\[
-\frac{1}{\gamma}=6,
-\]
-hence
-\[
-\gamma=\frac{1}{6}.
-\]
+Perihelion forces \(\epsilon c^2 = 6\mu\); the 1PN mean motion would require
+\(\epsilon c^2 = -3\mu\); both hold only if \(\mu = 0\). The mismatch is
+\(6\mu - (-3\mu) = 3\,(0 - (-3\mu))\). Lean~4:
+\texttt{VSV.M08.no\_static\_radial\_closure},
+\texttt{static\_mismatch\_triples\_newton},
+\texttt{polytropic\_gamma\_unique}.
 \end{proof}
 
-\begin{corollary}[Numerical value]
-The conditional identification of Theorem~\ref{thm:gamma} gives
-\[
-\gamma=\frac{1}{6}\approx 0.167.
-\]
+\begin{remark}[Numerical confirmation against DE421]
+\label{rem:de421}
+A 10-year JAX integration
+(\texttt{experiments/solar\_system/solar\_system\_benchmark\_jax.py}, fourth-order
+Yoshida, \(|\Delta E/E| = 2.2\times 10^{-12}\), zero parameters per planet)
+gives these endpoint heliocentric errors for Mercury against NASA JPL DE421:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Force law & Mercury error (km) \\
+\midrule
+Newton & 3{,}384.93 \\
+Static polytropic, \(\gamma = 1/6\) & 9{,}304.80 \\
+1PN geodesics (Route~B) & 0.74 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ratio \(9{,}304.80 / 3{,}384.93 = 2.75\) is close to the factor 3 of
+Theorem~\ref{thm:nogo}; the residual difference comes from eccentricity and
+planetary perturbations. The along-track phase drift, not the perihelion, is
+what falsifies the closure.
+\end{remark}
+
+\begin{corollary}
+Any VSV mechanism that reproduces Mercury through a velocity-independent
+central force is excluded. Velocity-dependent 1PN terms are required.
 \end{corollary}
 
-\begin{remark}
-This should not be interpreted as a first-principles derivation of the vacuum
-equation of state. It is an effective value selected by requiring the present
-conditional thermodynamic extension to reproduce Mercury's anomalous
-precession.
-\end{remark}
+\section{Route B: timelike geodesics of the acoustic metric}
+\label{sec:routeB}
 
-\subsection{Numerical consistency check for Mercury}
-
-Using Solar parameters
-\[
-M_\odot=1.989\times 10^{30}\,\mathrm{kg},
-\]
-Mercury's semi-major axis
-\[
-a=5.791\times 10^{10}\,\mathrm{m},
-\]
-eccentricity
-\[
-e=0.2056,
-\]
-and the standard relation
-\[
-h=\sqrt{G_0M_\odot a(1-e^2)},
-\]
-the conditional formula \eqref{eq:delta_theta_final} with
-\(\gamma=1/6\) reproduces the standard anomalous-precession scale at the
-level of the present model.
-
-\begin{remark}
-A detailed numerical table may be added in a later version. At the present
-stage, the important point is the algebraic matching structure rather than a
-claim of new-precision observational agreement.
-\end{remark}
-
-\begin{remark}[Interpretation of \(\epsilon_m\)]
-\label{rem:epsilon}
-With \(\gamma=1/6\), one obtains
+\begin{hypothesis}[Universal acoustic coupling]
+\label{hyp:universal}
+Localized massive excitations of the medium and transverse waves (light) see
+the same effective geometry: the Painlev\'e--Gullstrand acoustic metric of
+M10,
 \begin{equation}
-    \epsilon_m=\frac{6\,G_0M}{c^2}.
+    ds^2 = -c^2dt^2 + \delta_{ij}(dx^i - v^i dt)(dx^j - v^j dt),
+    \qquad
+    \mathbf{v} = -\sqrt{\frac{2\mu}{r}}\,\hat{\mathbf{r}},
+    \label{eq:PG}
 \end{equation}
-This defines the source-dependent length scale at which the thermodynamic
-correction becomes relevant in the present model.
+with light on null geodesics and massive bodies on timelike geodesics, i.e.\
+extremizing \(\int ds\).
+\end{hypothesis}
+
+Hypothesis~\ref{hyp:universal} is the VSV form of the weak equivalence
+principle: inertia and gravitational response of a defect come from the same
+flow. It replaces the displaced-volume coupling \(V_d = m/\rho_m\) of v0.5 at
+1PN order.
+
+\begin{proposition}[Equivalence to Schwarzschild]
+\label{prop:schw}
+The substitution \(dt = dT + \frac{v}{c^2 - v^2}\,dr\) removes the cross term
+of \eqref{eq:PG} and gives
+\(ds^2 = -c^2(1 - 2\mu/(rc^2))\,dT^2 + (1 - 2\mu/(rc^2))^{-1}dr^2 + r^2d\Omega^2\).
+\end{proposition}
+
+\begin{theorem}[Perihelion with no free parameter]
+\label{thm:perihelion}
+Under Hypothesis~\ref{hyp:universal}, bound orbits satisfy
+\begin{equation}
+    \frac{d^2u}{d\phi^2} + u = \frac{\mu}{h^2} + \frac{3\mu}{c^2}u^2,
+    \label{eq:binet_routeB}
+\end{equation}
+and the apsidal advance per orbit is \(6\pi\mu/(c^2 p)\). For Mercury this is
+\(42.98''\) per century.
+\end{theorem}
+
+\begin{proof}
+With the Killing constants \(E\) and \(h\) of Proposition~\ref{prop:schw},
+\(h^2u'^2 = E^2/c^2 - (1 - 2\mu u/c^2)(c^2 + h^2u^2)\); differentiating
+in \(\phi\) gives \eqref{eq:binet_routeB}. Linearizing about
+\(u_0 \simeq 1/p\) gives \(\omega^2 = 1 - 6\mu u_0/c^2\) and an advance
+\(2\pi(\omega^{-1} - 1) \simeq 6\pi\mu/(c^2p)\). The Mercury number uses
+\(\mu_\odot = 1.32712440018\times10^{20}\,\mathrm{m^3s^{-2}}\),
+\(a = 5.7909\times10^{10}\,\mathrm{m}\), \(e = 0.20563\) and
+\(P = 87.969\,\mathrm{d}\).
+\end{proof}
+
+\begin{proposition}[PPN parameters]
+\label{prop:ppn}
+In isotropic coordinates, \eqref{eq:PG} has
+\(g_{00} = -1 + 2U/c^2 - 2U^2/c^4\) and \(g_{ij} = (1 + 2U/c^2)\delta_{ij}\),
+with \(U = \mu/r_{\mathrm{iso}}\). Hence
+\(\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1\), which passes Cassini
+(\(|\gamma - 1| < 2.3\times10^{-5}\)) and lunar laser ranging
+(\(|\beta - 1| < 8\times10^{-5}\)). Light deflection is \(4\mu/(bc^2)\) as
+in M10.
+\end{proposition}
+
+\subsection{A new constraint: the conformal factor}
+
+The full acoustic metric of a barotropic flow (Unruh, Visser) is
+\(g_{\mu\nu} = \Omega^2(\rho)\,g^{\mathrm{PG}}_{\mu\nu}\), with \(\Omega^2\)
+proportional to \(\rho/c_s\). A conformal factor leaves null geodesics
+unchanged but adds the force \(-c^2\nabla\ln\Omega\) to timelike geodesics.
+
+\begin{proposition}[Cassini bound on medium compressibility]
+\label{prop:conformal}
+Let \(\ln\Omega = -\eta\,\mu/(rc^2)\) near a mass. Then matter sees
+\(G_m = G(1 + \eta)\) while light sees \(G\), and the inferred PPN parameter
+is
+\begin{equation}
+    \gamma_{\mathrm{eff}} = \frac{2}{1 + \eta} - 1 = 1 - 2\eta + O(\eta^2).
+\end{equation}
+Cassini requires \(|\eta| < 1.15\times10^{-5}\).
+\end{proposition}
+
+\begin{remark}
+The stratification of v0.5, \(\delta\rho/\rho = -6\mu/(rc^2)\), would give
+\(|\eta| = O(1)\) and violate Cassini by about five orders of magnitude. Route~B
+therefore requires the medium to be incompressible at 1PN in the Solar System,
+which agrees with M9 and with a gapped longitudinal mode in M00
+(\texttt{formal/VSVFormal/M00\_YukawaSeparation.lean}). This is a quantitative
+consistency condition, not a free choice.
 \end{remark}
 
-\section{Matter vs.\ Light: Separation of Regimes}
-\label{sec:nordstrom}
+\subsection{Consequences for M9, M13 and binary pulsars}
 
-\subsection{Why the thermodynamic mechanism is not applied to light}
-
-A critical issue for any non-standard gravitation model is light deflection. If
-one incorrectly applies the same scalar thermodynamic correction used for
-massive matter directly to light propagation, one generically encounters a
-mismatch in the required parameter values. In the present framework, this is
-taken as evidence that the matter and light sectors should not be governed by
-the same effective mechanism.
-
-The proposed separation is:
-
-\begin{enumerate}[label=\textbf{\arabic*.}]
-    \item \textbf{Massive bodies (\(m>0\))}: thermodynamic regime. Their motion
-    depends on displaced volume and therefore on the scalar density profile
-    \(\rho_m(r)\).
-
-    \item \textbf{Massless waves}: kinematic regime. They do not couple through
-    displaced rest volume in the same way and are therefore not assigned the
-    same buoyancy-type correction.
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{M9.} No polytrope is needed, so \(c_L\) is no longer pinned to
+    \(c/\sqrt{6}\). The incompressible limit is allowed, subject to the causal
+    window of \texttt{M00\_StabilityCausality.lean}
+    (\(\alpha = c_{L,0}^2/c^2 \le 1\) for causal propagation).
+    \item \textbf{M13.} The Gr\"uneisen window \(0 \le \beta < 3/13\) is
+    unaffected.
+    \item \textbf{Binary pulsars.} If the longitudinal mode carries a mass gap
+    \(m_L = 1/\xi_h\) at microscopic scale, its emission at orbital frequencies
+    \(\omega \ll m_L c\) is suppressed as \(e^{-r/\xi_h}\), and there is no
+    extra scalar dipole radiation in PSR B1913+16. A quantitative check of
+    \(\dot{P}_b\) is still pending (EXEC\_01).
 \end{enumerate}
 
-\begin{remark}
-Within the program, light deflection is deferred to the kinematic
-acoustic-metric sector rather than to the present thermodynamic equation of
-state. This is a structural assumption of the framework, not a theorem proved
-in the present paper.
-\end{remark}
+\section{Open problems}
+\label{sec:open}
 
-\begin{remark}[Numerical falsation against NASA JPL DE421 and Route~B resolution]
-\label{rem:de421_falsation}
-A direct 10-year $N$-body integration in JAX (\texttt{experiments/solar\_system/solar\_system\_benchmark\_jax.py})
-against NASA JPL DE421 ephemerides with zero per-planet parameters shows that
-the purely radial $1/r^3$ force \eqref{eq:F_precession} with $\gamma = 1/6$
-produces an endpoint heliocentric error of $9{,}304.80\,\mathrm{km}$ for
-Mercury (worse than pure Newtonian gravity at $3{,}384.93\,\mathrm{km}$),
-whereas standard 1PN Schwarzschild geodesics achieve $0.74\,\mathrm{km}$.
-The reason is physical: a purely central $1/r^3$ force shifts the mean orbital
-frequency by $\Delta n/n \sim 3G_0 M/(a c^2)$, inducing a large secular
-along-track phase drift, whereas 1PN metric geodesics include
-velocity-dependent terms that yield the $43''$/century perihelion advance
-without distorting the orbital period. Consequently, the static polytropic
-mechanism of this note is numerically falsified as a precision orbital law and
-is superseded within the VSV program by the 1PN acoustic-metric geodesics of
-companion paper M10 (Route~B of \texttt{plans/EXEC\_01\_LONGITUDINAL\_AND\_PPN.md}),
-which simultaneously eliminates the $c_L = c/\sqrt{6}$ tension with M09.
-\end{remark}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Continuity of the inflow.} For uniform \(\rho\),
+    \(\nabla\cdot\mathbf{v} = -\tfrac{3}{2}\sqrt{2\mu}\,r^{-3/2} \neq 0\): the
+    flux \(4\pi\rho_0 r^2|v| \propto r^{3/2}\) grows with radius. The
+    Painlev\'e--Gullstrand flow therefore needs a distributed sink, or a
+    density profile that Proposition~\ref{prop:conformal} limits to
+    \(|\eta| < 1.15\times10^{-5}\). Deriving \(\mathbf{v}(r)\) from M00 is the
+    central open problem of Route~B, shared with M10.
+    \item \textbf{\(N\)-body dynamics.} The DE421 benchmark uses the
+    Einstein--Infeld--Hoffmann equations. Flows do not add linearly
+    (\(|\mathbf{v}|^2\) enters \(g_{00}\)), so recovering EIH from superposed
+    VSV flows is an additional hypothesis.
+    \item \textbf{No new prediction at 1PN.} Route~B passes the filter by
+    reproducing GR. VSV deviations in the Solar System enter only through the
+    low-acceleration sector of M14 (\(g_{\mathrm{cut}}\)), tested in
+    \texttt{experiments/solar\_system/etno\_voyager\_test\_jax.py}.
+\end{enumerate}
 
 \section{Conclusion}
-\label{sec:conclusion}
 
-Under a polytropic closure for the effective medium, the VSV interaction model
-admits a weak radial density stratification near a massive source. Because the
-effective coupling of M7 scales as \(G\propto 1/\rho_m\), this generates a
-post-Newtonian correction of order \(1/r^3\) to the Newtonian force law.
-
-Applying Binet's equation to the corrected force yields a conditional apsidal
-precession formula,
-\[
-\Delta\theta_{\mathrm{VSV}}=\frac{\pi G_0M\epsilon_m}{h^2}.
-\]
-If this expression is required to match the standard Mercury precession value,
-then the corresponding effective adiabatic index is
-\[
-\gamma=\frac{1}{6}.
-\]
-
-The result is therefore best understood as a conditional thermodynamic
-extension of the VSV framework. Its main ingredients --- the polytropic equation
-of state, the vacuum energy-density relation, and the matter/light regime split
---- remain explicit hypotheses. Within those assumptions, the framework yields a
-post-Newtonian correction of the correct structure to account for Mercury's
-anomalous perihelion precession.
+The static polytropic closure of v0.5 reproduces Mercury's perihelion only by
+breaking the orbital mean motion, which a precision ephemeris rules out. This
+is a theorem (Theorem~\ref{thm:nogo}) and a measurement (DE421). Under the
+single hypothesis that matter and light share the acoustic metric of M10, the
+\(43''\) per century, \(\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1\) and
+the light deflection follow without free parameters, and the
+\(c_L = c/\sqrt{6}\) tension with M9 disappears. The price is an explicit
+incompressibility requirement \(|\eta| < 1.15\times10^{-5}\) and an inflow
+profile that still has to be derived from M00.
 
 \begin{thebibliography}{99}
-
-\bibitem{DiazCanoM2}
-Agustin Diaz-Cano,
-\emph{An Exclusion Floor in Incompressible Media:
-A Conditional Variational Closure in $D+1$ Sectors},
-preprint, 2026.
-
-\bibitem{DiazCanoM4}
-Agustin Diaz-Cano,
-\emph{A Diophantine Non-Resonance Ansatz for Vortex Rings:
-A Conditional Golden Phase Partition on $T^2$},
-preprint, 2026.
 
 \bibitem{DiazCanoM7}
 Agustin Diaz-Cano,
@@ -536,21 +358,53 @@ Agustin Diaz-Cano,
 Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration},
 preprint, 2026.
 
+\bibitem{DiazCanoM9}
+Agustin Diaz-Cano,
+\emph{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium:
+A Conditional Recovery of the Vacuum Maxwell Equations},
+preprint, 2026.
+
+\bibitem{DiazCanoM10}
+Agustin Diaz-Cano,
+\emph{An Effective Acoustic Metric in a Saturated Superfluid Medium:
+Conditional Recovery of Light Deflection and Frame-Dragging Kinematics},
+preprint, 2026.
+
 \bibitem{Einstein1915}
 A.~Einstein,
-\emph{Erklärung der Perihelbewegung des Merkur aus der allgemeinen
-Relativitätstheorie},
+\emph{Erkl\"arung der Perihelbewegung des Merkur aus der allgemeinen
+Relativit\"atstheorie},
 Sitzungsberichte der Preussischen Akademie der Wissenschaften (1915), 831--839.
 
-\bibitem{Goldstein}
-H.~Goldstein, C.~Poole, and J.~Safko,
-\emph{Classical Mechanics},
-3rd ed., Addison-Wesley, 2002.
+\bibitem{Painleve1921}
+P.~Painlev\'e,
+\emph{La m\'ecanique classique et la th\'eorie de la relativit\'e},
+C.~R.\ Acad.\ Sci.\ \textbf{173} (1921), 677--680.
+
+\bibitem{Unruh1981}
+W.~G.~Unruh,
+\emph{Experimental black-hole evaporation?},
+Phys.\ Rev.\ Lett.\ \textbf{46} (1981), 1351.
+
+\bibitem{Visser1998}
+M.~Visser,
+\emph{Acoustic black holes: horizons, ergospheres and Hawking radiation},
+Class.\ Quantum Grav.\ \textbf{15} (1998), 1767.
 
 \bibitem{Barcelo2005}
-C.~Barceló, S.~Liberati, and M.~Visser,
+C.~Barcel\'o, S.~Liberati, and M.~Visser,
 \emph{Analogue Gravity},
 Living Reviews in Relativity \textbf{8} (2005), 12.
+
+\bibitem{Will2014}
+C.~M.~Will,
+\emph{The Confrontation between General Relativity and Experiment},
+Living Reviews in Relativity \textbf{17} (2014), 4.
+
+\bibitem{Bertotti2003}
+B.~Bertotti, L.~Iess, and P.~Tortora,
+\emph{A test of general relativity using radio links with the Cassini spacecraft},
+Nature \textbf{425} (2003), 374--376.
 
 \end{thebibliography}
 

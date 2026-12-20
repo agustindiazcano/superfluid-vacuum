@@ -76,10 +76,17 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
    - **Test EFE NGC 1052-DF2/DF4 (`M14/df2_efe_gate.py`):** `VSV` aislado sin EFE queda falsado a `3.73 sigma` en DF2 (`18.37` vs `8.5 km/s`); con EFE escalar pasa en `0.87 sigma` (`11.11 km/s`).
    - **ETNOs/Voyager 1 en JAX (`experiments/solar_system/etno_voyager_test_jax.py`):** Sedna (`3,766.6 km` / `67.4 mas` en 20 anos para `VSV-exp 5.6e-7` vs `0.00 km` en MOND RAR y `VSV-GL`); en Voyager 1 (`165 AU`), `VSV-exp` (`7.95e-11 m/s^2`) y `VSV-GL` (`9.16e-11 m/s^2`) divergen en $10^{14}\times$ respecto a MOND RAR.
 
+11. **`M08` reescrito a Ruta B (v0.6) + verificacion PPN simbolica (`EXEC_01`):**
+   - `M08/M08_polytropic_perihelion.tex` v0.6 (PDF 6 pp): teorema no-go para cierres radiales estaticos (Lemma de movimiento medio $+6\mu/(ac^2)$ vs $-3\mu/(ac^2)$ 1PN, Lean `M08_NoGoStatic.lean`) + tabla DE421; Ruta B = geodesicas temporales de la metrica PG de `M10` (hipotesis de acoplamiento acustico universal); perihelio $6\pi\mu/(c^2p)$ = $42.98''$/siglo, $\gamma_{\mathrm{PPN}}=\beta_{\mathrm{PPN}}=1$ sin parametros libres. Eliminados $\gamma=1/6$ y $c_L=c/\sqrt{6}$.
+   - Resultado nuevo: el factor conforme $\Omega^2(\rho)$ de la metrica acustica es invisible a la luz pero renormaliza $G$ para materia: $\gamma_{\mathrm{eff}} = 1 - 2\eta$, Cassini $\Rightarrow |\eta| < 1.15\times10^{-5}$ (incompresibilidad a 1PN obligatoria; la estratificacion v0.5 viola Cassini por ~5 ordenes).
+   - Problemas abiertos declarados: flujo PG $v \propto r^{-1/2}$ viola continuidad con $\rho$ uniforme (sumidero distribuido), EIH desde superposicion de flujos, $\dot{P}_b$ Hulse-Taylor.
+   - `verification/test_ppn_m00.py` (5 passed) agregado a `.github/workflows/verify.yml`.
+   - Nota: la segunda ola de 5 subagentes Gemini (EFT sin fantasmas, referee PRD, FLRW/DESI, M05 espectral, pipeline Gaia/ETNOs) se corto por cuota y **no dejo resultados en el repo**.
+
 ---
 
 ## Proximo paso recomendado al retomar
 
-1. **Reescribir `M08` a Ruta B** (`M08/M08_polytropic_perihelion.tex`): incorporar el teorema de no-go (`M08_NoGoStatic.lean`) y migrar formalmente a geodesicas de la metrica acustica 1PN de `M10` (cerrando la tension $c_L$ con `M09`).
+1. **Push de los commits locales** a `origin/main` (estaban 6+ commits adelante).
 2. **Redactar `M12` como cosmologia FLRW acustica en expansion** (tras el veredicto definitivo de `EXEC_04`) y compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M14`.
 3. **Bateria ampliada de datasets reales** (`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`): binarias abiertas Gaia DR3 (para estrechar $g_{\mathrm{cut}} \in [10^{-8}, 5.6\times 10^{-7}]\,\mathrm{m/s^2}$), lensing fuerte SLACS/BELLS (`M10`+`M14`), Doble Pulsar PSR J0737-3039, GW170817/GWTC-3 y enanas LITTLE THINGS.

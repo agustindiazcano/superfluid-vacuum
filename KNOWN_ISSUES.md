@@ -9,12 +9,13 @@ Este documento registra las inconsistencias fisicas, derivaciones circulares, er
 ### 1.1 Tres ecuaciones de estado incompatibles entre M08, M09 y M13
 Actualmente el sustrato cambia de ecuación de estado según el paper:
 - **M09 (`M09/M09_transverse_maxwell_recovery.tex`):** asume incompresibilidad estricta ($\nabla \cdot \mathbf{v} = 0$, densidad constante) para suprimir modos longitudinales y recuperar Maxwell con elasticidad rotacional tipo MacCullagh.
-- **M08 (`M08/M08_polytropic_perihelion.tex`):** asume una ecuación politrópica $P_m = \kappa \rho_m^\gamma$ con $\gamma = 1/6 \approx 0.167$ (medio altamente compresible; versión v0.4 sin $\phi$) para que $\rho_m(r)$ caiga cerca del Sol y genere la precesión de Mercurio.
+- **M08 (`M08/M08_polytropic_perihelion.tex`):** ~~politropo $\gamma = 1/6$~~ **resuelto en v0.6:** el politropo estatico queda falsado (teorema no-go + DE421) y M08 pasa a Ruta B (geodesicas temporales de la metrica acustica de M10). La nueva condicion es incompresibilidad a 1PN: $|\eta| < 1.15\times 10^{-5}$ (Cassini, Prop. 4.5 de M08 v0.6).
 - **M13 (`M13/M13_emergent_quantization.tex`):** introduce un potencial explícito $\mathcal{U}(\rho) = \frac{\lambda}{2}(\rho - \rho_{\mathrm{sat}})^2 + \frac{\mu}{(\rho - \rho_{\mathrm{floor}})^2}$ con piso de exclusión $\rho_{\mathrm{floor}} = \Pi \rho_{\mathrm{sat}}$.
 
 **Qué falta:** derivar los tres regímenes (onda transversal sin modo longitudinal, estratificación débil post-newtoniana y perfil acústico $1/c_s^2$) como límites controlados de **una sola ecuación de estado / acción efectiva**.
 
-### 1.2 Tension longitudinal vs. transversal en M08 ($\gamma = 1/6$)
+### 1.2 Tension longitudinal vs. transversal en M08 ($\gamma = 1/6$) [RESUELTA en M08 v0.6]
+**Estado 2026-12-20:** cerrada. Con Ruta B ya no se requiere $c_L = c/\sqrt{6}$; el limite incompresible de M09 es compatible (sujeto a $\alpha = c_{L,0}^2/c^2 \le 1$ de `M00_StabilityCausality.lean`). Nuevos problemas abiertos que hereda Ruta B: (i) el flujo PG $v \propto r^{-1/2}$ no conserva masa con $\rho$ uniforme ($\nabla\cdot\mathbf{v} \ne 0$, requiere sumidero distribuido); (ii) recuperar EIH desde superposicion de flujos (no lineal en $|\mathbf{v}|^2$); (iii) $\dot{P}_b$ de Hulse-Taylor cuantitativo. Historial:
 En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transversal $c = \sqrt{\mu_m/\rho_0}$ (de M09) de la velocidad longitudinal barotropica $c_L = \sqrt{\gamma \Psi_{\mathrm{vac}}/\rho_0} = c/\sqrt{6} \approx 0.408\,c$, eliminando la contradiccion algebraica $c_s = c \implies \gamma = 1$. Queda abierto reconciliar la existencia de este modo longitudinal compresible $c_L$ con la restriccion de incompresibilidad macroscopica de M09.
 
 ### 1.3 Errores matematicos corregidos en M13 (`M13/M13_emergent_quantization.tex`)
@@ -24,7 +25,7 @@ En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transvers
 
 ### 1.4 Circularidad en resultados clave
 - **M06 (`M06/M06_pressure_interaction_law.tex`, Prop. 7.1):** `Remark 7.1` ahora aclara explicitamente que la identidad $F_{\mathrm{micro}}^{(\mathrm{sat})} = F_{UG}^{(0)}$ es una identidad algebraica de autoconsistencia (por despejar y sustituir $T_{\mathrm{ref}}^2$), no una derivacion dinamica independiente.
-- **M08 (`M08/M08_polytropic_perihelion.tex`):** $\gamma = 1/6$ ya fue rebajado correctamente a *identificación condicional* (ajuste a Mercurio) y limpiado de $\phi$, pero sigue sin derivación independiente desde M01/M02/M13.
+- **M08 (`M08/M08_polytropic_perihelion.tex`):** resuelto en v0.6: el ajuste $\gamma = 1/6$ ya no existe; el perihelio sale sin parametros libres de la metrica acustica (Ruta B). La circularidad se traslada a la hipotesis del perfil de flujo $\mathbf{v}(r)$ de M10.
 - **M10 (`M10/M10_acoustic_metric_lensing.tex`):** el campo de flujo rotacional $\mathbf{v}_{\mathrm{rot}} = \frac{2G}{c^2 r^3}(\mathbf{J}\times\mathbf{r})$ ya está etiquetado explícitamente como hipótesis en v0.4, pero derivar su coeficiente desde dinámica del medio sigue abierto.
 
 ### 1.5 Aislamiento de $\phi$ (razón áurea)
