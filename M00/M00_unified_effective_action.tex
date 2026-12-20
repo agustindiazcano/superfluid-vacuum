@@ -212,7 +212,7 @@ used in M13.
     generates the Painlev\'e--Gullstrand acoustic line element conditionally on
     the background flow profiles.
     \item \textbf{External closures:} The exclusion floor $\widehat{\Pi}=1/4$
-    (M01, M03), vortex stability (M05), and the galactic closure of M14
+    (M01, M03) and the galactic closure of M14
     ($g_{\mathrm{sat}}$, $g_{\mathrm{cut}}$) are not yet derived dynamically
     from \eqref{eq:L_unified}. The static tired-light branch of M12 is
     falsified (EXEC\_04).
@@ -293,7 +293,26 @@ flow is $(\ddot a/a)\,\mathbf{r}$. This is the starting point of the M12 pivot.
     and one spin-1 mode. Gravitational waves with two tensor polarizations,
     the quadrupole formula of binary pulsars and $|c_{\mathrm{GW}} - c|/c < 10^{-15}$
     (GW170817) are not yet accounted for. This is the main structural gap of
-    the gravity sector.
+    the gravity sector. It is now a theorem: the field content (a scalar
+    slaved to a vector) carries helicities $0,\pm1$ only, and the spatial
+    acoustic metric $(\rho/c)\,\delta_{ij}$ has no transverse-traceless part
+    (\texttt{formal/VSVFormal/M00\_Spin2NoGo.lean},
+    \texttt{verification/test\_m00\_dof.py}).
+    \item \textbf{Preferred frame and superposition.} For a slow body the
+    acoustic metric gives $U_{\mathrm{eff}} = -\tfrac12|\mathbf{v}|^2$. A uniform
+    drift $\mathbf{w}$ of the medium, or a second inflow, adds cross terms
+    $\mathbf{w}\cdot\mathbf{v}_{\mathrm{in}}$ and
+    $\mathbf{v}_1\cdot\mathbf{v}_2 \propto \sqrt{M_1M_2}$. These terms are below
+    1PN order and are not analytic in the masses. Their force relative to
+    Newton is $\sqrt2\,w/v_{\mathrm{circ}}$: about 18 for the Sun at the CMB
+    dipole speed, and about 40 for the Moon. The Galilean medium with
+    linearly superposed flows is therefore falsified
+    (\texttt{verification/test\_m00\_audit.py}). The DE421 benchmarks use the
+    GR EIH equations for the $N$-body problem, not a VSV $N$-body flow.
+    \item \textbf{Frame dragging.} The irrotational phase flow gives
+    $g_{0i} = -v_i$ with $\nabla\times\mathbf{v} = 0$. Lense--Thirring needs a
+    dipolar vorticity in vacuum, so the phase sector alone predicts no frame
+    dragging, against Gravity Probe B at $5\sigma$.
 \end{enumerate}
 \end{remark}
 

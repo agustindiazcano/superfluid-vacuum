@@ -8,3 +8,4 @@ import VSVFormal.M08_NoGoStatic
 import VSVFormal.M12_StaticNoGo
 import VSVFormal.M13_GruneisenSign
 import VSVFormal.M14_MonotonicityBound
+import VSVFormal.M00_Spin2NoGo

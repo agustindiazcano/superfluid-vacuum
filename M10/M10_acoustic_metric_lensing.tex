@@ -252,6 +252,15 @@ Direct vector-calculus evaluation of the curl of $\frac{\mathbf{J}\times\mathbf{
 for constant $\mathbf{J}$ and $r > 0$.
 \end{proof}
 
+\begin{remark}[Status, Dec 2026]
+The proposition is conditional on Hypothesis~\ref{hyp:rotflow}. The flow it
+requires has nonzero vorticity everywhere outside the body, which the
+irrotational phase sector of M00 cannot supply. A pure phase flow predicts no
+frame dragging, which Gravity Probe B excludes at about $5\sigma$. Deriving the
+required vorticity (for example, from a vortex distribution) is open
+(\texttt{verification/test\_m00\_audit.py}, \texttt{plans/EXEC\_08\_MASTER\_ROADMAP.md}).
+\end{remark}
+
 In the weak-field geodesic limit of \eqref{eq:PG_expanded}, a test particle
 moving at velocity $\mathbf{v}_{\mathrm{test}}$ experiences the Coriolis-like
 gravitomagnetic acceleration $\mathbf{a}_{LT} = c^2 (\mathbf{v}_{\mathrm{test}} \times \mathbf{B}_g)$,
