@@ -1,0 +1,931 @@
+{
+  "roadmap": "EXEC_08_MASTER_ROADMAP",
+  "repo": "superfluid-vacuum",
+  "baseline_commit": "8eb148b",
+  "updated": "2026-12-20",
+  "epistemic_tags": [
+    "Verificado",
+    "Condicional",
+    "Coincidencia",
+    "Abierto",
+    "Falsado",
+    "Bloqueado"
+  ],
+  "status_values": [
+    "done",
+    "in_progress",
+    "pending",
+    "blocked"
+  ],
+  "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte.",
+  "tasks": [
+    {
+      "id": "0.1",
+      "stage": 0,
+      "title": "Aislar M04/M05 en exploratory/disconnected_branches/",
+      "sector": "higiene",
+      "depends_on": [],
+      "blocks": [
+        "0.2"
+      ],
+      "status": "done",
+      "epistemic_tag": "Verificado",
+      "target_files": [],
+      "existing_files": [
+        "exploratory/disconnected_branches/README.md"
+      ],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "Cualquier cita a M04/M05 en README o M00 hace fallar test_doc_hygiene.py",
+      "verification_cmd": "python -m pytest verification/ -q  # test_doc_hygiene",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "0.2",
+      "stage": 0,
+      "title": "Retirar de tablas, briefs y README las coincidencias no derivadas listadas en exploratory/disconnected_branches/README.md; la relacion empirica de MOND solo como nota al pie",
+      "sector": "higiene",
+      "depends_on": [
+        "0.1"
+      ],
+      "blocks": [
+        "0.3"
+      ],
+      "status": "done",
+      "epistemic_tag": "Verificado",
+      "target_files": [],
+      "existing_files": [
+        "plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md"
+      ],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "Cualquier coincidencia de esa lista en README, plans/ o M00/, o la relacion de MOND fuera de una nota al pie, hace fallar el check",
+      "verification_cmd": "python -m pytest verification/ -q",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "0.3",
+      "stage": 0,
+      "title": "Check automatico de higiene documental en CI",
+      "sector": "higiene",
+      "depends_on": [
+        "0.2"
+      ],
+      "blocks": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "2.1",
+        "2.2",
+        "3.1",
+        "5.1",
+        "5.2"
+      ],
+      "status": "done",
+      "epistemic_tag": "Verificado",
+      "target_files": [],
+      "existing_files": [
+        "verification/test_doc_hygiene.py",
+        ".github/workflows/verify.yml"
+      ],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "El check debe fallar ante una violacion sembrada",
+      "verification_cmd": "python verification/test_doc_hygiene.py",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.1",
+      "stage": 1,
+      "title": "Acoplamiento de la luz u_perp al flujo v (conos nulos PG, cizalla, birrefringencia)",
+      "sector": "M00/M09/M10",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [],
+      "status": "in_progress",
+      "epistemic_tag": "Condicional",
+      "target_files": [
+        "verification/test_light_metric_coupling.py"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py",
+        "verification/test_ppn_m00.py"
+      ],
+      "datasets": [
+        "Cassini (Bertotti 2003)",
+        "VLBI (Lambert & Le Poncin-Lafitte 2009/2011)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "|gamma-1| >= 2.3e-5 (Cassini) o deflexion VLBI fuera de 1e-4 => FALSADO",
+      "verification_cmd": "python -m pytest verification/ -q  # test_m00_audit::test_transverse_mode_on_flow_is_pg_null_cone",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.2",
+      "stage": 1,
+      "title": "Bernoulli-Cassini y no-go del factor conforme en Lean 4; s = 1 por simetria?",
+      "sector": "M00/M09",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "formal/VSVFormal/M00_BernoulliCassini.lean"
+      ],
+      "existing_files": [
+        "verification/test_ppn_m00.py",
+        "formal/VSVFormal/M00_StabilityCausality.lean"
+      ],
+      "datasets": [
+        "Cassini |gamma-1| < 2.3e-5"
+      ],
+      "lean_target": "M00_BernoulliCassini.lean",
+      "kill_criterion": "Si s != 1 no sale de una simetria y c_L <= c, |1-s| < 4.6e-5 es ajuste fino => marcar Condicional permanente; si ademas falla Cassini => FALSADO",
+      "verification_cmd": "cd formal && lake build",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.3",
+      "stage": 1,
+      "title": "WEP/SEP: doble conteo Arquimedes vs geodesica; V_d/m para quarks, enlace nuclear y EM",
+      "sector": "M00/M07",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [],
+      "status": "in_progress",
+      "epistemic_tag": "Condicional",
+      "target_files": [
+        "plans/AUDIT_01_M00_COHERENCE.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py"
+      ],
+      "datasets": [
+        "MICROSCOPE |eta| < 1e-15",
+        "PSR J0337+1715 |Delta| < 2e-6"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si V_d/m depende de la composicion a > 1e-12 (diferencias de energia de enlace ~1e-3) => FALSADO por MICROSCOPE",
+      "verification_cmd": "python -m pytest verification/ -q  # test_archimedes_and_geodesic_double_count",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.4",
+      "stage": 1,
+      "title": "Sumidero distribuido: div v = 3H - (3/2) sqrt(2GM) r^(-3/2); fuente local S(r,t) y constancia de G",
+      "sector": "M00/M12",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "4.2",
+        "4.3",
+        "4.7"
+      ],
+      "status": "in_progress",
+      "epistemic_tag": "Condicional",
+      "target_files": [
+        "plans/AUDIT_01_M00_COHERENCE.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py"
+      ],
+      "datasets": [
+        "LLR |Gdot/G| < 1e-13/yr",
+        "BBN"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si no existe S local y la alternativa rho ∝ r^(-3/2) hace variar G = K/rho => FALSADO por LLR",
+      "verification_cmd": "python -m pytest verification/ -q  # test_divergence_of_combined_flow_requires_distributed_source",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.5",
+      "stage": 1,
+      "title": "Marco preferente: deriva w ~ 370 km/s y superposicion N-cuerpos (alpha_1..3)",
+      "sector": "M00/M08",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "1.7"
+      ],
+      "status": "done",
+      "epistemic_tag": "Falsado",
+      "target_files": [
+        "plans/AUDIT_01_M00_COHERENCE.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py"
+      ],
+      "datasets": [
+        "PSR J1738+0333 |alpha_1| < 4e-5",
+        "|alpha_2| < 1.6e-9",
+        "|alpha_3| < 4e-20",
+        "LLR (orbita lunar)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Resultado: termino cruzado w.v_in de orden sqrt(M) w (17.6 x Newton a 1 UA; ~40 x para la Luna) => FALSADO para medio galileano con flujos superpuestos",
+      "verification_cmd": "python -m pytest verification/ -q  # test_galilean_preferred_frame_term_is_half_pn",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.6",
+      "stage": 1,
+      "title": "Gravitomagnetismo: g_tphi = -2GJ sin^2(theta)/(c^3 r) desde vorticidad",
+      "sector": "M00/M10",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "1.7"
+      ],
+      "status": "in_progress",
+      "epistemic_tag": "Falsado",
+      "target_files": [
+        "plans/AUDIT_01_M00_COHERENCE.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py",
+        "M10/M10_acoustic_metric_lensing.tex"
+      ],
+      "datasets": [
+        "Gravity Probe B (Everitt 2011)",
+        "LAGEOS/LARES (Ciufolini 2019)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Flujo de fase irrotacional => arrastre nulo, excluido por GP-B a ~5 sigma (FALSADO). Ruta abierta: vorticidad distribuida; si no da 2GJ/c^2 r^3 a +-1% => FALSADO",
+      "verification_cmd": "python -m pytest verification/ -q  # test_frame_dragging_needs_vorticity_in_vacuum",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "1.7",
+      "stage": 1,
+      "title": "Reformulacion N-cuerpos covariante (medio con invariancia de Lorentz efectiva o arrastre local) que cancele w.v y v1.v2",
+      "sector": "M00",
+      "depends_on": [
+        "1.5",
+        "1.6"
+      ],
+      "blocks": [
+        "3.3",
+        "3.5",
+        "5.5",
+        "6.1"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "M00/M00_unified_effective_action.tex"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "DE421/INPOP",
+        "LLR"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si ninguna reformulacion elimina los terminos O(sqrt(M1 M2)) y O(sqrt(M) w) sin ajuste fino => el sector gravitatorio VSV queda FALSADO",
+      "verification_cmd": "python -m pytest verification/ -q",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "2.1",
+      "stage": 2,
+      "title": "Sistema Solar exterior 5-200 UA: ventana de g_cut y senal Sedna/ETNOs con reajuste de orbita",
+      "sector": "M14",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "6.1"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/solar_system/outer_ss_bound.py",
+        "experiments/solar_system/outer_ss_verdict.md"
+      ],
+      "existing_files": [
+        "experiments/solar_system/solar_system_benchmark_jax.py",
+        "experiments/solar_system/etno_voyager_test_jax.py"
+      ],
+      "datasets": [
+        "JPL DE421/DE440",
+        "INPOP",
+        "Cassini (Saturno)",
+        "Pioneer 10/11 (Turyshev 2012)",
+        "New Horizons",
+        "MPC (Sedna, ETNOs)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si ninguna g_cut pasa Saturno/Neptuno/Pluton/Pioneer sin romper SPARC o sin volver indetectable la senal ETNO tras reajustar la orbita => no-go empirico de g_cut",
+      "verification_cmd": "python experiments/solar_system/solar_system_benchmark_jax.py",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "2.2",
+      "stage": 2,
+      "title": "Ecuacion de campo QUMOND + EFE: solver 3D; DF2, DF4, enanas de Andromeda",
+      "sector": "M14",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "2.3",
+        "2.4",
+        "4.1",
+        "4.5"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/galaxies/qumond_solver.py",
+        "experiments/galaxies/efe_gaia_verdict.md"
+      ],
+      "existing_files": [
+        "formal/VSVFormal/M14_MonotonicityBound.lean",
+        "M14/M14_superfluid_phase_cutoff.tex"
+      ],
+      "datasets": [
+        "van Dokkum 2018/2019; Danieli 2019 (DF2, DF4)",
+        "McConnachie 2012 (enanas de M31)"
+      ],
+      "lean_target": "M14_QumondWellPosed.lean",
+      "kill_criterion": "sigma_pred fuera de 2 sigma en DF2 o DF4 con EFE autoconsistente y sin parametros por galaxia => FALSADO",
+      "verification_cmd": "python experiments/galaxies/qumond_solver.py --test",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "2.3",
+      "stage": 2,
+      "title": "Binarias abiertas Gaia DR3 con g_ext ~ 1.5 g_sat",
+      "sector": "M14",
+      "depends_on": [
+        "2.2"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/galaxies/gaia_wide_binaries.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "El-Badry, Rix & Heintz 2021",
+        "Banik et al. 2024",
+        "Chae 2023"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Newton puro a > 5 sigma con EFE incluido => la funcion 'simple' en g << g_cut queda FALSADA",
+      "verification_cmd": "python experiments/galaxies/gaia_wide_binaries.py",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "2.4",
+      "stage": 2,
+      "title": "Asimetria de colas de marea en Hyades y Praesepe (N-cuerpos QUMOND)",
+      "sector": "M14",
+      "depends_on": [
+        "2.2"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/galaxies/tidal_tails_qumond.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "Gaia DR3 (Hyades, Praesepe)",
+        "Kroupa et al. 2022"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Razon delantera/trasera compatible con simetria newtoniana y excluyendo la prediccion QUMOND a > 3 sigma => FALSADO",
+      "verification_cmd": "python experiments/galaxies/tidal_tails_qumond.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "3.1",
+      "stage": 3,
+      "title": "No-go de espin 2 de M00 en Lean 4 y SymPy",
+      "sector": "M00",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "3.3"
+      ],
+      "status": "done",
+      "epistemic_tag": "Verificado",
+      "target_files": [],
+      "existing_files": [
+        "formal/VSVFormal/M00_Spin2NoGo.lean",
+        "verification/test_m00_dof.py"
+      ],
+      "datasets": [],
+      "lean_target": "M00_Spin2NoGo.lean",
+      "kill_criterion": "Contraejemplo: un modo de M00 con J^2 v = -4 v, o una parte TT no nula de la metrica acustica",
+      "verification_cmd": "cd formal && lake build && python -m pytest verification/ -q  # test_m00_dof",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "3.3",
+      "stage": 3,
+      "title": "Extension minima con espin 2: elasticidad tensorial vs tetrada emergente, con 4 filtros",
+      "sector": "M00",
+      "depends_on": [
+        "3.1",
+        "1.7"
+      ],
+      "blocks": [
+        "3.2",
+        "3.4",
+        "3.5",
+        "6.1"
+      ],
+      "status": "in_progress",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "M00/M00_spin2_and_strong_field.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_dof.py"
+      ],
+      "datasets": [
+        "GW170817 |c_GW-c|/c < 1e-15",
+        "Hulse-Taylor Pb_dot/GR = 0.9983 +- 0.0016",
+        "GW170814 polarizaciones"
+      ],
+      "lean_target": "M00_Spin2Extension.lean",
+      "kill_criterion": "Si c_GW = c solo se logra por ajuste fino, o aparecen fantasmas o modos extra no restringidos => extension FALSADA",
+      "verification_cmd": "python -m pytest verification/ -q  # test_option_a/test_option_b",
+      "priority": "P0",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "3.2",
+      "stage": 3,
+      "title": "Radiacion de fonones en binarios y acople fonon-materia (Hulse-Taylor, J1738+0333)",
+      "sector": "M00",
+      "depends_on": [
+        "3.3"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Bloqueado",
+      "target_files": [
+        "experiments/binaries/phonon_radiation.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "PSR B1913+16 (Weisberg & Huang 2016)",
+        "PSR J0737-3039 (Kramer 2021)",
+        "PSR J1738+0333"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Sin sector tensorial, Pb_dot = 0 queda excluido a ~600 sigma. Con extension: canal fononico > 1.6e-3 (HT) o > 1.3e-4 (doble pulsar) del total => FALSADO",
+      "verification_cmd": "python experiments/binaries/phonon_radiation.py",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "3.4",
+      "stage": 3,
+      "title": "Hellings-Downs en PTAs: cota escalar/tensorial",
+      "sector": "M00",
+      "depends_on": [
+        "3.3"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Bloqueado",
+      "target_files": [
+        "experiments/binaries/pta_overlap.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "NANOGrav 15-yr",
+        "EPTA DR2"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Correlacion angular incompatible con HD dentro de lo permitido por la mezcla predicha => FALSADO",
+      "verification_cmd": "python experiments/binaries/pta_overlap.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "3.5",
+      "stage": 3,
+      "title": "Campo fuerte: sombra EHT, QNM y ecos con el nucleo finito de M07",
+      "sector": "M07/M10",
+      "depends_on": [
+        "1.7",
+        "3.3"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Bloqueado",
+      "target_files": [
+        "M00/M00_spin2_and_strong_field.md",
+        "experiments/strong_field/shadow_echo.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "EHT M87* (2019) y Sgr A* (2022)",
+        "GWOSC (LIGO/Virgo/KAGRA)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si el nucleo queda fuera de r = 2GM/c^2 y no hay ecos al nivel del filtro adaptado en GWOSC, o la sombra se aparta de 3 sqrt(3) GM/c^2 fuera de las barras del EHT => FALSADO",
+      "verification_cmd": "python experiments/strong_field/shadow_echo.py",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.1",
+      "stage": 4,
+      "title": "Cumulos: deficit 2.73 en CLASH / Bullet Cluster con constantes de M00",
+      "sector": "M14/M00",
+      "depends_on": [
+        "2.2"
+      ],
+      "blocks": [
+        "4.2"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/cosmology/clusters_cmb_feasibility.py",
+        "plans/AUDIT_05_CLUSTERS_CMB.md"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "CLASH (Tian et al. 2020)",
+        "Bullet Cluster (Clowe 2006)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Si una componente que agrupa exige c_s < ~1e-3 c, incompatible con c_L de M00, o requiere nuevas particulas => FALSADO como reemplazo de materia oscura",
+      "verification_cmd": "python experiments/cosmology/clusters_cmb_feasibility.py",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.2",
+      "stage": 4,
+      "title": "Perturbaciones y tercer pico del CMB: c_s^2 en z ~ 1100",
+      "sector": "M12/M00",
+      "depends_on": [
+        "1.4",
+        "4.1"
+      ],
+      "blocks": [
+        "4.4",
+        "6.1"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/cosmology/clusters_cmb_feasibility.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "Planck 2018 TT/TE/EE"
+      ],
+      "lean_target": null,
+      "kill_criterion": "c_s^2 de la componente sin bariones > ~1e-6 c^2 en recombinacion (cota GDM) => no reproduce el tercer pico => FALSADO",
+      "verification_cmd": "python experiments/cosmology/clusters_cmb_feasibility.py",
+      "priority": "P1",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.3",
+      "stage": 4,
+      "title": "Friedmann desde Euler + fuente; H0 y w(z)",
+      "sector": "M12/M00",
+      "depends_on": [
+        "1.4"
+      ],
+      "blocks": [
+        "4.6"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "M12/test_cosmology_hard_filters.py"
+      ],
+      "existing_files": [
+        "M12/test_cosmology_hard_filters.py"
+      ],
+      "datasets": [
+        "Planck 2018",
+        "Pantheon+",
+        "SH0ES",
+        "DESI DR1/DR2 BAO"
+      ],
+      "lean_target": "M12_FriedmannFromEuler.lean",
+      "kill_criterion": "Delta chi^2 > 25 frente a LCDM con el mismo numero de parametros de fondo => FALSADO",
+      "verification_cmd": "python M12/test_cosmology_hard_filters.py",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.4",
+      "stage": 4,
+      "title": "S8 y f sigma_8(z): (mu, Sigma) desde M00/M14",
+      "sector": "M12/M14",
+      "depends_on": [
+        "4.2"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/cosmology/growth_mu_sigma.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "KiDS-1000",
+        "DES Y3",
+        "eBOSS",
+        "DESI"
+      ],
+      "lean_target": null,
+      "kill_criterion": "(mu, Sigma) predichos fuera de los contornos de 3 sigma combinados => FALSADO",
+      "verification_cmd": "python experiments/cosmology/growth_mu_sigma.py",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.5",
+      "stage": 4,
+      "title": "JWST z > 10 y Tully-Fisher en evolucion con parametros fijados en SPARC",
+      "sector": "M14",
+      "depends_on": [
+        "2.2"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/galactic_mass/"
+      ],
+      "existing_files": [
+        "experiments/galactic_mass"
+      ],
+      "datasets": [
+        "JADES",
+        "COSMOS-Web",
+        "KROSS",
+        "KMOS3D"
+      ],
+      "lean_target": null,
+      "kill_criterion": "SMF o desplazamiento de Tully-Fisher fuera de 3 sigma con holdout estricto => FALSADO",
+      "verification_cmd": "ls experiments/galactic_mass",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.6",
+      "stage": 4,
+      "title": "Bulk flows y dipolo cosmico (CosmicFlows-4, CatWISE)",
+      "sector": "M12/M14",
+      "depends_on": [
+        "4.3"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/cosmology/bulk_flow.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "CosmicFlows-4",
+        "CatWISE2020"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Velocidad de bulk flow predicha a 150-300 Mpc fuera de 3 sigma de CF4 => FALSADO",
+      "verification_cmd": "python experiments/cosmology/bulk_flow.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "4.7",
+      "stage": 4,
+      "title": "Constante cosmologica: Gibbs-Duhem del vacio en equilibrio (tipo Volovik) en Lean 4",
+      "sector": "M00",
+      "depends_on": [
+        "1.4"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "formal/VSVFormal/M00_GibbsDuhemVacuum.lean"
+      ],
+      "existing_files": [],
+      "datasets": [],
+      "lean_target": "M00_GibbsDuhemVacuum.lean",
+      "kill_criterion": "Si eps - mu n = -P = 0 no se cumple para la EoS U(rho) de M00 sin ajuste fino => FALSADO como mecanismo",
+      "verification_cmd": "cd formal && lake build",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "5.1",
+      "stage": 5,
+      "title": "Quinta fuerza submilimetrica y Casimir: (alpha, xi) del sector Yukawa",
+      "sector": "M02/M07",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [
+        "5.3",
+        "5.4"
+      ],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/micro/yukawa_exclusion.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "Eot-Wash (Lee et al. 2020)",
+        "Casimir (Decca et al.)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "(alpha, xi) predicho dentro de la region excluida => FALSADO",
+      "verification_cmd": "python experiments/micro/yukawa_exclusion.py",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "5.2",
+      "stage": 5,
+      "title": "Dispersion de alta energia: omega(k) de M00 y cota de Fermi-LAT",
+      "sector": "M00/M09",
+      "depends_on": [
+        "0.3"
+      ],
+      "blocks": [],
+      "status": "in_progress",
+      "epistemic_tag": "Condicional",
+      "target_files": [
+        "plans/AUDIT_01_M00_COHERENCE.md"
+      ],
+      "existing_files": [
+        "verification/test_m00_audit.py"
+      ],
+      "datasets": [
+        "Fermi-LAT GRB 090510 (Abdo 2009; Vasileiou 2013)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Cualquier longitud l en la rama fotonica con l > ~2e-26 m => FALSADO. M00 cuadratico: omega^2 = c^2 k^2 exacto (pasa)",
+      "verification_cmd": "python -m pytest verification/ -q  # test_transverse_dispersion_is_exactly_linear_in_m00",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "5.3",
+      "stage": 5,
+      "title": "Espectroscopia: 1S-2S y Lamb en H y H muonico por el nucleo de M07/M13",
+      "sector": "M07/M13",
+      "depends_on": [
+        "5.1"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/micro/spectroscopy_shift.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "Parthey 2011 (1S-2S)",
+        "CREMA (H muonico)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Corrimiento predicho > incertidumbre experimental (~1e-15 relativa) => FALSADO",
+      "verification_cmd": "python experiments/micro/spectroscopy_shift.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "5.4",
+      "stage": 5,
+      "title": "Decoherencia/calentamiento por bano de fonones (rayos X espontaneos)",
+      "sector": "M00",
+      "depends_on": [
+        "5.1"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/micro/phonon_decoherence.py"
+      ],
+      "existing_files": [],
+      "datasets": [
+        "Majorana Demonstrator",
+        "Gran Sasso (Donadi et al. 2021)"
+      ],
+      "lean_target": null,
+      "kill_criterion": "Tasa predicha de emision por encima de la cota => FALSADO",
+      "verification_cmd": "python experiments/micro/phonon_decoherence.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "5.5",
+      "stage": 5,
+      "title": "Hawking transplanckiano con dispersion de Bogoliubov en la metrica acustica",
+      "sector": "M00/M10",
+      "depends_on": [
+        "1.7"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "experiments/strong_field/hawking_bogoliubov.py"
+      ],
+      "existing_files": [],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "Espectro no termal a baja frecuencia o divergencia UV con la dispersion de M00 => FALSADO",
+      "verification_cmd": "python experiments/strong_field/hawking_bogoliubov.py",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "6.1",
+      "stage": 6,
+      "title": "Scorecard VSV vs RG+LCDM vs MOND en los ejes de los Gates 1-5",
+      "sector": "meta",
+      "depends_on": [
+        "1.7",
+        "2.1",
+        "3.3",
+        "4.2"
+      ],
+      "blocks": [
+        "6.2"
+      ],
+      "status": "in_progress",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "plans/VSV_VS_GR_SCORECARD.md"
+      ],
+      "existing_files": [],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "Cada eje con estado binario, numero de parametros, archivo verificador y experimento dirimente; un eje sin archivo verificador no puede figurar como GANA",
+      "verification_cmd": "test -f plans/VSV_VS_GR_SCORECARD.md",
+      "priority": "P2",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    },
+    {
+      "id": "6.2",
+      "stage": 6,
+      "title": "Particion en 4 papers autocontenidos",
+      "sector": "meta",
+      "depends_on": [
+        "6.1"
+      ],
+      "blocks": [],
+      "status": "pending",
+      "epistemic_tag": "Abierto",
+      "target_files": [
+        "plans/EXEC_08_MASTER_ROADMAP.md"
+      ],
+      "existing_files": [],
+      "datasets": [],
+      "lean_target": null,
+      "kill_criterion": "Un paper que dependa de un resultado Falsado o Bloqueado no se envia",
+      "verification_cmd": "true",
+      "priority": "P3",
+      "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
+    }
+  ]
+}

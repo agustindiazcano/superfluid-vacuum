@@ -27,14 +27,17 @@ All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\
 | Outer Solar System | Window $10^{-8} \lesssim g_{\mathrm{cut}} \le 5.6\times10^{-7}\,\mathrm{m/s^2}$ (SPARC + DE421 + Cassini) | ETNO / Voyager tests |
 | Clusters (CLASH) | Deficit factor $2.73$, same as MOND | Extra component or phase |
 | Cosmology (M12) | Static tired light falsified (SNIa time dilation, CMB, Pantheon+ + DESI BAO) | Acoustic FLRW dynamics |
-| Gravitational waves | Not described | No spin-2 sector in M00 |
+| Gravitational waves | Not described: spin-2 no-go proven (`M00_Spin2NoGo.lean`) | Minimal tensor extension (EXEC_08, task 3.3) |
+| N bodies / preferred frame | Galilean superposition of inflows falsified (`verification/test_m00_audit.py`); DE421 benchmarks use GR EIH | Covariant N-body reformulation (EXEC_08, task 1.7) |
+| Frame dragging | The phase sector alone predicts none (excluded by GP-B) | Distributed vorticity (EXEC_08, task 1.6) |
 
 ## Key Documentation
 
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): methodological rules, claim taxonomy, and falsifiability requirements.
 - [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md): open physical inconsistencies, corrected errors, and circularities.
 - [`PENDING.md`](PENDING.md) and [`LAST_CONTEXT.md`](LAST_CONTEXT.md): prioritized work list and latest session state.
-- [`plans/`](plans/): execution plans `EXEC_01`-`EXEC_07` with acceptance and falsification criteria.
+- [`plans/EXEC_08_MASTER_ROADMAP.md`](plans/EXEC_08_MASTER_ROADMAP.md): **master roadmap** (Gates 0-6, 33 tasks, kill switches), with the agent-readable [`plans/roadmap_manifest.json`](plans/roadmap_manifest.json), the Gate 1 audit [`plans/AUDIT_01_M00_COHERENCE.md`](plans/AUDIT_01_M00_COHERENCE.md) and the [`plans/VSV_VS_GR_SCORECARD.md`](plans/VSV_VS_GR_SCORECARD.md).
+- [`plans/`](plans/): execution plans `EXEC_01`-`EXEC_08` with acceptance and falsification criteria.
 - [`index.md`](index.md): abstracts and summaries of all modules.
 - [`AGENTS.md`](AGENTS.md): repository tree, document catalog, style prohibitions, and commit workflow.
 - [`CITATION.cff`](CITATION.cff): citation metadata.
@@ -64,8 +67,6 @@ All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\
 | **M01** | Exclusion floor ($\Pi = 1/(D+1)$) variational closure | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) |
 | **M02** | Modified Helmholtz / Yukawa screening ($\lambda = \ell_0\sqrt{D+1}$) | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) |
 | **M03** | Kepler/Hales void-fraction admissibility bound in $\mathbb{R}^3$ | [`M03/M03_kepler_void_fraction.tex`](M03/M03_kepler_void_fraction.tex) |
-| **M04** | Diophantine non-resonance ansatz for vortex-ring flows on $T^2$ | [`M04/M04_diophantine-vortex-nonresonance.tex`](M04/M04_diophantine-vortex-nonresonance.tex) |
-| **M05** | Hollow-core vortex spectral stability and variational appendix | [`M05/M05_hollow_core_spectral.tex`](M05/M05_hollow_core_spectral.tex) |
 | **M06** | Pressure-driven interaction law and contact-limit consistency | [`M06/M06_pressure_interaction_law.tex`](M06/M06_pressure_interaction_law.tex) |
 | **M07** | Plummer-regularized potential, Newtonian limit, and $r_p$ calibration | [`M07/M07_regularized_pressure_potential.tex`](M07/M07_regularized_pressure_potential.tex) |
 | **M08** | No-go for static polytropic closures; perihelion from acoustic-metric geodesics | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) |
@@ -75,6 +76,8 @@ All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\
 | **M12** | Cosmological hard filters; pivot from tired light to acoustic FLRW | [`M12/test_cosmology_hard_filters.py`](M12/test_cosmology_hard_filters.py) |
 | **M13** | Explicit exclusion EoS and emergent quantization mapping | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) |
 | **M14** | Superfluid-normal cutoff closure for galaxies, Solar System, and clusters | [`M14/M14_superfluid_phase_cutoff.tex`](M14/M14_superfluid_phase_cutoff.tex) |
+
+Scope: the gravity/cosmology program is M00–M03 and M06–M14. Branches that are not derived from the M00 action are quarantined in [`exploratory/disconnected_branches/`](exploratory/disconnected_branches/README.md) and are not part of any result reported here.
 
 ## Verification
 

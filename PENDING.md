@@ -11,6 +11,18 @@ Leyenda:
 
 ## 🔴 Critico / Bloqueante (Filtro arXiv / Physical Review)
 
+- [ ] **Hoja de ruta maestra `EXEC_08` (33 tareas, Gates 0-6):** ver [`plans/EXEC_08_MASTER_ROADMAP.md`](plans/EXEC_08_MASTER_ROADMAP.md) y [`plans/roadmap_manifest.json`](plans/roadmap_manifest.json). Estado al 2026-12-20:
+  - [x] Gate 0 (higiene: cuarentena M04/M05, coincidencias retiradas, check `verification/test_doc_hygiene.py`).
+  - [x] 3.1 No-go de espin 2 (`formal/VSVFormal/M00_Spin2NoGo.lean`, `verification/test_m00_dof.py`).
+  - [x] Auditoria Gate 1 (`plans/AUDIT_01_M00_COHERENCE.md`): 1.5 marco preferente **FALSADO** (version galileana), 1.6 arrastre de marcos **FALSADO** (solo fase), 1.1/1.3/1.4/5.2 Condicionales.
+  - [ ] 1. 🔴 **1.7** Reformulacion covariante de N cuerpos sin terminos $\sqrt{M}$ (cuello de botella del sector gravitatorio).
+  - [ ] 2. 🔴 **3.3** Extension minima de espin 2 (la tetrada emergente es la unica candidata que pasa GW170817 sin ajuste fino).
+  - [ ] 3. 🟡 **1.2** Bernoulli-Cassini y no-go del factor conforme en Lean.
+  - [ ] 4. 🟡 **2.1** Ventana de $g_{cut}$ en 5-200 UA con reajuste de orbita (Saturno, Neptuno, Pluton, Pioneer, New Horizons) y senal Sedna/ETNOs.
+  - [ ] 5. 🟡 **2.2** Solver QUMOND con EFE (DF2, DF4, enanas de M31); 2.3 binarias Gaia; 2.4 colas de marea de las Hyades/Praesepe.
+  - [ ] 6. 🟢 Gate 4 (cumulos, tercer pico del CMB, H0/w(z), S8, JWST, bulk flows, Gibbs-Duhem del vacio) y Gate 5 (Eot-Wash/Casimir, espectroscopia, decoherencia, Hawking transplanckiano).
+  - [ ] 7. ⚪ Gate 6: completar el scorecard (`plans/VSV_VS_GR_SCORECARD.md`) y dividir en 4 papers.
+
 - [x] **Migrar `M08` a Ruta B (metrica acustica 1PN) tras falsacion DE421** (v0.6, 2026-12-20; queda abierto solo $\dot{P}_b$ de Hulse-Taylor) -> ver [`plans/EXEC_01_LONGITUDINAL_AND_PPN.md`](plans/EXEC_01_LONGITUDINAL_AND_PPN.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
   - [x] **Falsacion numerica en JAX vs. NASA JPL DE421 (10 anos, 0p):** la fuerza radial $1/r^3$ de `M08` ($\gamma=1/6$) da `9,304.80 km` de error en Mercurio (peor que Newton `3,384.93 km`), mientras GR 1PN da `0.74 km`.
   - [x] Reescrito `M08/M08_polytropic_perihelion.tex` (v0.6): teorema no-go para cierres radiales estaticos + geodesicas temporales de la metrica acustica de `M10`; eliminados $\gamma=1/6$ y $c_L = c/\sqrt{6}$. PDF compilado (6 pp).
@@ -61,11 +73,11 @@ Leyenda:
 - [ ] **Verificar cotas de invariancia de Lorentz y principio de equivalencia debil:**
   - [ ] Dispersión de fotones de alta energia (Fermi-LAT GRB) en el sector transversal de `M00`/`M09`.
   - [ ] Universalidad de caida libre (MICROSCOPE $< 10^{-15}$) para la definicion $V_d = m/\rho_m$ en `M07`.
-- [ ] **Resolver numericamente el problema espectral de `M05`:** programar el determinante corregido de Widnall-Tsai (y version con $\Omega(r)$ variable en `Dedalus`/`SciPy`) y graficar $\sigma_{\max}(\epsilon)$.
+- [ ] ⚪ *(rama exploratoria en cuarentena)* **Resolver numericamente el problema espectral de `M05`:** programar el determinante corregido de Widnall-Tsai (y version con $\Omega(r)$ variable en `Dedalus`/`SciPy`) y graficar $\sigma_{\max}(\epsilon)$.
 - [ ] **Escribir el manuscrito `M12/M12_cosmological_redshift.tex`:** una vez resuelto el criterio de aceptacion/pivote de `EXEC_04`.
 - [ ] **Derivar los perfiles de flujo de `M10`:** intentar obtener $\mathbf{v}(r)$ y $\mathbf{v}_{\mathrm{rot}}(\mathbf{r})$ desde las ecuaciones dinamicas de `M00` en lugar de mantenerlos como hipotesis externas.
 - [ ] **Extender pruebas formales en Lean 4 (`formal/`):** agregar `Mathlib` cuando se requiera analisis real continuo (`Real.sqrt`, `Real.pi`, derivadas); la base entera/racional exacta de `M01`, `M03`, `M07` y `M13` ya compila sin `sorry`.
-- [ ] **Determinar pesos modales no lineales $A_{mk}$ en `M05/M05_appendix_helicity_variational.tex`:** paso pendiente para cerrar la formulacion variacional resonante.
+- [ ] ⚪ *(rama exploratoria en cuarentena)* **Determinar pesos modales no lineales $A_{mk}$ en `exploratory/disconnected_branches/M05/M05_appendix_helicity_variational.tex`:** paso pendiente para cerrar la formulacion variacional resonante.
 
 ---
 

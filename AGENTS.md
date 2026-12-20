@@ -45,7 +45,7 @@ Leer antes de editar o redactar cualquier documento:
 - [`README.md`](README.md): resumen publico del programa, estructura actual y limites.
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): reglas metodologicas obligatorias (18 reglas: parsimonia, falsabilidad, etiquetado de claims).
 - [`PLAN.md`](PLAN.md): hoja de ruta tecnica en 4 fases (correcciones, accion unificada M00, derivaciones numericas, validacion Lean 4 / SymPy).
-- [`plans/`](plans/): planes de ejecucion detallados (`EXEC_01` a `EXEC_07`; `EXEC_07` = auditoria de coherencia, teoremas candidatos y experimentos predictivos), [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md) y [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md).
+- [`plans/`](plans/): planes de ejecucion detallados (`EXEC_01` a `EXEC_08`; `EXEC_07` = auditoria de coherencia; **`EXEC_08` = hoja de ruta maestra con Gates 0-6 y `plans/roadmap_manifest.json` para agentes**), [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md) y [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md).
 - [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de todo lo pendiente.
 - [`LAST_CONTEXT.md`](LAST_CONTEXT.md): resumen del ultimo estado y punto de partida para retomar sesiones.
 - [`index.md`](index.md): indice con resumenes/abstracts de `VSV` y la serie `M01`-`M13`.
@@ -83,12 +83,7 @@ superfluid-vacuum/
 │   └── M02_dimensional_screening.tex/.pdf
 ├── M03/                                # M03: Cota geometrica de Kepler/Hales
 │   └── M03_kepler_void_fraction.tex/.pdf
-├── M04/                                # M04: Ansatz diofantico no-resonante en T^2
-│   └── M04_diophantine-vortex-nonresonance.tex/.pdf
-├── M05/                                # M05: Estabilidad espectral de vortice hueco
-│   ├── M05_hollow_core_spectral.tex
-│   ├── M05_appendix_helicity_variational.tex
-│   └── M05_utils.tex
+├── exploratory/disconnected_branches/ # CUARENTENA: ramas no derivadas de M00 (vortices M04, M05); fuera del programa
 ├── M06/                                # M06: Ley de interaccion por presion y limite de contacto
 │   └── M06_pressure_interaction_law.tex
 ├── M07/                                # M07: Potencial de Plummer y recuperacion newtoniana
@@ -116,7 +111,7 @@ superfluid-vacuum/
 │   └── SPARC_MassModels/               # Catalogo real SPARC (Table1.mrt + 175 *_rotmod.dat)
 ├── verification/                       # pytest: test_vsv_math.py, test_ppn_m00.py; solve_m07_core_bvp.py
 ├── experiments/                        # JAX Sistema Solar (DE421), ETNO/Voyager, COSMOSWeb/JADES
-├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_07)
+├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_08 + roadmap_manifest.json)
 └── formal/                             # Lean 4 (VSVFormal, 10 modulos, 0 sorry, lake build)
 ```
 
@@ -126,7 +121,7 @@ superfluid-vacuum/
 
 - **Pruebas formales:** Lean 4 (`elan` / `lake`) en `formal/` para certificar teoremas algebraicos, de signo, cotas y optimizacion (`M00`, `M01`, `M03`, `M07`, `M08`, `M12`, `M13`, `M14`; 10 modulos).
 - **Verificacion simbolica y dimensional:** Python + `SymPy` + `pytest` (en `verification/`).
-- **PDEs y estabilidad espectral:** `JAX` (DNS en `test.py`) y `Dedalus` (autovalores Chebyshev para `M05`).
+- **PDEs y estabilidad espectral:** `JAX` (DNS en `test.py`) y `Dedalus` (solo para la rama exploratoria en cuarentena).
 - **Fits empiricos:** `SciPy` / `emcee` sobre datasets reales (`Pantheon+SH0ES` + `DESI DR1 BAO` en `M12`, `SPARC` + `CLASH` en `M14`, `DE421` en `experiments/solar_system/`).
 
 ---
@@ -141,8 +136,6 @@ superfluid-vacuum/
 | **M01** | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) | *An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors* | Compilado PDF, condicional |
 | **M02** | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) | *Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$* | Compilado PDF, condicional |
 | **M03** | [`M03/M03_kepler_void_fraction.tex`](M03/M03_kepler_void_fraction.tex) | *A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$: Admissibility of $\Pi=1/4$ under the Kepler Void Fraction* | Compilado PDF, condicional |
-| **M04** | [`M04/M04_diophantine-vortex-nonresonance.tex`](M04/M04_diophantine-vortex-nonresonance.tex) | *A Diophantine Non-Resonance Ansatz for Recurrent Vortex-Ring Phase Flows on $T^2$: A Conditional Extremal Phase Partition* | Compilado PDF, ansatz |
-| **M05** | [`M05/M05_hollow_core_spectral.tex`](M05/M05_hollow_core_spectral.tex) | *An Exploratory Hollow-Core Spectral Problem for Vortex Stability: A Hydrodynamic Program for Swirl Selection and Probe-Dependent Effective Radii* | Borrador tecnico + apendice variacional |
 | **M06** | [`M06/M06_pressure_interaction_law.tex`](M06/M06_pressure_interaction_law.tex) | *A Pressure-Driven Interaction Law in a Regularized Incompressible Medium: Contact-Limit Consistency and a Constitutive Unification of Two Regimes* | v0.4 (sin $\phi$), revisar circularidad Prop. 7.1 |
 | **M07** | [`M07/M07_regularized_pressure_potential.tex`](M07/M07_regularized_pressure_potential.tex) | *A Regularized Pressure Potential in a Superfluid-Medium Interaction Model: Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration* | v0.4 (sin $\phi$), calibrado con $r_p$ |
 | **M08** | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) | *Mercury's Perihelion in VSV: A No-Go Theorem for Static Polytropic Closures and the Acoustic-Metric Geodesic Route* | v0.6: Ruta B, $\gamma_{\mathrm{PPN}}=\beta_{\mathrm{PPN}}=1$; abierto $\dot P_b$ y flujo PG |
@@ -173,3 +166,4 @@ superfluid-vacuum/
      - `chore(repo): clean chat transcript and update KNOWN_ISSUES`
      - `math(M08): remove phi factor and reconcile polytropic index`
    - Antes de hacer commit: verificar `git status` y `git diff`, y no versionar auxiliares de LaTeX (`.aux`, `.log`, `.out`, `.toc`) ni cache de Python (`__pycache__/`).
+   - **Commit y push por avance (obligatorio):** cada avance (una tarea de `plans/roadmap_manifest.json`, un teorema, un test o una correccion) se cierra con su propio commit atomico y un `git push origin main` inmediato, una vez que `pytest verification/` y `lake build` estan en verde. No se acumulan varios avances en un solo commit ni se dejan commits sin subir al terminar la sesion.

@@ -92,8 +92,15 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
 
 ---
 
+13. **Gate 0 + auditoria Gate 1 + no-go de espin 2 + hoja de ruta `EXEC_08` (2026-12-20):**
+   - `M04`/`M05` en cuarentena (`exploratory/disconnected_branches/`); 117 MeV retirado; check `verification/test_doc_hygiene.py` en CI.
+   - `formal/VSVFormal/M00_Spin2NoGo.lean` (11 modulos Lean, 0 `sorry`) + `verification/test_m00_dof.py` (6 tests): M00 tiene 3 grados de libertad, helicidades 0 y $\pm1$, y la metrica acustica no tiene parte TT.
+   - `verification/test_m00_audit.py` (10 tests) y `plans/AUDIT_01_M00_COHERENCE.md`: la version galileana del marco preferente y de la superposicion de N cuerpos queda **falsada** ($\mathbf{w}\cdot\mathbf{v}_{in}$ = 17,6 veces Newton a 1 UA); el arrastre de marcos, **falsado** con solo el sector de fase; luz, WEP, sumidero y dispersion quedan Condicionales.
+   - `plans/EXEC_08_MASTER_ROADMAP.md` + `plans/roadmap_manifest.json` (33 tareas, DAG validado), `M00/M00_spin2_and_strong_field.md`, `plans/VSV_VS_GR_SCORECARD.md` (borrador).
+
 ## Proximo paso recomendado al retomar
 
+0. **Seguir `plans/EXEC_08_MASTER_ROADMAP.md`: tareas 1.7 (N cuerpos covariante), 3.3 (espin 2) y 1.2 (Lean Bernoulli-Cassini).**
 1. **Teoremas rapidos de `EXEC_07` §3:** Bernoulli-Cassini y no-go del factor conforme en Lean; Friedmann desde Euler (M12).
 2. **`M14` en forma de campo (QUMOND) con EFE** y re-correr DF2/DF4 + binarias Gaia DR3 (El-Badry 2021).
 3. **Redactar `M12` como cosmologia FLRW acustica en expansion** (tras el veredicto definitivo de `EXEC_04`) y compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M14`.

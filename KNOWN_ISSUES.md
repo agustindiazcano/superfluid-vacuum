@@ -25,6 +25,16 @@ En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transvers
 - **Fonones sin brecha:** el apantallamiento Yukawa (M02, M07, Lean `M00_YukawaSeparation`) es estatico; la rama dinamica es sin brecha, asi que puede haber radiacion longitudinal en binarios.
 - **M14 = MOND "simple" + corte:** la ventaja sobre MOND RAR en SPARC es de forma de la funcion de interpolacion; lo especifico de VSV es $g_{cut}$.
 
+### 1.2c Huecos estructurales de la auditoria Gate 1 (2026-12-20, `plans/AUDIT_01_M00_COHERENCE.md`)
+- **Acoplamiento de la luz $u_\perp$ al flujo $v$ (Condicional):** el modo transversal advectado tiene el cono nulo exacto de PG en orden eikonal; la cizalla $(u\cdot\nabla)v$ es de orden $|\nabla v|/\omega \sim 10^{-14}$ y no hay birrefringencia. $\gamma = 1$ depende de $\mu_m \propto \rho$ (tarea 1.2).
+- **WEP, $V_d/m$ (Condicional):** sumar Arquimedes y la geodesica duplica la gravedad (2g). Si el mecanismo es el empuje, la WEP exige $\rho_0 V_d/m = 1$ universal a $10^{-12}$ (MICROSCOPE $|\eta|<10^{-15}$); M00 no lo deriva.
+- **Sumidero en el vacio exterior (Condicional):** $\nabla\cdot\mathbf{v} = 3H - \tfrac32\sqrt{2GM}\,r^{-3/2}$ (la potencia correcta es $r^{-3/2}$, no $r^{-5/2}$). Con $\rho=\rho_0$ exige una fuente distribuida; con $S=0$, $\rho\propto r^{-3/2}$ hace variar $G=\mathcal{K}/\rho$ (excluido por LLR, $|\dot G/G|<10^{-13}$/yr).
+- **Marco preferente $\alpha_{1,2,3}$ (FALSADO en la version galileana):** una deriva $w$ o un segundo flujo agrega $\mathbf{w}\cdot\mathbf{v}_{in}$ y $\mathbf{v}_1\cdot\mathbf{v}_2\propto\sqrt{M_1M_2}$, por debajo de 1PN: 17,6 veces Newton a 1 UA con $w=370$ km/s y unas 40 veces la atraccion de la Tierra sobre la Luna. Los $\alpha_i$ PPN ni siquiera estan definidos. Los benchmarks DE421 usan EIH de RG, no un flujo VSV de N cuerpos (tarea 1.7).
+- **Arrastre de marcos (FALSADO solo con fase):** un flujo irrotacional no da Lense-Thirring; GP-B lo excluye a ~5$\sigma$. Abierto: vorticidad distribuida.
+- **Espin 2 (no-go VERIFICADO):** `formal/VSVFormal/M00_Spin2NoGo.lean` y `verification/test_m00_dof.py`.
+- **Dispersion de alta energia (Condicional, pasa):** M00 cuadratico da $\omega^2=c^2k^2$ exacto; cualquier longitud de gradiente en la rama fotonica debe ser $< 2\times10^{-26}$ m (Fermi-LAT, GRB 090510).
+- **Eot-Wash y espectroscopia (Abierto):** el par $(\alpha,\xi)$ del sector Yukawa (M02, M07) y el corrimiento 1S-2S/Lamb por el nucleo de M07/M13 no estan calculados (tareas 5.1 y 5.3).
+
 ### 1.3 Errores matematicos corregidos en M13 (`M13/M13_emergent_quantization.tex`)
 - **Corregido (dimensiones en Ec. 15-18):** se reemplazo $w = |\nabla P_m|^2/(2\rho_m c_0^2)$ ($\mathrm{J/m^5}$) por la densidad de energia de presion cuantica de Madelung $w_Q = \xi_h^2 |\nabla P_m|^2 / (2\rho_m c_0^2)$ con longitud de coherencia $\xi_h = \hbar/(2m c_0)$, dimensionally exacta ($\mathrm{J/m^3}$) y con $[\gamma_Q/r^4] = \mathrm{kg/m^3}$. Se distingue explicitamente de la energia compresiva bulk $w_{\mathrm{comp}} = (\Delta P)^2/(2\rho_m c_0^2) \propto 1/r^2$.
 - **Corregido (signo de $\Gamma_0$ en Corolario 2.1):** se reemplazo el limite *hard-core* ($\beta \gg 1$, que daba $\Gamma_0 < 0$ y un potencial repulsivo $C < 0$ sin estados ligados) por la condicion de admisibilidad de estados ligados $0 \le \beta < (1-\widehat{\Pi})/(3+\widehat{\Pi}) = 3/13 \approx 0.2308$, que garantiza $\Gamma_0 > 0$ y $C > 0$.
@@ -37,6 +47,7 @@ En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transvers
 
 ### 1.5 Aislamiento de $\phi$ (razón áurea)
 - **Corregido en v0.4:** $\phi$ fue eliminado de las ecuaciones macroscópicas de gravedad y termodinámica en `M06`, `M07`, `M08`, `M10` y de la conjetura de estructura fina en `M13`.
+- **Cuarentena (dic 2026):** `M04` y `M05` se movieron a `exploratory/disconnected_branches/`; no derivan de la accion M00 y quedan fuera del programa de gravedad/cosmologia.
 - **Pendiente en M04/M05:** $\phi$ queda aislado exclusivamente al subproblema de estabilidad no-resonante KAM en vórtices (`M04`, `M05`). Falta resolver numéricamente el determinante de Widnall–Tsai en `M05` para verificar si existe un mínimo de estabilidad real (en $\phi^{-2}$ o en otro valor).
 
 ---
