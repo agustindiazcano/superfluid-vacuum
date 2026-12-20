@@ -48,6 +48,11 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
    - Auditado `VLU_test05/galactic_engine.py`: generaba datos sinteticos (*mock*) desde su propia formula VL para compararse contra MOND/LCDM; descartado frente al benchmark real SPARC de `M14`.
    - Agregados `*.fits` y `*.bsp` a `.gitignore`, y creados `experiments/solar_system/solar_system_benchmark_jax.py` (0 parametros por planeta contra NASA JPL DE421), `experiments/galactic_mass/cosmosweb_mass_benchmark.py` (split 50/50 sin *data leakage*) y `plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`.
 
+8. **Ejecucion de los 3 benchmarks reales (`EXEC_06`):**
+   - **SPARC justo (`M14/sparc_benchmark.py`, 175 galaxias, 3389 puntos):** `VSV fluid+cutoff` (2p global) logra `RMSE = 22.81 km/s`, `RAR = 0.1955 dex`, `BIC = 69842.0` -> supera a $\Lambda$CDM Abundance Matching ($\Delta\mathrm{BIC} = -543{,}920$) y a MOND RAR ($\Delta\mathrm{BIC} = -191.5$), y **pasa Cassini en Saturno** ($\Delta g = 3.44\times 10^{-39}\,\mathrm{m/s^2}$).
+   - **COSMOSWeb JWST ($0.5 < z \le 5.0$, 496,730 galaxias, 50% holdout sin *leakage*):** guardado en `experiments/galactic_mass/results_summary.csv`; con colores JWST baja a `MAD = 0.2089 dex` (5p) y `0.2877 dex` (3p).
+   - **Sistema Solar JAX vs. NASA JPL DE421 (10 anos, 0p/planeta):** GR 1PN da `0.74 km` en Mercurio; Newton `3,384.93 km`; **VSV `M08` ($\gamma=1/6$, $1/r^3$ estatico) da `9,304.80 km` (falsado)**, confirmando que la unica via coherente es Ruta B (`M10` metrica acustica 1PN), lo que tambien resuelve la contradiccion $c_L$ con `M09`.
+
 ---
 
 ## Proximo paso recomendado al retomar

@@ -11,10 +11,10 @@ Leyenda:
 
 ## 🔴 Critico / Bloqueante (Filtro arXiv / Physical Review)
 
-- [ ] **Resolver tension del modo longitudinal $c_L = c/\sqrt{6}$ (`M08`) vs. `M09` y `M13` + cotas PPN y pulsares binarios** -> ver [`plans/EXEC_01_LONGITUDINAL_AND_PPN.md`](plans/EXEC_01_LONGITUDINAL_AND_PPN.md):
-  - [ ] Calcular $\gamma_{\mathrm{PPN}}$ y $\beta_{\mathrm{PPN}}$ conjuntos de `M00` + `M08` + `M10` y contrastar contra Cassini ($|\gamma_{\mathrm{PPN}}-1| < 2.3\times 10^{-5}$) y LLR ($|\beta_{\mathrm{PPN}}-1| < 8\times 10^{-5}$).
-  - [ ] Calcular potencia de radiacion escalar longitudinal en pulsares binarios (Hulse-Taylor PSR B1913+16, precision $0.2\%$ en $\dot{P}_b$).
-  - [ ] Decidir entre Ruta A (brecha de masa Yukawa), Ruta B (derivar Mercurio desde la metrica acustica completa y descartar politropo $\gamma=1/6$) o Ruta C (apantallamiento no lineal).
+- [ ] **Migrar `M08` a Ruta B (metrica acustica 1PN) tras falsacion DE421** -> ver [`plans/EXEC_01_LONGITUDINAL_AND_PPN.md`](plans/EXEC_01_LONGITUDINAL_AND_PPN.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
+  - [x] **Falsacion numerica en JAX vs. NASA JPL DE421 (10 anos, 0p):** la fuerza radial $1/r^3$ de `M08` ($\gamma=1/6$) da `9,304.80 km` de error en Mercurio (peor que Newton `3,384.93 km`), mientras GR 1PN da `0.74 km`.
+  - [ ] Reescribir `M08` adoptando Ruta B (geodesicas temporales de la metrica acustica 1PN de `M10`), eliminando el politropo $\gamma=1/6$ y cerrando la contradiccion $c_L = c/\sqrt{6}$ con `M09`.
+  - [ ] Verificar $\gamma_{\mathrm{PPN}}, \beta_{\mathrm{PPN}}$ (Cassini/LLR) y Hulse-Taylor en la formulacion Ruta B.
 - [ ] **Derivar el perfil de nucleo finito sin postular Plummer a mano (`M07` + `M00`)** -> ver [`plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md`](plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md):
   - [ ] Resolver la BVP no lineal de Euler-Lagrange de $\mathcal{U}(\rho) + \frac{\hbar^2}{8m^2\rho}|\nabla\rho|^2$ con `scipy.integrate.solve_bvp`.
   - [ ] Verificar si la cola asintotica es $1/r$ o exponencial (Yukawa) y acotar el error frente a Plummer.
@@ -27,14 +27,14 @@ Leyenda:
 
 ## 🟡 Importante / Desarrollo
 
-- [ ] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
-  - [x] Importados 176 archivos reales de SPARC (`M14/SPARC_MassModels/`) y corrido benchmark completo (`M14/sparc_benchmark.py`) con NFW (350p), MOND RAR (1p), VSV-simple (1p), VSV-n2 (1p), desglose enanas/intermedias/masivas y cross-validation ciega.
-  - [ ] Evaluar NFW con *abundance matching* global (mismos grados de libertad que VSV/MOND en out-of-sample) y probar transicion exponencial tipo superfluido que pase Cassini ($\Delta g < 10^{-14}\,\mathrm{m/s^2}$ en Saturno) sin perder frente a MOND RAR en SPARC.
-  - [ ] Incorporar catalogo de cumulos de galaxias (ej. Tian et al. 2020 / CLASH) para testear generalizacion a escala de cumulos (SPARC solo contiene galaxias).
-- [ ] **Ejecutar benchmarks del Sistema Solar (JAX/DE421) y masa galactica (JADES/COSMOSWeb)** -> ver [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
-  - [x] Creados `experiments/solar_system/solar_system_benchmark_jax.py` (0 parametros por planeta contra NASA JPL DE421) y `experiments/galactic_mass/cosmosweb_mass_benchmark.py` (sin *data leakage*, `*.fits`/`*.bsp` en `.gitignore`).
-  - [ ] Ejecutar el benchmark JAX del Sistema Solar sobre `de421.bsp` (10 anos), sumar geodesicas 1PN de `M10` (Ruta B) y guardar tabla de RMS en km.
-  - [ ] Correr el benchmark limpio sobre `COSMOSWeb_mastercatalog_v1.fits` y `hlsp_jades_...fits` locales y guardar CSV resumido.
+- [ ] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
+  - [x] Benchmark justo global (`M14/sparc_benchmark.py`, 175 galaxias, 3389 puntos): `VSV fluid+cutoff` (2p global) supera a **$\Lambda$CDM Abundance Matching** ($\Delta\mathrm{BIC}=-543{,}920$, RMSE `22.81` vs `57.14 km/s`), supera a **MOND RAR** ($\Delta\mathrm{BIC}=-191.5$), y **pasa Cassini en Saturno** ($\Delta g = 3.44\times 10^{-39}\,\mathrm{m/s^2}$).
+  - [ ] Derivar la ley `VSV fluid+cutoff` desde la accion de superfluido con gradiente critico (`M00`) y redactar el manuscrito `M14`.
+  - [ ] Incorporar catalogo de cumulos de galaxias (Tian et al. 2020 / CLASH) para testear generalizacion a escala de cumulos.
+- [ ] **Completar benchmarks del Sistema Solar (JAX/DE421) y masa galactica $z \le 5$ (JADES/COSMOSWeb)** -> ver [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
+  - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra NASA JPL DE421 (10 anos) -> falsado `M08` estatico (`9,304.80 km` vs GR 1PN `0.74 km`).
+  - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb ($0.5 < z \le 5.0$, 50% holdout sin *leakage*): MAD `0.2089 dex` (5p OLS multibanda) y `0.2877 dex` (3p fisico + colores), guardado en `experiments/galactic_mass/results_summary.csv`.
+  - [ ] Extender el estimador limpio de masa $z \le 5$ al catalogo local de JADES (`hlsp_jades_...fits`).
 - [ ] **Verificar cotas de invariancia de Lorentz y principio de equivalencia debil:**
   - [ ] Dispersión de fotones de alta energia (Fermi-LAT GRB) en el sector transversal de `M00`/`M09`.
   - [ ] Universalidad de caida libre (MICROSCOPE $< 10^{-15}$) para la definicion $V_d = m/\rho_m$ en `M07`.
