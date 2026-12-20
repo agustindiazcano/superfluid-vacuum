@@ -10,8 +10,6 @@ dirs = [
     ("M01", "M01_exclusion_floor.tex"),
     ("M02", "M02_dimensional_screening.tex"),
     ("M03", "M03_kepler_void_fraction.tex"),
-    ("M04", "M04_diophantine-vortex-nonresonance.tex"),
-    ("M05", "M05_hollow_core_spectral.tex"),
     ("M06", "M06_pressure_interaction_law.tex"),
     ("M07", "M07_regularized_pressure_potential.tex"),
     ("M08", "M08_polytropic_perihelion.tex"),

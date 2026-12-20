@@ -2,7 +2,7 @@
 
 Plan ordenado por prioridad para ejecutar al iniciar la proxima sesion (tras leer `LAST_CONTEXT.md` y `PENDING.md` segun `AGENTS.md` seccion 0).
 
-**Patron rector descubierto en esta sesion:** en todas las escalas donde VSV funciona (`M13` atomo, `M05` vortices, `M14` galaxias SPARC), el mecanismo exitoso es una **transicion de regimen controlada por un umbral critico** ($0 \le \beta < 3/13$, $g_{\mathrm{sat}}$ y $g_{\mathrm{cut}}$, energia gradiente $w_Q \propto |\nabla P|^2$). En cambio, falla cuando se impone una ley estatica unica sin dispersion ni metrica (`M08` estatico en DE421, `VSV pure` en Pantheon+, `VSV simple` en Saturno).
+**Patron rector descubierto en esta sesion:** en todas las escalas donde VSV funciona (`M13` atomo, `M14` galaxias SPARC), el mecanismo exitoso es una **transicion de regimen controlada por un umbral critico** ($0 \le \beta < 3/13$, $g_{\mathrm{sat}}$ y $g_{\mathrm{cut}}$, energia gradiente $w_Q \propto |\nabla P|^2$). En cambio, falla cuando se impone una ley estatica unica sin dispersion ni metrica (`M08` estatico en DE421, `VSV pure` en Pantheon+, `VSV simple` en Saturno).
 
 ---
 

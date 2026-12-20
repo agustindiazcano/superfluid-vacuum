@@ -24,8 +24,6 @@ MODULE_META = {
     "M01": ("Exclusion Floor (D+1)", "M01/M01_v01/M01_exclusion_floor_v01.tex", "green"),
     "M02": ("Dimensional Screening", "M02/M02_dimensional_screening.tex", "yellow"),
     "M03": ("Kepler Void Bound", "M03/M03_kepler_void_fraction.tex", "green"),
-    "M04": ("Diophantine Non-Resonance", "M04/M04_diophantine-vortex-nonresonance.tex", "yellow"),
-    "M05": ("Hollow-Core Vortex Stability", "M05/M05_hollow_core_spectral.tex", "yellow"),
     "M06": ("Pressure Interaction Law", "M06/M06_pressure_interaction_law.tex", "yellow"),
     "M07": ("Regularized Core Potential", "M07/M07_regularized_pressure_potential.tex", "green"),
     "M08": ("Perihelion (No-Go Static -> Route B)", "M08/M08_polytropic_perihelion.tex", "red"),

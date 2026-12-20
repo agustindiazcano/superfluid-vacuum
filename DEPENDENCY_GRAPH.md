@@ -19,8 +19,6 @@ flowchart TD
   M01["M01: Exclusion Floor (D+1) [Lean4]"]:::verified
   M02["M02: Dimensional Screening"]:::partial
   M03["M03: Kepler Void Bound [Lean4]"]:::verified
-  M04["M04: Diophantine Non-Resonance"]:::partial
-  M05["M05: Hollow-Core Vortex Stability"]:::partial
   M06["M06: Pressure Interaction Law"]:::partial
   M07["M07: Regularized Core Potential [Lean4]"]:::verified
   M08["M08: Perihelion (No-Go Static -> Route B) [Lean4]"]:::open
@@ -32,44 +30,48 @@ flowchart TD
   M14["M14: Galactic SPARC Fluid+Cutoff [Lean4]"]:::partial
 
   M00 --> M07
+  M00 --> M08
   M00 --> M09
+  M00 --> M10
   M00 --> M13
   M00 --> M14
   M01 --> M00
+  M02 --> M00
   M03 --> M00
-  M05 --> M00
   M06 --> M00
   M07 --> M00
+  M07 --> M08
   M07 --> M10
   M08 --> M00
   M09 --> M00
-  M09 --> M08
   M10 --> M00
   M10 --> M08
   M10 --> M11
+  M10 --> M13
   M10 --> M14
   M11 --> M00
   M12 --> M00
-  M12 --> M13
+  M12 --> M10
   M13 --> M00
+  M13 --> M08
+  M14 --> M00
+  M14 --> M08
 ```
 
 ## Verification and LaTeX Label Inventory
 
 | Module | Status | Lean 4 File (Theorems) | Pytest Coverage | LaTeX Labels |
 | :--- | :--- | :--- | :--- | ---: |
-| **M00** | Yellow (Partial/Cond.) | `M00_YukawaSeparation.lean` (4 thms) | None | 10 |
+| **M00** | Yellow (Partial/Cond.) | `M00_YukawaSeparation.lean` (4 thms) | None | 15 |
 | **M01** | Green (Lean4+SymPy) | `M01_ExclusionFloor.lean` (6 thms) | `test_m01_exclusion_floor_unique_minimizer` | 3 |
 | **M02** | Yellow (Partial/Cond.) | None | None | 3 |
 | **M03** | Green (Lean4+SymPy) | `M03_KeplerBound.lean` (3 thms) | `test_m03_kepler_void_fraction_bound` | 7 |
-| **M04** | Yellow (Partial/Cond.) | None | None | 7 |
-| **M05** | Yellow (Partial/Cond.) | None | `test_m05_boundary_condition_dimensions_and_matrix` | 11 |
 | **M06** | Yellow (Partial/Cond.) | None | None | 20 |
 | **M07** | Green (Lean4+SymPy) | `M07_PlummerPeak.lean` (4 thms) | `test_m07_plummer_force_peak_and_limits` | 38 |
-| **M08** | Red (Open/Migration) | `M08_NoGoStatic.lean` (6 thms) | `test_m08_binet_precession_and_sound_speed_ratio`, `test_m08_no_go_static_vs_gr_1pn` | 28 |
+| **M08** | Red (Open/Migration) | `M08_NoGoStatic.lean` (6 thms) | `test_m08_binet_precession_and_sound_speed_ratio`, `test_m08_no_go_static_vs_gr_1pn` | 19 |
 | **M09** | Yellow (Partial/Cond.) | None | None | 16 |
 | **M10** | Yellow (Partial/Cond.) | None | None | 13 |
 | **M11** | Yellow (Partial/Cond.) | None | None | 10 |
 | **M12** | Red (Open/Migration) | `M12_StaticNoGo.lean` (6 thms) | None | 0 |
 | **M13** | Green (Lean4+SymPy) | `M13_GruneisenSign.lean` (6 thms) | `test_m13_gruneisen_parameter_sign_window_and_dimensions` | 25 |
-| **M14** | Yellow (Partial/Cond.) | `M14_MonotonicityBound.lean` (5 thms) | `test_m14_fluid_cutoff_asymptotics` | 10 |
+| **M14** | Yellow (Partial/Cond.) | `M14_MonotonicityBound.lean` (5 thms) | `test_m14_fluid_cutoff_asymptotics` | 12 |

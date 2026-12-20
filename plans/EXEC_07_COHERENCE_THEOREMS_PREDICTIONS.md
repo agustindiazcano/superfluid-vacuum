@@ -30,7 +30,9 @@ Una sola estructura explica todos los modulos: el condensado $\psi = \sqrt{\rho}
 
 Puentes cuantitativos ya establecidos: $\mathcal{K} = G\rho_0$ (Bernoulli = M07); radio de equilibrio de flujos $r_0 = (2GM/H_0^2)^{1/3} \approx 1.4$ Mpc para $1.5\times10^{12} M_\odot$ (escala de la superficie de velocidad cero del Grupo Local; metrica de McVittie).
 
-Coincidencias numericas **no** usadas como resultados: $g_{sat}/(cH_0) = 0.17$-$0.18$ ($1/2\pi = 0.159$); $\xi_h = r_p/2$ con $c_L = c$ implica $m c^2 \approx 117$ MeV.
+Las coincidencias numericas sin derivacion desde M00 se retiraron de este plan (ver `exploratory/disconnected_branches/README.md`).[^mond]
+
+[^mond]: Relacion empirica conocida de MOND, no derivada en VSV: $g_{sat}/(cH_0) \approx 0.17$.
 
 ---
 
