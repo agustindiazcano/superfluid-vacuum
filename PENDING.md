@@ -14,8 +14,8 @@ Leyenda:
 - [ ] **Hoja de ruta maestra `EXEC_08` (33 tareas, Gates 0-6):** ver [`plans/EXEC_08_MASTER_ROADMAP.md`](plans/EXEC_08_MASTER_ROADMAP.md) y [`plans/roadmap_manifest.json`](plans/roadmap_manifest.json). Estado al 2026-12-20:
   - [x] Gate 0 (higiene: cuarentena M04/M05, coincidencias retiradas, check `verification/test_doc_hygiene.py`).
   - [x] 3.1 No-go de espin 2 (`formal/VSVFormal/M00_Spin2NoGo.lean`, `verification/test_m00_dof.py`).
-  - [x] Auditoria Gate 1 (`plans/AUDIT_01_M00_COHERENCE.md`): 1.5 marco preferente **FALSADO** (version galileana), 1.6 arrastre de marcos **FALSADO** (solo fase), 1.1/1.3/1.4/5.2 Condicionales.
-  - [ ] 1. 🔴 **1.7** Reformulacion covariante de N cuerpos sin terminos $\sqrt{M}$ (cuello de botella del sector gravitatorio).
+  - [x] Auditoria Gate 1 (`plans/AUDIT_01_M00_COHERENCE.md`): 1.1/1.3/1.4/1.5/1.6/5.2 Condicionales (1.5 y 1.6 corregidos: la prescripcion galileana irrotacional falla, pero M00 es elastico e invariante de Lorentz con $c_L = c$, y el rotlet transversal da la forma de Lense-Thirring).
+  - [ ] 1. 🔴 **1.7** Ley de flujo de N cuerpos con $c_L = c$, sin terminos $\sqrt{M}$ y sin perder el lensing (cuello de botella del sector gravitatorio).
   - [ ] 2. 🔴 **3.3** Extension minima de espin 2 (la tetrada emergente es la unica candidata que pasa GW170817 sin ajuste fino).
   - [ ] 3. 🟡 **1.2** Bernoulli-Cassini y no-go del factor conforme en Lean.
   - [ ] 4. 🟡 **2.1** Ventana de $g_{cut}$ en 5-200 UA con reajuste de orbita (Saturno, Neptuno, Pluton, Pioneer, New Horizons) y senal Sedna/ETNOs.

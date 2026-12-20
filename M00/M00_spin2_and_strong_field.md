@@ -12,6 +12,7 @@ The quadratic action M00 has a single configuration field, the displacement `u`.
 | Spectrum | 2 × `ω² = (μ_m/ρ0) k²` (photon) + 1 × `ω² = c_L²k² + ħ²k⁴/4m²` (Bogoliubov) | same file |
 | Helicities | Only 0 and ±1. On vectors, `J³ = −J`, so `J²v = −4v` forces `v = 0` | `formal/VSVFormal/M00_Spin2NoGo.lean` |
 | Emergent metric | `g_ij = (ρ/c) δ_ij` for any `δρ, δv`: zero TT projection (`h_+ = h_× = 0`) | Lean + SymPy |
+| Elastic medium (not a fluid) | The strain `sym(k ⊗ e)` of any displacement wave has no helicity-2 components. The no-go holds for MacCullagh and Lamé solids too | Lean `elastic_strain_no_helicity_two` |
 | Witness | A symmetric tensor does carry helicity 2 (`J² h_+ = −4 h_+`), so the criterion is not vacuous | Lean `tensor_has_helicity_two` |
 
 **Observational consequence.** Without a tensor sector, a binary can lose energy only through phonons, which have helicity 0. Taking `Ṗb = 0`, Hulse–Taylor (`Ṗb/Ṗb,GR = 0.9983 ± 0.0016`) excludes it at about 600σ. A pure scalar channel is also disfavoured by the three-detector polarization test of GW170814. Detecting gravitational waves at all already requires something that M00 does not have.

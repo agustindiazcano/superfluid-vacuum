@@ -21,23 +21,23 @@ Etiquetas epistémicas: `Verificado`, `Condicional`, `Coincidencia`, `Abierto`, 
 | 1.1 Luz sobre el flujo | Condicional | El cono del modo transversal advectado coincide con el cono nulo de PG en orden eikonal. La cizalla es ~1e-14 a la frecuencia de Cassini. Depende de `μ_m ∝ ρ` (1.2) |
 | 1.3 WEP | Condicional | Arquímedes y la geodésica son el mismo efecto: sumarlos da 2g. La WEP exige `ρ0 V_d/m = 1` universal a 1e-12. Hoy es hipótesis, no derivación |
 | 1.4 Sumidero | Condicional | `∇·v = 3H − (3/2)√(2GM) r^(−3/2)` en el vacío. Con `ρ = ρ0` hace falta una fuente distribuida; con `S = 0`, `ρ ∝ r^(−3/2)` hace variar G (LLR) |
-| **1.5 Marco preferente** | **Falsado** | Para un cuerpo lento, `U = −½|v|²`. Una deriva w o un segundo flujo agrega `w·v_in` y `v1·v2 ∝ √(M1M2)`, términos por debajo de 1PN y no analíticos en la masa: 17,6 × Newton a 1 UA con w = 370 km/s, y unas 40 × la atracción de la Tierra sobre la Luna |
-| **1.6 Arrastre de marcos** | **Falsado** (solo fase) | Un flujo irrotacional da arrastre nulo, y GP-B lo excluye a ~5σ. La ruta de vorticidad distribuida sigue abierta |
+| 1.5 Marco preferente | Condicional (corregido) | Si los flujos se suman como velocidades galileanas, aparecen `w·v_in` y `v1·v2 ∝ √(M1M2)` (17,6 × Newton a 1 UA): esa **prescripción** queda falsada. Pero no es de M00: con `c_L = c`, la acción cuadrática es exactamente invariante de Lorentz y una deriva uniforme no se observa. Falta la ley de flujo de una fuente en movimiento y comprobar que la luz siga viendo el flujo (tarea 1.7) |
+| 1.6 Arrastre de marcos | Condicional (corregido) | Solo con la fase irrotacional el arrastre es nulo. Pero el sector transversal MacCullagh no es irrotacional: el campo de un par puntual es el rotlet `J×r/r³`, la forma exacta de Lense-Thirring. Además, M14 pone al Sistema Solar en fase normal. Falta derivar la amplitud `2GJ/c²` |
 | 3.1 No-go de espín 2 | Verificado | `formal/VSVFormal/M00_Spin2NoGo.lean`, `verification/test_m00_dof.py`: 3 grados de libertad (helicidades 0, ±1), y la métrica acústica no tiene parte TT |
 | 3.3 Extensión de espín 2 | Abierto | El tensor genérico tiene 6 modos y una velocidad de helicidad 2 independiente, así que necesita ajuste fino. Fierz–Pauli/tétrada deja 2 modos lumínicos. Ver `M00/M00_spin2_and_strong_field.md` |
 | 5.2 Dispersión | Condicional | M00 cuadrático da `ω² = c²k²` exacta, sin birrefringencia. Cualquier término de gradiente en la rama fotónica debe tener l < ~2e-26 m (GRB 090510) |
 
-**Consecuencia:** los benchmarks contra DE421 usan las ecuaciones EIH de RG para N cuerpos, no un flujo VSV de N cuerpos. La tarea 1.7 (reformulación covariante de N cuerpos) pasa a ser el cuello de botella del sector gravitatorio, junto con el espín 2.
+**Consecuencia:** los benchmarks contra DE421 usan las ecuaciones EIH de RG para N cuerpos, no un flujo VSV de N cuerpos. La tarea 1.7 (la ley de flujo de N cuerpos con `c_L = c`) es el cuello de botella del sector gravitatorio, junto con el espín 2. **Corrección del 2026-12-20:** la primera pasada había declarado falsados 1.5 y 1.6 suponiendo un fluido galileano irrotacional, pero el medio de M00 es elástico (MacCullagh) y es invariante de Lorentz con `c_L = c`.
 
 ## Camino crítico
 
-1. **1.7** Reformulación de N cuerpos sin términos `√M`: un medio con invariancia de Lorentz efectiva o un arrastre local. Si falla, el sector gravitatorio queda falsado.
+1. **1.7** Ley de flujo de N cuerpos con `c_L = c`, sin términos `√M`. Debe mantener el lensing, porque en un medio relativista con `c_s = c` la métrica de Bilić es conforme y la luz no vería el flujo. Si falla, el sector gravitatorio queda falsado.
 2. **3.3** Extensión mínima de espín 2 con `c_GW = c` por estructura. Desbloquea 3.2, 3.4 y 3.5.
 3. **2.1 / 2.2** La predicción propia (`g_cut`) y la forma de campo de M14. Son independientes de 1.7 como fenomenología, pero pierden sentido si 1.7 falla.
 
 ## Próximas 3 tareas listas para ejecutar
 
-1. **1.7** (P0): escribir el Lagrangiano de N cuerpos de un medio con invariancia de Lorentz emergente y comprobar en SymPy si desaparecen los términos `w·v_in` y `v1·v2`.
+1. **1.7** (P0): con `c_L = c`, obtener el campo de una fuente en movimiento (la transformada de Lorentz del estático) y comprobar en SymPy que desaparece `w·v_in` sin perder la deflexión de la luz.
 2. **1.2** (P1): formalizar Bernoulli–Cassini y el no-go del factor conforme en `formal/VSVFormal/M00_BernoulliCassini.lean`.
 3. **2.2** (P1): solver QUMOND por FFT con EFE, el test de la masa puntual y DF2/DF4 con el estimador del virial.
 
@@ -61,8 +61,8 @@ graph LR
   T1_2["1.2 Abierto"]
   T1_3["1.3 Condicional"]
   T1_4["1.4 Condicional"]
-  T1_5["1.5 Falsado"]
-  T1_6["1.6 Falsado"]
+  T1_5["1.5 Condicional"]
+  T1_6["1.6 Condicional"]
   T1_7["1.7 Abierto"]
   T2_1["2.1 Abierto"]
   T2_2["2.2 Abierto"]
@@ -150,9 +150,9 @@ Datasets y objetivos:
 | 1.2 | Bernoulli-Cassini y no-go del factor conforme en Lean 4; s = 1 por simetria? | pendiente | Abierto | 0.3 | Si s != 1 no sale de una simetria y c_L <= c, |1-s| < 4.6e-5 es ajuste fino => marcar Condicional permanente; si ademas falla Cassini => FALSADO | `cd formal && lake build` |
 | 1.3 | WEP/SEP: doble conteo Arquimedes vs geodesica; V_d/m para quarks, enlace nuclear y EM | en curso | Condicional | 0.3 | Si V_d/m depende de la composicion a > 1e-12 (diferencias de energia de enlace ~1e-3) => FALSADO por MICROSCOPE | `python -m pytest verification/ -q  # test_archimedes_and_geodesic_double_count` |
 | 1.4 | Sumidero distribuido: div v = 3H - (3/2) sqrt(2GM) r^(-3/2); fuente local S(r,t) y constancia de G | en curso | Condicional | 0.3 | Si no existe S local y la alternativa rho ∝ r^(-3/2) hace variar G = K/rho => FALSADO por LLR | `python -m pytest verification/ -q  # test_divergence_of_combined_flow_requires_distributed_source` |
-| 1.5 | Marco preferente: deriva w ~ 370 km/s y superposicion N-cuerpos (alpha_1..3) | hecho | Falsado | 0.3 | Resultado: termino cruzado w.v_in de orden sqrt(M) w (17.6 x Newton a 1 UA; ~40 x para la Luna) => FALSADO para medio galileano con flujos superpuestos | `python -m pytest verification/ -q  # test_galilean_preferred_frame_term_is_half_pn` |
-| 1.6 | Gravitomagnetismo: g_tphi = -2GJ sin^2(theta)/(c^3 r) desde vorticidad | en curso | Falsado | 0.3 | Flujo de fase irrotacional => arrastre nulo, excluido por GP-B a ~5 sigma (FALSADO). Ruta abierta: vorticidad distribuida; si no da 2GJ/c^2 r^3 a +-1% => FALSADO | `python -m pytest verification/ -q  # test_frame_dragging_needs_vorticity_in_vacuum` |
-| 1.7 | Reformulacion N-cuerpos covariante (medio con invariancia de Lorentz efectiva o arrastre local) que cancele w.v y v1.v2 | pendiente | Abierto | 1.5, 1.6 | Si ninguna reformulacion elimina los terminos O(sqrt(M1 M2)) y O(sqrt(M) w) sin ajuste fino => el sector gravitatorio VSV queda FALSADO | `python -m pytest verification/ -q` |
+| 1.5 | Marco preferente: deriva w ~ 370 km/s y superposicion N-cuerpos (alpha_1..3) | en curso | Condicional | 0.3 | Prescripcion galileana (flujos sumados como velocidades galileanas): termino w.v_in de orden sqrt(M) w, 17.6 x Newton a 1 UA => FALSADA. Pero M00 con c_L = c es invariante de Lorentz (test_m00_quadratic_action_is_lorentz_invariant_at_cL_equal_c). Kill: si con c_L = c la luz deja de ver el flujo (metrica de Bilic conforme) y no hay otra fuente de lensing, o si alpha_2 >= 1.6e-9 => FALSADO | `python -m pytest verification/ -q  # test_galilean_preferred_frame_term_is_half_pn` |
+| 1.6 | Gravitomagnetismo: g_tphi = -2GJ sin^2(theta)/(c^3 r) desde el sector transversal (rotlet) | en curso | Condicional | 0.3 | Solo fase irrotacional => arrastre nulo (excluido por GP-B). El sector transversal MacCullagh da exactamente la forma J x r / r^3 (rotlet), y M14 pone al Sistema Solar en fase normal. Kill: si la amplitud derivada del acople par-medio no es 2GJ/c^2 a +-1% (GP-B, LAGEOS/LARES) => FALSADO | `python -m pytest verification/ -q  # test_frame_dragging_needs_vorticity_in_vacuum` |
+| 1.7 | Ley de flujo de fuentes en movimiento y de N cuerpos con c_L = c (medio Lorentz-invariante): sin terminos w.v_in ni v1.v2, manteniendo el lensing | pendiente | Abierto | 1.5, 1.6 | Si ninguna reformulacion elimina los terminos O(sqrt(M1 M2)) y O(sqrt(M) w) sin ajuste fino => el sector gravitatorio VSV queda FALSADO | `python -m pytest verification/ -q` |
 
 Datasets y objetivos:
 

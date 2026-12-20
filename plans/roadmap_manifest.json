@@ -224,8 +224,8 @@
       "blocks": [
         "1.7"
       ],
-      "status": "done",
-      "epistemic_tag": "Falsado",
+      "status": "in_progress",
+      "epistemic_tag": "Condicional",
       "target_files": [
         "plans/AUDIT_01_M00_COHERENCE.md"
       ],
@@ -239,7 +239,7 @@
         "LLR (orbita lunar)"
       ],
       "lean_target": null,
-      "kill_criterion": "Resultado: termino cruzado w.v_in de orden sqrt(M) w (17.6 x Newton a 1 UA; ~40 x para la Luna) => FALSADO para medio galileano con flujos superpuestos",
+      "kill_criterion": "Prescripcion galileana (flujos sumados como velocidades galileanas): termino w.v_in de orden sqrt(M) w, 17.6 x Newton a 1 UA => FALSADA. Pero M00 con c_L = c es invariante de Lorentz (test_m00_quadratic_action_is_lorentz_invariant_at_cL_equal_c). Kill: si con c_L = c la luz deja de ver el flujo (metrica de Bilic conforme) y no hay otra fuente de lensing, o si alpha_2 >= 1.6e-9 => FALSADO",
       "verification_cmd": "python -m pytest verification/ -q  # test_galilean_preferred_frame_term_is_half_pn",
       "priority": "P0",
       "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
@@ -247,7 +247,7 @@
     {
       "id": "1.6",
       "stage": 1,
-      "title": "Gravitomagnetismo: g_tphi = -2GJ sin^2(theta)/(c^3 r) desde vorticidad",
+      "title": "Gravitomagnetismo: g_tphi = -2GJ sin^2(theta)/(c^3 r) desde el sector transversal (rotlet)",
       "sector": "M00/M10",
       "depends_on": [
         "0.3"
@@ -256,7 +256,7 @@
         "1.7"
       ],
       "status": "in_progress",
-      "epistemic_tag": "Falsado",
+      "epistemic_tag": "Condicional",
       "target_files": [
         "plans/AUDIT_01_M00_COHERENCE.md"
       ],
@@ -269,7 +269,7 @@
         "LAGEOS/LARES (Ciufolini 2019)"
       ],
       "lean_target": null,
-      "kill_criterion": "Flujo de fase irrotacional => arrastre nulo, excluido por GP-B a ~5 sigma (FALSADO). Ruta abierta: vorticidad distribuida; si no da 2GJ/c^2 r^3 a +-1% => FALSADO",
+      "kill_criterion": "Solo fase irrotacional => arrastre nulo (excluido por GP-B). El sector transversal MacCullagh da exactamente la forma J x r / r^3 (rotlet), y M14 pone al Sistema Solar en fase normal. Kill: si la amplitud derivada del acople par-medio no es 2GJ/c^2 a +-1% (GP-B, LAGEOS/LARES) => FALSADO",
       "verification_cmd": "python -m pytest verification/ -q  # test_frame_dragging_needs_vorticity_in_vacuum",
       "priority": "P1",
       "parsimony_rule": "Sin parametros por objeto, funciones a medida ni terminos ad hoc; todo desde M00 o una extension minima declarada y auditada aparte."
@@ -277,7 +277,7 @@
     {
       "id": "1.7",
       "stage": 1,
-      "title": "Reformulacion N-cuerpos covariante (medio con invariancia de Lorentz efectiva o arrastre local) que cancele w.v y v1.v2",
+      "title": "Ley de flujo de fuentes en movimiento y de N cuerpos con c_L = c (medio Lorentz-invariante): sin terminos w.v_in ni v1.v2, manteniendo el lensing",
       "sector": "M00",
       "depends_on": [
         "1.5",

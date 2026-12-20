@@ -305,14 +305,21 @@ flow is $(\ddot a/a)\,\mathbf{r}$. This is the starting point of the M12 pivot.
     $\mathbf{v}_1\cdot\mathbf{v}_2 \propto \sqrt{M_1M_2}$. These terms are below
     1PN order and are not analytic in the masses. Their force relative to
     Newton is $\sqrt2\,w/v_{\mathrm{circ}}$: about 18 for the Sun at the CMB
-    dipole speed, and about 40 for the Moon. The Galilean medium with
-    linearly superposed flows is therefore falsified
-    (\texttt{verification/test\_m00\_audit.py}). The DE421 benchmarks use the
-    GR EIH equations for the $N$-body problem, not a VSV $N$-body flow.
-    \item \textbf{Frame dragging.} The irrotational phase flow gives
-    $g_{0i} = -v_i$ with $\nabla\times\mathbf{v} = 0$. Lense--Thirring needs a
-    dipolar vorticity in vacuum, so the phase sector alone predicts no frame
-    dragging, against Gravity Probe B at $5\sigma$.
+    dipole speed, and about 40 for the Moon. This falsifies the Galilean
+    prescription with linearly superposed flows, but that prescription is
+    not part of \eqref{eq:L_quad}. For $c_L = c$ and $\mu_m/\rho_0 = c^2$, the
+    combination $|\nabla\times\mathbf{u}|^2 + (\nabla\cdot\mathbf{u})^2 - \sum_{ij}(\partial_i u_j)^2$
+    is a total divergence, and \eqref{eq:L_quad} becomes three Lorentz-invariant
+    wave equations at speed $c$. The open problem is the flow law of a moving
+    source that keeps light bending: for $c_s = c$ the relativistic acoustic
+    metric is conformal (\texttt{verification/test\_m00\_audit.py}). The DE421
+    benchmarks use the GR EIH equations for the $N$-body problem.
+    \item \textbf{Frame dragging.} The irrotational phase flow alone gives no
+    frame dragging. The transverse MacCullagh sector is not irrotational: the
+    field of a point couple, $\mathbf{u} = \mathbf{T}\times\mathbf{r}/r^3$, solves
+    $\nabla\times\nabla\times\mathbf{u} = 0$ outside the source and has exactly
+    the Lense--Thirring shape. M14 also places the Solar System in the normal
+    phase. The amplitude $(2G/c^2)\mathbf{J}$ remains to be derived.
 \end{enumerate}
 \end{remark}
 

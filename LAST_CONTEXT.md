@@ -95,8 +95,10 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
 13. **Gate 0 + auditoria Gate 1 + no-go de espin 2 + hoja de ruta `EXEC_08` (2026-12-20):**
    - `M04`/`M05` en cuarentena (`exploratory/disconnected_branches/`); 117 MeV retirado; check `verification/test_doc_hygiene.py` en CI.
    - `formal/VSVFormal/M00_Spin2NoGo.lean` (11 modulos Lean, 0 `sorry`) + `verification/test_m00_dof.py` (6 tests): M00 tiene 3 grados de libertad, helicidades 0 y $\pm1$, y la metrica acustica no tiene parte TT.
-   - `verification/test_m00_audit.py` (10 tests) y `plans/AUDIT_01_M00_COHERENCE.md`: la version galileana del marco preferente y de la superposicion de N cuerpos queda **falsada** ($\mathbf{w}\cdot\mathbf{v}_{in}$ = 17,6 veces Newton a 1 UA); el arrastre de marcos, **falsado** con solo el sector de fase; luz, WEP, sumidero y dispersion quedan Condicionales.
+   - `verification/test_m00_audit.py` (10 tests) y `plans/AUDIT_01_M00_COHERENCE.md`: la prescripcion galileana del marco preferente falla ($\mathbf{w}\cdot\mathbf{v}_{in}$ = 17,6 veces Newton a 1 UA), corregido despues en el item 14; luz, WEP, sumidero y dispersion quedan Condicionales.
    - `plans/EXEC_08_MASTER_ROADMAP.md` + `plans/roadmap_manifest.json` (33 tareas, DAG validado), `M00/M00_spin2_and_strong_field.md`, `plans/VSV_VS_GR_SCORECARD.md` (borrador).
+
+14. **Correccion de la auditoria Gate 1 (2026-12-20):** la primera pasada habia supuesto un fluido galileano irrotacional. M00 es elastico (MacCullagh): con $c_L = c$ la accion cuadratica es invariante de Lorentz (null Lagrangian verificado) y el rotlet transversal $\mathbf{J}\times\mathbf{r}/r^3$ da la forma de Lense-Thirring. 1.5 y 1.6 pasan de Falsado a Condicional; scorecard: pierde en 2 ejes (cumulos, ondas gravitacionales), no en 4. El no-go de espin 2 se extendio a solidos elasticos (`elastic_strain_no_helicity_two`).
 
 ## Proximo paso recomendado al retomar
 

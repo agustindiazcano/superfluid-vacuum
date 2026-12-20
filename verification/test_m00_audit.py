@@ -105,7 +105,9 @@ def test_mass_conserving_inflow_forces_order_one_density_contrast():
 
 # ---------------------------------------------------------------- 1.5 frame
 def test_galilean_preferred_frame_term_is_half_pn():
-    """FALSADO (Galilean M00 + geodesic coupling): slow-body potential gains w.v_in.
+    """Galilean prescription only (flows add as Galilean velocities): FALSADO.
+    This is an assumption, not part of M00; see the Lorentz-invariance test.
+    Slow-body potential gains w.v_in.
 
     L = 1/2 |xdot - V|^2 with V = v_in - w. xdot.V is a total derivative
     (V is a gradient), so U_eff = -1/2 |V|^2 = -mu/r + w.v_in - w^2/2.
@@ -141,9 +143,48 @@ def test_static_inflow_superposition_has_sqrt_mass_cross_term():
     assert sp.simplify(cross.subs({mu1: 4 * mu1, mu2: 4 * mu2}) / cross) == 4  # ∝ sqrt(mu1 mu2)
 
 
+def test_m00_quadratic_action_is_lorentz_invariant_at_cL_equal_c():
+    """Correction (2026-12-20): the 1.5 verdict applies only to a *Galilean*
+    prescription. With c_L = c (edge alpha = 1 of the M00 causal window) and
+    mu_m/rho0 = c^2, |curl u|^2 + (div u)^2 - sum_ij (d_i u_j)^2 is a null
+    Lagrangian (total divergence). Then
+        L2 = 1/2 rho0 sum_j [(d_t u_j)^2 - c^2 |grad u_j|^2]  (+ hbar^2 k^4 term),
+    three Lorentz-invariant wave equations with the speed of light. Uniform
+    motion w through the medium is unobservable at this order."""
+    from sympy.calculus.euler import euler_equations
+    t = sp.symbols("t")
+    u = [sp.Function(f"u{i}")(t, x, y, z) for i in range(3)]
+    X = (x, y, z)
+    dv = sum(sp.diff(u[i], X[i]) for i in range(3))
+    cl = [sp.diff(u[2], y) - sp.diff(u[1], z), sp.diff(u[0], z) - sp.diff(u[2], x), sp.diff(u[1], x) - sp.diff(u[0], y)]
+    Ldiff = sum(c_**2 for c_ in cl) + dv**2 - sum(sp.diff(u[j], X[i]) ** 2 for i in range(3) for j in range(3))
+    assert all(sp.simplify(e.lhs) == 0 for e in euler_equations(Ldiff, u, [t, x, y, z]))
+
+
 # ---------------------------------------------------------------- 1.6 Kerr
+def test_transverse_sector_rotlet_has_lense_thirring_shape():
+    """Correction (2026-12-20): the MacCullagh (transverse elastic) sector is
+    not irrotational. The field of a point couple T, u = T x r / r^3 (rotlet),
+    solves curl curl u = 0 outside the source, with div u = 0. It has exactly
+    the shape of the gravitomagnetic potential 2G (J x r)/(c^2 r^3). M14 also
+    places the Solar System (g >> g_cut) in the normal, non-superfluid phase,
+    so the irrotational argument does not apply there. Open: the amplitude
+    (couple = (2G/c^2) J?) must be derived, not fitted."""
+    T = sp.symbols("T", positive=True)
+    U = sp.Matrix([-y, x, 0]) * T / r**3
+
+    def curl(V):
+        return sp.Matrix([sp.diff(V[2], y) - sp.diff(V[1], z), sp.diff(V[0], z) - sp.diff(V[2], x), sp.diff(V[1], x) - sp.diff(V[0], y)])
+
+    assert sp.simplify(curl(curl(U))) == sp.zeros(3, 1)
+    assert sp.simplify(div(U)) == 0
+    G, c, J = sp.symbols("G c J", positive=True)
+    A_LT = 2 * G / c**2 * sp.Matrix([-y, x, 0]) * J / r**3
+    assert sp.simplify(A_LT - U.subs(T, 2 * G * J / c**2)) == sp.zeros(3, 1)
+
+
 def test_frame_dragging_needs_vorticity_in_vacuum():
-    """FALSADO for the irrotational phase sector: g_0i = -v_i must equal the
+    """Phase sector alone (irrotational, superfluid g << g_cut): g_0i = -v_i must equal the
     gravitomagnetic potential 2G (J x r)/(c^2 r^3), whose curl is a dipole
     field != 0 outside the body. A gradient flow v = grad(theta) gives zero
     Lense-Thirring precession; GP-B measured 37.2 +- 7.2 mas/yr (GR 39.2)."""

@@ -28,8 +28,8 @@ All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\
 | Clusters (CLASH) | Deficit factor $2.73$, same as MOND | Extra component or phase |
 | Cosmology (M12) | Static tired light falsified (SNIa time dilation, CMB, Pantheon+ + DESI BAO) | Acoustic FLRW dynamics |
 | Gravitational waves | Not described: spin-2 no-go proven (`M00_Spin2NoGo.lean`) | Minimal tensor extension (EXEC_08, task 3.3) |
-| N bodies / preferred frame | Galilean superposition of inflows falsified (`verification/test_m00_audit.py`); DE421 benchmarks use GR EIH | Covariant N-body reformulation (EXEC_08, task 1.7) |
-| Frame dragging | The phase sector alone predicts none (excluded by GP-B) | Distributed vorticity (EXEC_08, task 1.6) |
+| N bodies / preferred frame | The Galilean superposition of inflows fails, but M00 is Lorentz-invariant at $c_L = c$ (`verification/test_m00_audit.py`); DE421 benchmarks use GR EIH | Flow law for moving sources that keeps lensing (EXEC_08, task 1.7) |
+| Frame dragging | The transverse sector gives the exact Lense-Thirring shape (rotlet) | Derive the amplitude $2GJ/c^2$ (EXEC_08, task 1.6) |
 
 ## Key Documentation
 

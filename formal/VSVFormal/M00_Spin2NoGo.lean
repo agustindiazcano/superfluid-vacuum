@@ -16,7 +16,9 @@ A mode of helicity `h` satisfies `J^2 v = -h^2 v`. This file proves:
 4. `acoustic_spatial_metric_traceless_part_zero`: the spatial acoustic
    metric `g_ij = s * delta_ij` has zero traceless part for every `s`, so the
    emergent metric has no transverse-traceless (`h_+`, `h_x`) component.
-5. `m00_no_tensor_modes`: the conjunction of 1, 2 and 4. The current M00
+5. `elastic_strain_no_helicity_two`: the strain of an elastic medium has no
+   helicity-2 part either, so the result holds for fluids and solids alike.
+6. `m00_no_tensor_modes`: the conjunction of 1, 2 and 4. The current M00
    action cannot propagate gravitational-wave polarizations `+` and `x`.
 
 Integer components are used. Every statement is linear and homogeneous, so
@@ -106,6 +108,18 @@ theorem plus_not_conformal (s : Int) : conformal s ≠ hPlus := by
   intro h
   simp only [conformal, hPlus, Sym3.mk.injEq] at h
   omega
+
+/-- Strain of an elastic (non-fluid) medium for a plane wave along `z` with
+    polarization `e`: `sym(k ⊗ e)`, scaled by 2 to stay in `Int`. -/
+def strain2 (e : Vec3) : Sym3 := ⟨0, 0, e.x, 0, e.y, 2 * e.z⟩
+
+/-- The helicity-2 components (`h_xx - h_yy`, `h_xy`) of the strain vanish for
+    every polarization: the no-go does not depend on treating the medium as a
+    fluid. An elastic solid (MacCullagh or Lamé) built on a displacement field
+    radiates no `+` or `x` polarization either. -/
+theorem elastic_strain_no_helicity_two (e : Vec3) :
+    (strain2 e).xx - (strain2 e).yy = 0 ∧ (strain2 e).xy = 0 := by
+  simp [strain2]
 
 /-- M00 spin-2 no-go: neither the field content (`delta rho`, `u`) nor the
     emergent spatial metric carries helicity +-2. -/
