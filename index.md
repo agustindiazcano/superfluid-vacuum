@@ -4,9 +4,8 @@
 **Content**: This document is Part I of an extended conceptual prior-art record for the Volumetric Superfluid Vacuum (VSV) research program. Its purpose is to state clearly the role of the prior-art note, the methodological orientation of the program, and the broader research traditions within which VSV should be situated. The aim is not to present a closed technical theory, but to provide a serious conceptual foundation from which the rest of the VSV program may be read, criticized, extended, or falsified. At the center of the program is a simple ontological wager: that the physical vacuum may be modeled as a structured superfluid-like substrate, and that a nontrivial range of phenomena usually distributed across distinct formal sectors may instead be interpreted as different regimes or manifestations of that same medium. This first part does not yet attempt to justify every such claim. Rather, it explains how the framework should be read, what methodological preferences guide it, and what prior families of work form the relevant conceptual background.
 
 ## M00
-**Title**: Folder pending / empty
-
-**Content**: No paper available yet.
+**Title**: An Effective Unified Action for the Saturated Superfluid Vacuum
+**Content**: Single macroscopic effective Lagrangian combining MacCullagh rotational elasticity, the VSV exclusion potential $\mathcal{U}(\rho)$ ($\widehat{\Pi}=1/4$), and the Madelung quantum-pressure gradient term. Via Helmholtz decomposition, recovers the vacuum Maxwell sector (M09) and the longitudinal Bogoliubov dispersion + Gruneisen bound-state window $0 \le \beta < 3/13$ (M13).
 
 ## M01
 **Title**: An Exclusion Floor in Incompressible Media

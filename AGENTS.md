@@ -4,6 +4,18 @@ Guia de contexto rapido, estructura y flujo de trabajo para agentes de IA y cola
 
 ---
 
+## 0. Lectura obligatoria al iniciar CADA sesion
+
+Antes de responder, proponer cambios o editar cualquier archivo, todo agente **debe leer siempre**:
+
+1. [`LAST_CONTEXT.md`](LAST_CONTEXT.md): estado exacto del ultimo cierre, commits recientes y proximo paso.
+2. [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de lo que falta hacer.
+3. Los documentos citados o relevantes para la tarea actual: [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), [`PLAN.md`](PLAN.md), [`index.md`](index.md) y los `.tex`/scripts afectados.
+
+Al finalizar cada avance significativo, actualizar [`LAST_CONTEXT.md`](LAST_CONTEXT.md) y [`PENDING.md`](PENDING.md) antes de commitear.
+
+---
+
 ## 1. Contexto simplificado del proyecto
 
 **Volumetric Superfluid Vacuum (VSV)** es un programa de investigacion independiente (en desarrollo, no una teoria cerrada ni validada) que explora si fenomenos de gravedad, materia localizada, propagacion electromagnetica, cuantizacion efectiva y cosmologia pueden modelarse como distintos regimenes de un unico sustrato fisico: un **medio superfluido saturado con piso de incompresibilidad volumetrica** ($\widehat{\Pi} = 1/(D+1)$, con $\widehat{\Pi} = 1/4$ en $D=3$).
@@ -62,6 +74,8 @@ superfluid-vacuum/
 │   ├── vsv_foundations_short.tex/.pdf
 │   └── vsv_foundations_extended.tex/.pdf
 │
+├── M00/                                # M00: Accion efectiva unificada (M08/M09/M13)
+│   └── M00_unified_effective_action.tex
 ├── M01/M01_v01/                        # M01: Piso de exclusion (D+1 sectores)
 │   └── M01_exclusion_floor_v01.tex/.pdf
 ├── M02/                                # M02: Apantallamiento Yukawa (lambda = l0*sqrt(D+1))
@@ -91,9 +105,20 @@ superfluid-vacuum/
 │   ├── light3.py                       # Script auxiliar
 │   ├── Pantheon+SH0ES.dat / .cov       # Dataset real Pantheon+ (cov ~33 MB)
 │   └── M12_pantheon_fit_v*.png         # Graficos de resultados (ultimo: v4)
-└── M13/                                # M13: Cuantizacion emergente y EoS explicita
-    └── M13_emergent_quantization.tex
+├── M13/                                # M13: Cuantizacion emergente y EoS explicita
+│   └── M13_emergent_quantization.tex
+├── verification/                       # Suite SymPy/SciPy/pytest (test_vsv_math.py)
+└── formal/                             # Pruebas formales en Lean 4 (VSVFormal, lake build)
 ```
+
+---
+
+## 4.1 Stack de verificacion y simulacion
+
+- **Pruebas formales:** Lean 4 (`elan` / `lake`) en `formal/` para certificar teoremas algebraicos, de signo, cotas y optimizacion (`M01`, `M03`, `M07`, `M13`).
+- **Verificacion simbolica y dimensional:** Python + `SymPy` + `pytest` (en `verification/`).
+- **PDEs y estabilidad espectral:** `JAX` (DNS en `test.py`) y `Dedalus` (autovalores Chebyshev para `M05`).
+- **Fits empiricos:** `SciPy` / `emcee` sobre datasets reales (`Pantheon+SH0ES` en `M12`, futuro `SPARC` en `M14`).
 
 ---
 
@@ -103,7 +128,7 @@ superfluid-vacuum/
 | :--- | :--- | :--- | :--- |
 | **VSV (short)** | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) | *Volumetric Superfluid Vacuum (VSV): A Lightweight Conceptual Prior-Art Record* | v0.3, prior-art conceptual |
 | **VSV (ext)** | [`VSV/vsv_foundations_extended.tex`](VSV/vsv_foundations_extended.tex) | *Volumetric Superfluid Vacuum (VSV): An Extended Conceptual Prior-Art Record* | v0.3, prior-art extendido |
-| **M00** | *(pendiente)* | *Effective Master Action* (sin migrar aun a v0.1) | Pendiente |
+| **M00** | [`M00/M00_unified_effective_action.tex`](M00/M00_unified_effective_action.tex) | *An Effective Unified Action for the Saturated Superfluid Vacuum: Transverse Shear, Longitudinal Bogoliubov Dispersion, and Open Couplings* | v0.1, accion cuadratica unificada |
 | **M01** | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) | *An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors* | Compilado PDF, condicional |
 | **M02** | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) | *Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$* | Compilado PDF, condicional |
 | **M03** | [`M03/M03_kepler_void_fraction.tex`](M03/M03_kepler_void_fraction.tex) | *A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$: Admissibility of $\Pi=1/4$ under the Kepler Void Fraction* | Compilado PDF, condicional |

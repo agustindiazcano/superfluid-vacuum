@@ -1,0 +1,6 @@
+name = "VSVFormal"
+version = "0.1.0"
+defaultTargets = ["VSVFormal"]
+
+[[lean_lib]]
+name = "VSVFormal"
