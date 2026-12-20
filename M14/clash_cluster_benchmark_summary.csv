@@ -1,0 +1,5 @@
+model,mean_gobs_over_gpred,rms_dex,chi2_per_bin
+Newton baryons (0p),8.254,0.8928,90.78
+MOND RAR (SPARC a0=1.21e-10),2.730,0.4362,22.90
+VSV fluid+cutoff (SPARC g_sat=1.17e-10),2.729,0.4362,22.96
+VSV fluid+cutoff (cluster g_sat=1.73e-9),0.906,0.0958,0.79

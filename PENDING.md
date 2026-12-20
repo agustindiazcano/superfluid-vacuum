@@ -15,34 +15,34 @@ Leyenda:
   - [x] **Falsacion numerica en JAX vs. NASA JPL DE421 (10 anos, 0p):** la fuerza radial $1/r^3$ de `M08` ($\gamma=1/6$) da `9,304.80 km` de error en Mercurio (peor que Newton `3,384.93 km`), mientras GR 1PN da `0.74 km`.
   - [ ] Reescribir `M08` adoptando Ruta B (geodesicas temporales de la metrica acustica 1PN de `M10`), eliminando el politropo $\gamma=1/6$ y cerrando la contradiccion $c_L = c/\sqrt{6}$ con `M09`.
   - [ ] Verificar $\gamma_{\mathrm{PPN}}, \beta_{\mathrm{PPN}}$ (Cassini/LLR) y Hulse-Taylor en la formulacion Ruta B.
-- [ ] **Derivar el perfil de nucleo finito sin postular Plummer a mano (`M07` + `M00`)** -> ver [`plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md`](plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md):
-  - [ ] Resolver la BVP no lineal de Euler-Lagrange de $\mathcal{U}(\rho) + \frac{\hbar^2}{8m^2\rho}|\nabla\rho|^2$ con `scipy.integrate.solve_bvp`.
-  - [ ] Verificar si la cola asintotica es $1/r$ o exponencial (Yukawa) y acotar el error frente a Plummer.
-- [ ] **Enfrentar los 3 filtros cosmologicos duros en `M12` (o pivotar a FLRW acustico)** -> ver [`plans/EXEC_04_COSMOLOGY_HARD_TESTS.md`](plans/EXEC_04_COSMOLOGY_HARD_TESTS.md):
-  - [ ] Dilatacion temporal $(1+z)$ en curvas de luz de SNIa ($b = 1.00 \pm 0.01$, Blondin et al. 2008).
-  - [ ] Espectro cuerpo negro del CMB (COBE/FIRAS, $\Delta I/I < 5\times 10^{-5}$).
-  - [ ] Ajuste conjunto `Pantheon+ (STAT+SYS) + DESI DR1 BAO` y relacion de dualidad de Etherington.
+- [x] **Derivar el perfil de nucleo finito sin postular Plummer a mano (`M07` + `M00`)** -> ver [`plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md`](plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md):
+  - [x] Resuelta la BVP no lineal (`verification/solve_m07_core_bvp.py`, `scipy.integrate.solve_bvp`) para $\beta \in [0, 0.22]$: confirma nucleo finito regular $f(0)^2 > 0.25$ y error relativo de Plummer `2.20%` en $\beta = 0.20$.
+  - [x] Verificada cola asintotica estrictamente Yukawa ($k_{\mathrm{eff}} = 1.0000$, coincidiendo con `M02`); gravedad $1/r$ requiere modo hidrodinamico/acustico sin brecha de masa ($m_g = 0$).
+- [x] **Enfrentar los 3 filtros cosmologicos duros en `M12` (pivote decidido a FLRW acustico)** -> ver [`plans/EXEC_04_COSMOLOGY_HARD_TESTS.md`](plans/EXEC_04_COSMOLOGY_HARD_TESTS.md) y `M12/test_cosmology_hard_filters.py`:
+  - [x] Dilatacion temporal SNIa (`200.6 sigma` contra *tired light* estatico; `0.60 sigma` para FLRW acustico).
+  - [x] Espectro cuerpo negro CMB FIRAS y dualidad de Etherington (falsado *tired light*; pasa FLRW acustico).
+  - [x] Ajuste conjunto `Pantheon+ (STAT+SYS, 1590 SNIa) + DESI DR1 BAO (12 puntos)`: `VSV-beta` pierde por $\Delta\mathrm{AIC} = +1724.82$ (*tired light*) y $+176.55$ (metrico) frente a Flat $\Lambda$CDM / FLRW acustico.
 
 ---
 
 ## 🟡 Importante / Desarrollo
 
-- [ ] **Implementar Sistema Solar VSV Ruta B (EIH 1PN + Luna + Yoshida + barrido $g_{\mathrm{cut}}$)** -> ver [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md) y [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
-  - [ ] Agregar la Luna como cuerpo separado en `experiments/solar_system/solar_system_benchmark_jax.py` (para bajar error de la Tierra de `1,006 km` a `~1 km`).
-  - [ ] Implementar EIH 1PN completo (`M10`) + nucleo `M07` + `VSV fluid+cutoff` (`M14`) con integrador simplectico Yoshida de 4to orden.
-  - [ ] Barrer $g_{\mathrm{cut}} \in [10^{-9}, 10^{-5}]\,\mathrm{m/s^2}$ contra DE421 para fijar la cota observacional conjunta Sistema Solar + SPARC (y generar `.ipynb` para Colab GPU de 1,000 anos).
-- [ ] **Formalizar y derivar los 3 nuevos teoremas candidatos:**
-  - [ ] Teorema de no-go para fuerzas centrales $1/r^3$ en efemerides DE421 (`M08` + `formal/VSVFormal/M08_NoGoStatic.lean`).
-  - [ ] Derivacion de `VSV fluid+cutoff` (`M14`) desde transicion de fase superfluido-normal por gradiente critico $g_{\mathrm{cut}}$.
-  - [ ] Existencia de nucleo finito regular en la BVP no lineal de `M00`/`M07` (`EXEC_02`).
-- [ ] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md) y [`plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md`](plans/EXEC_06_SPARC_FAIR_AND_Z5_MASS.md):
-  - [x] Benchmark justo global (`M14/sparc_benchmark.py`, 175 galaxias, 3389 puntos): `VSV fluid+cutoff` (2p global) supera a **$\Lambda$CDM Abundance Matching** ($\Delta\mathrm{BIC}=-543{,}920$, RMSE `22.81` vs `57.14 km/s`), supera a **MOND RAR** ($\Delta\mathrm{BIC}=-191.5$), y **pasa Cassini en Saturno** ($\Delta g = 3.44\times 10^{-39}\,\mathrm{m/s^2}$).
-  - [ ] Derivar la ley `VSV fluid+cutoff` desde la accion de superfluido con gradiente critico (`M00`) y redactar el manuscrito `M14`.
-  - [ ] Incorporar catalogo de cumulos de galaxias (Tian et al. 2020 / CLASH) para testear generalizacion a escala de cumulos.
-- [ ] **Completar benchmarks del Sistema Solar (JAX/DE421) y masa galactica $z \le 5$ (JADES/COSMOSWeb)** -> ver [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
-  - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra NASA JPL DE421 (10 anos) -> falsado `M08` estatico (`9,304.80 km` vs GR 1PN `0.74 km`).
-  - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb ($0.5 < z \le 5.0$, 50% holdout sin *leakage*): MAD `0.2089 dex` (5p OLS multibanda) y `0.2877 dex` (3p fisico + colores), guardado en `experiments/galactic_mass/results_summary.csv`.
-  - [ ] Extender el estimador limpio de masa $z \le 5$ al catalogo local de JADES (`hlsp_jades_...fits`).
+- [x] **Implementar Sistema Solar VSV Ruta B (EIH 1PN + Luna + Yoshida + barrido $g_{\mathrm{cut}}$)** -> ver [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md):
+  - [x] Agregada la Luna como cuerpo separado en `experiments/solar_system/solar_system_benchmark_jax.py` (error de la Tierra reducido de `1,006 km` a `3.77 km`).
+  - [x] Implementado EIH 1PN completo (`M10`) + nucleo `M07` + `VSV fluid+cutoff` (`M14`) con Yoshida 4to orden (`|dE/E| = 2.22e-12`).
+  - [x] Barrido $g_{\mathrm{cut}} \in [10^{-9}, 10^{-5}]\,\mathrm{m/s^2}$ contra DE421 (`experiments/solar_system/g_cut_sweep_de421.csv`): cota conjunta SPARC + DE421 + Cassini **$10^{-8} \lesssim g_{\mathrm{cut}} \le 5.6\times 10^{-7}\,\mathrm{m/s^2}$**; exportado Colab GPU notebook `experiments/solar_system/solar_system_vsv_colab.ipynb`.
+- [x] **Formalizar y derivar los 3 nuevos teoremas candidatos:**
+  - [x] Teorema de no-go para fuerzas centrales $1/r^3$ en efemerides DE421 (`formal/VSVFormal/M08_NoGoStatic.lean`, 0 `sorry`, `lake build` OK).
+  - [x] Derivacion constitutiva de `VSV fluid+cutoff` (`M14/M14_superfluid_phase_cutoff.tex`) desde transicion superfluido-normal por gradiente critico $g_{\mathrm{cut}}$.
+  - [x] Existencia de nucleo finito regular y cola Yukawa en la BVP no lineal de `M00`/`M07` (`verification/solve_m07_core_bvp.py`).
+- [x] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos:**
+  - [x] Benchmark justo global (`M14/sparc_benchmark.py`, 175 galaxias, 3389 puntos): `VSV fluid+cutoff` supera a $\Lambda$CDM Abundance Matching ($\Delta\mathrm{BIC}=-543{,}920$) y a MOND RAR ($\Delta\mathrm{BIC}=-191.5$), y pasa Cassini.
+  - [x] Redactado manuscrito base `M14/M14_superfluid_phase_cutoff.tex`.
+  - [x] Test de cumulos de galaxias (`M14/cluster_benchmark_clash.py`, 20 cumulos CLASH, Tian et al. 2020): `VSV fluid+cutoff` fijado a SPARC subpredice `2.73x` (`RMS = 0.436 dex`, igual que MOND RAR).
+- [x] **Completar benchmarks del Sistema Solar (JAX/DE421) y masa galactica $z \le 5$ (JADES/COSMOSWeb):**
+  - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra DE421 (10 anos, Ruta B + barrido $g_{\mathrm{cut}}$).
+  - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb (`experiments/galactic_mass/results_summary.csv`).
+  - [x] Corrido `experiments/galactic_mass/jades_mass_benchmark.py` sobre 190,695 galaxias JADES GOODS-S v5.0 (`experiments/galactic_mass/jades_mass_summary.csv`).
 - [ ] **Ejecutar bateria ampliada de tests con datasets reales publicos** -> ver [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md):
   - [ ] Cumulos de galaxias (CLASH / Tian et al. 2020 / HIFLUGCS) para `M14`.
   - [ ] Binarias abiertas (*Wide Binaries*, Gaia DR3: Chae 2023 / Banik et al. 2024) para acotar $g_{\mathrm{cut}}$ y EFE.
@@ -66,8 +66,8 @@ Leyenda:
 - [x] **Sincronizados `VSV/vsv_foundations_short.tex` y `VSV/vsv_foundations_extended.tex` (v0.4):** eliminado $\phi$ de la ley macroscopica de fuerza, agregada cobertura de `M00`, `M12`-`M14`, `SymPy` y `Lean 4`, y marcado el DOI de Zenodo como `Reserved DOI`.
 - [ ] **Recompilar PDFs desactualizados:** compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M11` y `M13` tras las ediciones v0.4.
 - [x] **Corregido formato de titulos en `index.md`:** eliminados los `\textbf{` sin cerrar.
-- [ ] **Configurar herramientas de coherencia de arboles de formulas y CI:**
-  - [ ] GitHub Actions CI (`.github/workflows/verify.yml`) ejecutando `lake build` + `pytest verification/test_vsv_math.py` en cada commit.
-  - [ ] Evaluar Lean 4 Blueprint (`leanblueprint` + `plasTeX`) o generador automatico Graphviz/Mermaid desde `\label`/`\ref`/`\cite` de `M00`-`M14`.
+- [x] **Configurar herramientas de coherencia de arboles de formulas y CI:**
+  - [x] GitHub Actions CI (`.github/workflows/verify.yml`) ejecutando `lake build` + `pytest verification/test_vsv_math.py` + `solve_m07_core_bvp.py` en cada commit.
+  - [x] Generador automatico Mermaid (`verification/generate_dep_graph.py` -> `DEPENDENCY_GRAPH.md`) desde `\label`/`\ref`/citas de `M00`-`M14`, Lean 4 y `pytest`.
 - [ ] **Limpiar guiones largos (`---`) restantes en prosa de `.tex` antiguos (`M01`-`M09`, `M11`):** alinearlos gradualmente con la regla de estilo de [`AGENTS.md`](AGENTS.md).
 - [ ] **Mover scripts sueltos de la raiz (`bottle.py`, `bottle2.py`, `test.py`) a `experiments/`:** ordenar la raiz del repositorio y actualizar las rutas en `AGENTS.md` y `README.md`.
