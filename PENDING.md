@@ -36,8 +36,8 @@ Leyenda:
   - [x] Resuelta la BVP no lineal (`verification/solve_m07_core_bvp.py`, `scipy.integrate.solve_bvp`) para $\beta \in [0, 0.22]$: confirma nucleo finito regular $f(0)^2 > 0.25$ y error relativo de Plummer `2.20%` en $\beta = 0.20$.
   - [x] Verificada cola asintotica estrictamente Yukawa ($k_{\mathrm{eff}} = 1.0000$, coincidiendo con `M02`); gravedad $1/r$ requiere modo hidrodinamico/acustico sin brecha de masa ($m_g = 0$).
 - [x] **Enfrentar los 3 filtros cosmologicos duros en `M12` (pivote decidido a FLRW acustico)** -> ver [`plans/EXEC_04_COSMOLOGY_HARD_TESTS.md`](plans/EXEC_04_COSMOLOGY_HARD_TESTS.md) y `M12/test_cosmology_hard_filters.py`:
-  - [x] Dilatacion temporal SNIa (`200.6 sigma` contra *tired light* estatico; `0.60 sigma` para FLRW acustico).
-  - [x] Espectro cuerpo negro CMB FIRAS y dualidad de Etherington (falsado *tired light*; pasa FLRW acustico).
+  - [ ] Dilatacion temporal SNIa: el `200.6 sigma` sale de dos valores de resumen escritos en el codigo; verificar con DES-SN5YR (White et al. 2024) incluyendo el error sistematico (KNOWN_ISSUES 1.2d, E3).
+  - [ ] Espectro cuerpo negro CMB FIRAS y dualidad de Etherington: hoy es un veredicto impreso, sin leer el espectro; reemplazar por un ajuste al monopolo de FIRAS (KNOWN_ISSUES 1.2d, E2).
   - [x] Ajuste conjunto `Pantheon+ (STAT+SYS, 1590 SNIa) + DESI DR1 BAO (12 puntos)`: `VSV-beta` pierde por $\Delta\mathrm{AIC} = +1724.82$ (*tired light*) y $+176.55$ (metrico) frente a Flat $\Lambda$CDM / FLRW acustico.
 
 ---
@@ -55,7 +55,7 @@ Leyenda:
 - [x] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos:**
   - [x] Benchmark justo global (`M14/sparc_benchmark.py`, 175 galaxias, 3389 puntos): `VSV fluid+cutoff` supera a $\Lambda$CDM Abundance Matching ($\Delta\mathrm{BIC}=-543{,}920$) y a MOND RAR ($\Delta\mathrm{BIC}=-191.5$), y pasa Cassini.
   - [x] Redactado manuscrito base `M14/M14_superfluid_phase_cutoff.tex`.
-  - [x] Test de cumulos de galaxias (`M14/cluster_benchmark_clash.py`, 20 cumulos CLASH, Tian et al. 2020): `VSV fluid+cutoff` fijado a SPARC subpredice `2.73x` (`RMS = 0.436 dex`, igual que MOND RAR).
+  - [ ] Test de cumulos de galaxias (`M14/cluster_benchmark_clash.py`): el factor `2.73x` salia de 8 filas escritas a mano; rehacer con las 84 mediciones publicadas de CLASH (KNOWN_ISSUES 1.2d, E1).
 - [x] **Completar benchmarks del Sistema Solar (JAX/DE421) y masa galactica $z \le 5$ (JADES/COSMOSWeb):**
   - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra DE421 (10 anos, Ruta B + barrido $g_{\mathrm{cut}}$).
   - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb (`experiments/galactic_mass/results_summary.csv`).

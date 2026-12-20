@@ -565,7 +565,7 @@
     {
       "id": "4.1",
       "stage": 4,
-      "title": "Cumulos: deficit 2.73 en CLASH / Bullet Cluster con constantes de M00",
+      "title": "Cumulos: comparacion con las 84 mediciones publicadas de CLASH (el factor 2.73 anterior salia de 8 filas a mano) y Bullet Cluster, con constantes de M00",
       "sector": "M14/M00",
       "depends_on": [
         "2.2"

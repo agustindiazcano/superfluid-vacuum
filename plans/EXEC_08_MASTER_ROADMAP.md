@@ -202,7 +202,7 @@ Datasets y objetivos:
 
 | ID | Tarea | Estado | Etiqueta | Depende de | Kill switch | Verificacion |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4.1 | Cumulos: deficit 2.73 en CLASH / Bullet Cluster con constantes de M00 | pendiente | Abierto | 2.2 | Si una componente que agrupa exige c_s < ~1e-3 c, incompatible con c_L de M00, o requiere nuevas particulas => FALSADO como reemplazo de materia oscura | `python experiments/cosmology/clusters_cmb_feasibility.py` |
+| 4.1 | Cumulos: comparacion con las 84 mediciones publicadas de CLASH (el factor 2.73 anterior salia de 8 filas a mano) y Bullet Cluster, con constantes de M00 | pendiente | Abierto | 2.2 | Si una componente que agrupa exige c_s < ~1e-3 c, incompatible con c_L de M00, o requiere nuevas particulas => FALSADO como reemplazo de materia oscura | `python experiments/cosmology/clusters_cmb_feasibility.py` |
 | 4.2 | Perturbaciones y tercer pico del CMB: c_s^2 en z ~ 1100 | pendiente | Abierto | 1.4, 4.1 | c_s^2 de la componente sin bariones > ~1e-6 c^2 en recombinacion (cota GDM) => no reproduce el tercer pico => FALSADO | `python experiments/cosmology/clusters_cmb_feasibility.py` |
 | 4.3 | Friedmann desde Euler + fuente; H0 y w(z) | pendiente | Abierto | 1.4 | Delta chi^2 > 25 frente a LCDM con el mismo numero de parametros de fondo => FALSADO | `python M12/test_cosmology_hard_filters.py` |
 | 4.4 | S8 y f sigma_8(z): (mu, Sigma) desde M00/M14 | pendiente | Abierto | 4.2 | (mu, Sigma) predichos fuera de los contornos de 3 sigma combinados => FALSADO | `python experiments/cosmology/growth_mu_sigma.py` |

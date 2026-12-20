@@ -35,6 +35,21 @@ En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transvers
 - **Dispersion de alta energia (Condicional, pasa):** M00 cuadratico da $\omega^2=c^2k^2$ exacto; cualquier longitud de gradiente en la rama fotonica debe ser $< 2\times10^{-26}$ m (Fermi-LAT, GRB 090510).
 - **Eot-Wash y espectroscopia (Abierto):** el par $(\alpha,\xi)$ del sector Yukawa (M02, M07) y el corrimiento 1S-2S/Lamb por el nucleo de M07/M13 no estan calculados (tareas 5.1 y 5.3).
 
+### 1.2d Evidencia no trazable a datos (auditoria de procedencia, 2026-12-20)
+Regla: un resultado empirico solo cuenta si el script lee los datos publicados desde un archivo con fuente y calcula el veredicto. Estado de cada caso:
+
+| # | Resultado afectado | Problema | Estado |
+| --- | --- | --- | --- |
+| E1 | Cumulos CLASH: factor $2.73$, RMS $0.436$ dex (`M14/cluster_benchmark_clash.py`) | 8 filas escritas a mano como "bins representativos" de Tian et al. 2020, sin archivo ni tabla citable | **Pendiente de reverificacion** con las 84 mediciones publicadas |
+| E2 | Filtro CMB/FIRAS y Etherington (`M12/test_cosmology_hard_filters.py`) | Imprime "FALSIFIED"/"PASS" sin leer el espectro | **Pendiente de reverificacion** (el argumento teorico y `M12_StaticNoGo.lean` siguen valiendo; falta la comparacion con datos) |
+| E3 | Dilatacion temporal SNIa: "$200.6\sigma$" | No analiza curvas de luz: divide dos numeros de resumen escritos en el codigo ($1.003/0.005$). Solo usa el error estadistico y el valor de Blondin et al. 2008 no esta verificado | **A verificar** con los papers (DES-SN5YR, White et al. 2024; Blondin et al. 2008). La exclusion de la luz cansada no depende de este numero |
+| E4 | Ventana $g_{cut} \le 5.6\times10^{-7}$ m/s$^2$ (DE421) | El criterio de aprobacion usa tolerancias sin fuente (Saturno 0,1 km, Neptuno 10 km sobre la diferencia con EIH), no la incertidumbre real de las efemerides | **A verificar** (tarea 2.1 de EXEC_08) |
+| E5 | Senal de Sedna/ETNOs ("3.767 km en 20 anos") | Integra desde el perihelio con solo $(a, e)$, sin efemeride real ni reajuste de orbita | **Escenario, no prediccion observable** (tarea 2.1) |
+| E6 | DF2/DF4: "$3.73\sigma$ sin EFE, $0.9\sigma$ con EFE" | $g_{ext}$ supuesto a partir de una masa y una distancia aproximadas del huesped | **Condicional** al $g_{ext}$ supuesto (tarea 2.2) |
+| E7 | Chequeo de Cassini en `M14/sparc_benchmark.py` | Imprime "(PASSED)" sin comparar con la cota | Se corrige en el codigo |
+| OK | DESI DR1 BAO (12 valores en el codigo) | Escritos a mano pero con tabla citada (DESI 2024, Tabla 1) | Aceptable; pasar a un archivo de datos |
+| OK | Pantheon+, SPARC, DE421, COSMOS-Web, JADES | Se leen de archivos publicados | Trazables |
+
 ### 1.3 Errores matematicos corregidos en M13 (`M13/M13_emergent_quantization.tex`)
 - **Corregido (dimensiones en Ec. 15-18):** se reemplazo $w = |\nabla P_m|^2/(2\rho_m c_0^2)$ ($\mathrm{J/m^5}$) por la densidad de energia de presion cuantica de Madelung $w_Q = \xi_h^2 |\nabla P_m|^2 / (2\rho_m c_0^2)$ con longitud de coherencia $\xi_h = \hbar/(2m c_0)$, dimensionally exacta ($\mathrm{J/m^3}$) y con $[\gamma_Q/r^4] = \mathrm{kg/m^3}$. Se distingue explicitamente de la energia compresiva bulk $w_{\mathrm{comp}} = (\Delta P)^2/(2\rho_m c_0^2) \propto 1/r^2$.
 - **Corregido (signo de $\Gamma_0$ en Corolario 2.1):** se reemplazo el limite *hard-core* ($\beta \gg 1$, que daba $\Gamma_0 < 0$ y un potencial repulsivo $C < 0$ sin estados ligados) por la condicion de admisibilidad de estados ligados $0 \le \beta < (1-\widehat{\Pi})/(3+\widehat{\Pi}) = 3/13 \approx 0.2308$, que garantiza $\Gamma_0 > 0$ y $C > 0$.

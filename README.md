@@ -24,9 +24,9 @@ All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\
 | :--- | :--- | :--- |
 | Solar System 1PN | $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$ and $43''$/century from acoustic-metric geodesics (M08 v0.6); static polytrope falsified against NASA JPL DE421 | Inflow $\mathbf{v}(r)$ not derived; needs a distributed sink |
 | Galaxies (SPARC) | Cutoff closure fits better than MOND RAR ($\Delta\mathrm{BIC} = -191.5$, robust to $M/L$) | It equals the MOND "simple" function for $g \ll g_{\mathrm{cut}}$; field equation with EFE pending |
-| Outer Solar System | Window $10^{-8} \lesssim g_{\mathrm{cut}} \le 5.6\times10^{-7}\,\mathrm{m/s^2}$ (SPARC + DE421 + Cassini) | ETNO / Voyager tests |
-| Clusters (CLASH) | Deficit factor $2.73$, same as MOND | Extra component or phase |
-| Cosmology (M12) | Static tired light falsified (SNIa time dilation, CMB, Pantheon+ + DESI BAO) | Acoustic FLRW dynamics |
+| Outer Solar System | Window $10^{-8} \lesssim g_{\mathrm{cut}} \le 5.6\times10^{-7}\,\mathrm{m/s^2}$; the upper end uses ephemeris tolerances without a source (**to verify**, KNOWN_ISSUES 1.2d) | ETNO signal after orbit refit (EXEC_08 task 2.1) |
+| Clusters (CLASH) | **Under re-verification:** the earlier factor $2.73$ came from 8 hand-entered rows, not the published data (KNOWN_ISSUES 1.2d) | Redo with the 84 published CLASH measurements |
+| Cosmology (M12) | Static tired light falsified by SNIa time dilation (published summary value) and Pantheon+ + DESI BAO ($\Delta$AIC computed); the CMB/FIRAS check is not yet a data comparison (KNOWN_ISSUES 1.2d) | Acoustic FLRW dynamics; real FIRAS fit |
 | Gravitational waves | Not described: spin-2 no-go proven (`M00_Spin2NoGo.lean`) | Minimal tensor extension (EXEC_08, task 3.3) |
 | N bodies / preferred frame | The Galilean superposition of inflows fails, but M00 is Lorentz-invariant at $c_L = c$ (`verification/test_m00_audit.py`); DE421 benchmarks use GR EIH | Flow law for moving sources that keeps lensing (EXEC_08, task 1.7) |
 | Frame dragging | The transverse sector gives the exact Lense-Thirring shape (rotlet) | Derive the amplitude $2GJ/c^2$ (EXEC_08, task 1.6) |
