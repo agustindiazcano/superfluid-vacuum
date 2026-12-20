@@ -33,7 +33,7 @@
     \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
 }
 
-\date{Version 0.4 --- March 2026}
+\date{Version 0.5, March 2026}
 
 \begin{document}
 
@@ -469,6 +469,25 @@ Within the program, light deflection is deferred to the kinematic
 acoustic-metric sector rather than to the present thermodynamic equation of
 state. This is a structural assumption of the framework, not a theorem proved
 in the present paper.
+\end{remark}
+
+\begin{remark}[Numerical falsation against NASA JPL DE421 and Route~B resolution]
+\label{rem:de421_falsation}
+A direct 10-year $N$-body integration in JAX (\texttt{experiments/solar\_system/solar\_system\_benchmark\_jax.py})
+against NASA JPL DE421 ephemerides with zero per-planet parameters shows that
+the purely radial $1/r^3$ force \eqref{eq:F_precession} with $\gamma = 1/6$
+produces an endpoint heliocentric error of $9{,}304.80\,\mathrm{km}$ for
+Mercury (worse than pure Newtonian gravity at $3{,}384.93\,\mathrm{km}$),
+whereas standard 1PN Schwarzschild geodesics achieve $0.74\,\mathrm{km}$.
+The reason is physical: a purely central $1/r^3$ force shifts the mean orbital
+frequency by $\Delta n/n \sim 3G_0 M/(a c^2)$, inducing a large secular
+along-track phase drift, whereas 1PN metric geodesics include
+velocity-dependent terms that yield the $43''$/century perihelion advance
+without distorting the orbital period. Consequently, the static polytropic
+mechanism of this note is numerically falsified as a precision orbital law and
+is superseded within the VSV program by the 1PN acoustic-metric geodesics of
+companion paper M10 (Route~B of \texttt{plans/EXEC\_01\_LONGITUDINAL\_AND\_PPN.md}),
+which simultaneously eliminates the $c_L = c/\sqrt{6}$ tension with M09.
 \end{remark}
 
 \section{Conclusion}

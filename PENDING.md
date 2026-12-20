@@ -50,6 +50,7 @@ Leyenda:
 
 - [x] **Sincronizados `VSV/vsv_foundations_short.tex` y `VSV/vsv_foundations_extended.tex` (v0.4):** eliminado $\phi$ de la ley macroscopica de fuerza, agregada cobertura de `M00`, `M12`-`M14`, `SymPy` y `Lean 4`, y marcado el DOI de Zenodo como `Reserved DOI`.
 - [ ] **Recompilar PDFs desactualizados:** compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M11` y `M13` tras las ediciones v0.4.
-- [ ] **Limpiar formato roto en `index.md` y corregir `extract_info.py`:** varios titulos en `index.md` tienen `\textbf{` sin cerrar por la regex del script.
+- [x] **Corregido formato de titulos en `index.md`:** eliminados los `\textbf{` sin cerrar.
+- [ ] **Evaluar Lean 4 Blueprint (`leanblueprint`):** generar grafo interactivo de dependencias matematicas enlazado a `formal/VSVFormal/` y CI en GitHub Actions (`lake build` + `pytest`).
 - [ ] **Limpiar guiones largos (`---`) restantes en prosa de `.tex` antiguos (`M01`-`M09`, `M11`):** alinearlos gradualmente con la regla de estilo de [`AGENTS.md`](AGENTS.md).
 - [ ] **Mover scripts sueltos de la raiz (`bottle.py`, `bottle2.py`, `test.py`) a `experiments/`:** ordenar la raiz del repositorio y actualizar las rutas en `AGENTS.md` y `README.md`.
