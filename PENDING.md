@@ -27,9 +27,10 @@ Leyenda:
 
 ## 🟡 Importante / Desarrollo
 
-- [ ] **Completar benchmark galactico SPARC (`M14`) y comparar contra NFW** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
-  - [x] Importados 176 archivos reales de SPARC (`M14/SPARC_MassModels/`) y ejecutado `M14/sparc_benchmark.py` (3389 puntos radiales: VSV 1p logra `RMSE=22.81 km/s`, `RAR=0.1955 dex`, $\Delta\mathrm{BIC}=-199.4$ vs. MOND RAR 1p; BTFR pendiente $0.2598 \pm 0.0081$).
-  - [ ] Agregar comparacion directa contra halo NFW (2 parametros/galaxia) y resolver la cota de Cassini en el Sistema Solar (la funcion de interpolacion simple `g*(g-g_bar)=g_bar*g_sat` deja $\Delta g \approx g_{\mathrm{sat}} \sim 10^{-10}\,\mathrm{m/s^2}$ en Saturno; requiere transicion exponencial o apantallamiento mas rapido en $g \gg g_{\mathrm{sat}}$).
+- [ ] **Completar benchmark galactico SPARC (`M14`) y extender a cumulos** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
+  - [x] Importados 176 archivos reales de SPARC (`M14/SPARC_MassModels/`) y corrido benchmark completo (`M14/sparc_benchmark.py`) con NFW (350p), MOND RAR (1p), VSV-simple (1p), VSV-n2 (1p), desglose enanas/intermedias/masivas y cross-validation ciega.
+  - [ ] Evaluar NFW con *abundance matching* global (mismos grados de libertad que VSV/MOND en out-of-sample) y probar transicion exponencial tipo superfluido que pase Cassini ($\Delta g < 10^{-14}\,\mathrm{m/s^2}$ en Saturno) sin perder frente a MOND RAR en SPARC.
+  - [ ] Incorporar catalogo de cumulos de galaxias (ej. Tian et al. 2020 / CLASH) para testear generalizacion a escala de cumulos (SPARC solo contiene galaxias).
 - [ ] **Ejecutar benchmarks del Sistema Solar (JAX/DE421) y masa galactica (JADES/COSMOSWeb)** -> ver [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
   - [x] Creados `experiments/solar_system/solar_system_benchmark_jax.py` (0 parametros por planeta contra NASA JPL DE421) y `experiments/galactic_mass/cosmosweb_mass_benchmark.py` (sin *data leakage*, `*.fits`/`*.bsp` en `.gitignore`).
   - [ ] Ejecutar el benchmark JAX del Sistema Solar sobre `de421.bsp` (10 anos), sumar geodesicas 1PN de `M10` (Ruta B) y guardar tabla de RMS en km.
