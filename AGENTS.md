@@ -32,6 +32,9 @@ Leer antes de editar o redactar cualquier documento:
 
 - [`README.md`](README.md): resumen publico del programa, estructura actual y limites.
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): reglas metodologicas obligatorias (18 reglas: parsimonia, falsabilidad, etiquetado de claims).
+- [`PLAN.md`](PLAN.md): hoja de ruta tecnica en 4 fases (correcciones, accion unificada M00, derivaciones numericas, validacion Lean 4 / SymPy).
+- [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de todo lo pendiente.
+- [`LAST_CONTEXT.md`](LAST_CONTEXT.md): resumen del ultimo estado y punto de partida para retomar sesiones.
 - [`index.md`](index.md): indice con resumenes/abstracts de `VSV` y la serie `M01`-`M13`.
 - [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md): registro tecnico de contradicciones fisicas abiertas, errores matematicos, resultados de Pantheon+ y pendientes de higiene.
 - [`CITATION.cff`](CITATION.cff): metadatos de citacion del repositorio.
@@ -45,6 +48,9 @@ superfluid-vacuum/
 ├── AGENTS.md                           # Contexto, reglas de estilo y flujo de commits
 ├── README.md                           # Presentacion general del programa VSV
 ├── RESEARCH_PROTOCOL.md                # Protocolo metodologico (18 reglas)
+├── PLAN.md                             # Hoja de ruta tecnica (4 fases)
+├── PENDING.md                          # Lista de pendientes con semaforo
+├── LAST_CONTEXT.md                     # Ultimo contexto y estado para retomar
 ├── KNOWN_ISSUES.md                     # Fallos conocidos, tensiones fisicas y pendientes
 ├── index.md                            # Resumenes de cada modulo M
 ├── CITATION.cff / LICENSE              # Citacion y licencia
@@ -116,11 +122,11 @@ superfluid-vacuum/
 
 ## 6. Reglas de trabajo y commits para agentes
 
-1. **Leer antes de tocar:** consultar [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md) y [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) antes de modificar cualquier ecuacion o afirmacion.
+1. **Leer antes de tocar:** consultar [`LAST_CONTEXT.md`](LAST_CONTEXT.md), [`PENDING.md`](PENDING.md), [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md) y [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) antes de modificar cualquier ecuacion o afirmacion.
 2. **Higiene documental:**
    - No guardar transcripciones crudas de chats dentro de archivos `.tex`.
    - Mantener consistentes los autores y ORCIDs en todos los manuscritos.
-   - Actualizar [`index.md`](index.md) y [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) cada vez que se cierre un gap o se agregue/renombre un modulo.
+   - Actualizar [`index.md`](index.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), [`PENDING.md`](PENDING.md) y [`LAST_CONTEXT.md`](LAST_CONTEXT.md) cada vez que se cierre un avance o se agregue/renombre un modulo.
 3. **Politica de commits con avances de cambios (Git):**
    - Cada avance concreto y verificable debe quedar registrado en un **commit atomico y descriptivo** (no acumular cambios grandes sin historial).
    - Usar prefijos claros estilo Conventional Commits orientados a investigacion:
