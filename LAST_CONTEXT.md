@@ -65,6 +65,17 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
      - `M12/test_cosmology_hard_filters.py` (`EXEC_04`): `VSV-beta` *tired light* falsado por los 3 filtros (dilatacion temporal SNIa `200.6 sigma`, CMB FIRAS/Etherington, y Pantheon+ STAT+SYS + DESI DR1 BAO: $\Delta\mathrm{AIC} = +1724.82$ en *tired light* y $+176.55$ en metrica vs Flat $\Lambda$CDM/FLRW acustico). Veredicto: `M12` debe pivotar a metrica FLRW acustica en expansion.
      - `experiments/galactic_mass/jades_mass_benchmark.py`: corrido sobre 190,695 galaxias reales de JADES GOODS-S v5.0 ($0.5 < z \le 8.0$, sin *leakage*), guardado en `experiments/galactic_mass/jades_mass_summary.csv`.
 
+10. **Consolidacion formal (10 modulos Lean 4, 0 `sorry`) y 3 tests locales de falsacion:**
+   - Formalizados 5 nuevos teoremas en Lean 4 (`lake build`: 25 jobs OK, 0 warnings, 0 `sorry`):
+     - `formal/VSVFormal/M00_StabilityCausality.lean` (ventana combinada estabilidad-causalidad-Gruneisen, No-Go de incompresibilidad estricta $\alpha > 1$, intervalo `M08` $13/96 < \alpha \le 1/6$).
+     - `formal/VSVFormal/M00_YukawaSeparation.lean` (brecha de masa $\kappa^2 > 0$, cota cuadratica de supresion Yukawa y exclusion mutua con $1/r$).
+     - `formal/VSVFormal/M07_BVPBarrier.lean` (principio de maximo y barrera global $s_0 > \widehat{\Pi}$ para todo $\beta > 0$).
+     - `formal/VSVFormal/M12_StaticNoGo.lean` (No-Go de Etherington/dilatacion y prueba algebraica sin calculo de no-renormalizabilidad de Bose-Einstein).
+     - `formal/VSVFormal/M14_MonotonicityBound.lean` (identidad suma-de-cuadrados certificando $dg_{\mathrm{eff}}/dg_{\mathrm{bar}} > 0$ para $5g_{\mathrm{cut}} \ge g_{\mathrm{sat}}$).
+   - **SPARC marginalizado en $M/L$ (`M14/sparc_ml_marginalized_audit.py`, 153 galaxias limpias, 3,168 puntos, priors Lelli+2016):** `VSV exp-cutoff` (`1e-8`) vence a MOND RAR por `d(chi2+prior) = -186.0` (`1e-7`: `-175.5`; `VSV GL-cutoff`: `-174.9`), con dispersion RAR `0.1544 dex`.
+   - **Test EFE NGC 1052-DF2/DF4 (`M14/df2_efe_gate.py`):** `VSV` aislado sin EFE queda falsado a `3.73 sigma` en DF2 (`18.37` vs `8.5 km/s`); con EFE escalar pasa en `0.87 sigma` (`11.11 km/s`).
+   - **ETNOs/Voyager 1 en JAX (`experiments/solar_system/etno_voyager_test_jax.py`):** Sedna (`3,766.6 km` / `67.4 mas` en 20 anos para `VSV-exp 5.6e-7` vs `0.00 km` en MOND RAR y `VSV-GL`); en Voyager 1 (`165 AU`), `VSV-exp` (`7.95e-11 m/s^2`) y `VSV-GL` (`9.16e-11 m/s^2`) divergen en $10^{14}\times$ respecto a MOND RAR.
+
 ---
 
 ## Proximo paso recomendado al retomar

@@ -1,0 +1,5 @@
+model,chi2_data,chi2_plus_prior,rar_std_dex,delta_vs_RAR
+MOND RAR (a0=1.213e-10),15976.89,16818.24,0.15465,+0.00
+VSV exp-cutoff (g_cut=1e-7),15791.52,16642.70,0.15439,-175.55
+VSV exp-cutoff (g_cut=1e-8),15778.86,16632.24,0.15436,-186.01
+VSV GL-cutoff (g_cut=1e-7),15792.28,16643.34,0.15439,-174.90
