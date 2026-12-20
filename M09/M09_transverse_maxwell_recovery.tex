@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium:}\\
+\textbf{A Conditional Recovery of the Vacuum Maxwell Equations}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.3 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A unified medium-based framework should account not only for pressure-driven
+interaction laws but also for the propagation of source-free electromagnetic
+waves. Within the present VSV program, gravity is modeled through scalar
+pressure gradients in a regularized incompressible medium. The aim of this note
+is to formulate a compatible transverse sector for the same substrate.
+
+We assume that macroscopic longitudinal propagation is suppressed in the
+effective incompressible regime and introduce a constitutive closure of
+MacCullagh type in which local rotational deformation carries an effective
+elastic cost. Linearizing the resulting continuum dynamics yields a transverse
+vector wave equation with propagation speed
+\[
+c_s=\sqrt{\mu_m/\rho_m},
+\]
+where \(\mu_m\) is an effective rotational modulus and \(\rho_m\) is the medium
+density.
+
+Using a direct kinematic isomorphism between the displacement field and the
+electromagnetic potentials, we show that the source-free Maxwell equations in
+vacuum are recovered conditionally within this transverse sector. The result is
+not a first-principles derivation of electromagnetism from the full VSV
+variational structure; rather, it shows that a MacCullagh-type constitutive
+closure on the same saturated medium reproduces the standard vacuum Maxwell
+system at the level of linearized transverse dynamics.
+
+This provides a candidate mechanical interpretation of the electromagnetic
+vacuum sector and motivates the separate acoustic-metric treatment of light
+propagation in the companion relativistic extension.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+Within the VSV program, the vacuum is modeled not as an empty geometric
+background but as a continuous, physically structured medium. Companion papers
+M6--M8 \cite{DiazCanoM6,DiazCanoM7,DiazCanoM8} developed pressure-driven
+interaction laws, finite-core regularization, and a conditional thermodynamic
+post-Newtonian correction. A remaining question is whether the same medium can
+also support a transverse sector reproducing the source-free Maxwell equations.
+
+The issue is classical: ordinary compressible fluids support longitudinal
+acoustic waves, whereas electromagnetism in vacuum is purely transverse. Any
+medium-based account must therefore explain why longitudinal propagation is
+suppressed in the relevant regime and what restoring mechanism, if any, supports
+transverse propagation.
+
+The purpose of the present note is modest. We do not claim a full derivation of
+electromagnetism from the foundational variational sector of the program.
+Instead, we show that if the saturated incompressible medium is endowed with an
+effective rotational elasticity of MacCullagh type, then its linearized
+transverse dynamics reproduce the vacuum Maxwell system under a standard
+kinematic identification.
+
+The logic is:
+
+\begin{enumerate}[label=\arabic*.]
+    \item impose the effective incompressible constraint in the macroscopic
+    regime;
+    \item introduce a constitutive rotational-elastic closure for the
+    displacement field;
+    \item derive the corresponding transverse wave equation;
+    \item define a mechanical-electromagnetic isomorphism;
+    \item recover the vacuum Maxwell equations in the transverse sector.
+\end{enumerate}
+
+\section{Incompressibility and the Suppression of Longitudinal Modes}
+\label{sec:incompressibility}
+
+In a standard compressible fluid, pressure perturbations propagate as
+longitudinal acoustic waves. In the present framework, however, the macroscopic
+regime is modeled by an effective incompressibility constraint inherited from
+the geometric exclusion structure of the companion papers.
+
+\begin{lemma}[Effective incompressibility constraint]
+In the macroscopic regime \(r\gg \sqrt{\Pi}\), the medium is modeled by a
+divergence-free velocity field:
+\begin{equation}
+    \nabla\cdot \mathbf{v}=0.
+    \label{eq:incompressible}
+\end{equation}
+\end{lemma}
+
+\begin{remark}[Interpretive scope]
+Equation \eqref{eq:incompressible} should be read as an effective large-scale
+constraint within the present model. It suppresses macroscopic longitudinal
+propagation in the regime under study. The present note does not attempt a full
+derivation of this regime from microscopic dynamics.
+\end{remark}
+
+\begin{remark}[Displacement formulation]
+If \(\mathbf{u}(\mathbf{r},t)\) is the displacement field with
+\[
+\mathbf{v}=\frac{\partial \mathbf{u}}{\partial t},
+\]
+then \eqref{eq:incompressible} implies
+\begin{equation}
+    \nabla\cdot \mathbf{u}=0
+\end{equation}
+for the linearized transverse sector, up to an irrelevant integration constant.
+\end{remark}
+
+\section{MacCullagh-Type Rotational Elasticity}
+\label{sec:elasticity}
+
+If longitudinal modes are suppressed, transverse propagation requires a
+restoring mechanism. In an ideal inviscid fluid, pure transverse shear does not
+normally propagate as in an elastic solid. The present paper therefore adopts an
+explicit constitutive closure.
+
+\begin{hypothesis}[Effective rotational elasticity]
+\label{hyp:elasticity}
+Let \(\mathbf{u}(\mathbf{r},t)\) be the infinitesimal displacement field of the
+medium. We assume that local rotational deformation carries the effective
+potential-energy density
+\begin{equation}
+    \mathcal{V}
+    =
+    \frac12 \mu_m \left|\nabla\times \mathbf{u}\right|^2,
+    \label{eq:Vrot}
+\end{equation}
+where \(\mu_m>0\) is an effective rotational modulus of the saturated medium.
+\end{hypothesis}
+
+\begin{remark}[Status of the hypothesis]
+This is a constitutive closure of MacCullagh type, not a result derived from the
+foundational VSV Lagrangian sector. Its role is to model an effective
+transverse-elastic response in the same medium used elsewhere in the program.
+\end{remark}
+
+\begin{remark}[Historical context]
+A rotational-elastic medium of this form was proposed by MacCullagh in the
+nineteenth century as a mechanical model for light \cite{MacCullagh1839}. The
+present note does not claim the historical theory itself is revived unchanged.
+Rather, it uses the same mathematical structure as an effective transverse
+sector within a modern medium-based framework.
+\end{remark}
+
+\section{Derivation of the Transverse Wave Equation}
+\label{sec:wave}
+
+We consider the Lagrangian density
+\begin{equation}
+    \mathcal{L}
+    =
+    \frac12 \rho_m \left|\frac{\partial \mathbf{u}}{\partial t}\right|^2
+    -
+    \frac12 \mu_m \left|\nabla\times \mathbf{u}\right|^2,
+    \label{eq:Lwave}
+\end{equation}
+where \(\rho_m\) is the effective medium density.
+
+Applying the Euler--Lagrange equations to \(\mathbf{u}\) gives
+\begin{equation}
+    \rho_m \frac{\partial^2 \mathbf{u}}{\partial t^2}
+    =
+    -\mu_m \nabla\times(\nabla\times \mathbf{u}).
+    \label{eq:eulerlag_u}
+\end{equation}
+
+Using the vector identity
+\[
+\nabla\times(\nabla\times \mathbf{u})
+=
+\nabla(\nabla\cdot \mathbf{u})-\nabla^2\mathbf{u},
+\]
+and the effective incompressibility condition \(\nabla\cdot\mathbf{u}=0\), one
+obtains
+\begin{equation}
+    \rho_m \frac{\partial^2 \mathbf{u}}{\partial t^2}
+    =
+    \mu_m \nabla^2 \mathbf{u}.
+\end{equation}
+Hence
+\begin{equation}
+    \frac{\partial^2 \mathbf{u}}{\partial t^2}
+    -
+    c_s^2 \nabla^2 \mathbf{u}
+    =
+    0,
+    \qquad
+    c_s^2=\frac{\mu_m}{\rho_m}.
+    \label{eq:wave}
+\end{equation}
+
+\begin{theorem}[Transverse wave equation]
+Under Hypothesis~\ref{hyp:elasticity} and the effective incompressibility
+constraint, the medium supports transverse waves governed by
+\eqref{eq:wave}, with propagation speed
+\[
+c_s=\sqrt{\frac{\mu_m}{\rho_m}}.
+\]
+\end{theorem}
+
+\begin{remark}
+The theorem establishes a transverse wave sector for the constitutively closed
+medium. It does not by itself identify \(c_s\) with the physical speed of light;
+that further identification is an additional physical assumption.
+\end{remark}
+
+\section{Mechanical-Electromagnetic Isomorphism}
+\label{sec:maxwell}
+
+We now define a kinematic correspondence between the displacement field and the
+standard electromagnetic variables.
+
+\begin{definition}[Electromagnetic isomorphism]
+\label{def:isomorphism}
+Let \(\xi\) be a dimensional conversion constant. Define
+\begin{align}
+    \mathbf{A} &= \xi \mathbf{u}, \\
+    \mathbf{E} &= -\frac{\partial \mathbf{A}}{\partial t}
+               = -\xi \mathbf{v}, \label{eq:Efield}\\
+    \mathbf{B} &= \nabla\times \mathbf{A}
+               = \xi(\nabla\times \mathbf{u}). \label{eq:Bfield}
+\end{align}
+\end{definition}
+
+\begin{remark}
+This is an isomorphism of fields, not a derivation of electromagnetic ontology.
+Its purpose is to show that the linearized transverse sector of the medium
+carries the same differential structure as vacuum electromagnetism.
+\end{remark}
+
+\begin{theorem}[Conditional recovery of the vacuum Maxwell equations]
+Under Definition~\ref{def:isomorphism}, the linearized transverse sector of the
+medium satisfies the source-free Maxwell equations in vacuum.
+\end{theorem}
+
+\begin{proof}
+We verify the four equations.
+
+\paragraph{Gauss law for electricity.}
+From \eqref{eq:Efield},
+\[
+\nabla\cdot \mathbf{E}
+=
+-\xi\,\nabla\cdot\mathbf{v}
+=
+0
+\]
+by incompressibility.
+
+\paragraph{Gauss law for magnetism.}
+From \eqref{eq:Bfield},
+\[
+\nabla\cdot \mathbf{B}
+=
+\xi\,\nabla\cdot(\nabla\times \mathbf{u})
+=
+0.
+\]
+
+\paragraph{Faraday law.}
+Taking the curl of \eqref{eq:Efield},
+\[
+\nabla\times \mathbf{E}
+=
+-\xi \nabla\times \left(\frac{\partial \mathbf{u}}{\partial t}\right)
+=
+-\frac{\partial}{\partial t}\bigl[\xi(\nabla\times \mathbf{u})\bigr]
+=
+-\frac{\partial \mathbf{B}}{\partial t}.
+\]
+
+\paragraph{Ampère--Maxwell law in vacuum.}
+Taking the curl of \eqref{eq:Bfield},
+\[
+\nabla\times \mathbf{B}
+=
+\xi\,\nabla\times(\nabla\times \mathbf{u}).
+\]
+From \eqref{eq:eulerlag_u},
+\[
+\nabla\times(\nabla\times \mathbf{u})
+=
+-\frac{\rho_m}{\mu_m}\frac{\partial^2 \mathbf{u}}{\partial t^2}
+=
+-\frac{1}{c_s^2}\frac{\partial^2 \mathbf{u}}{\partial t^2}.
+\]
+Thus
+\[
+\nabla\times \mathbf{B}
+=
+-\frac{\xi}{c_s^2}\frac{\partial^2 \mathbf{u}}{\partial t^2}.
+\]
+Using
+\[
+\frac{\partial \mathbf{E}}{\partial t}
+=
+-\xi\frac{\partial^2 \mathbf{u}}{\partial t^2},
+\]
+we obtain
+\[
+\nabla\times \mathbf{B}
+=
+\frac{1}{c_s^2}\frac{\partial \mathbf{E}}{\partial t}.
+\]
+This is the vacuum Ampère--Maxwell law with propagation speed \(c_s\).
+\end{proof}
+
+\begin{corollary}[Vacuum Maxwell system when \(c_s=c\)]
+If one further identifies
+\[
+c_s=c,
+\]
+then the standard vacuum Maxwell equations are recovered in their usual form.
+\end{corollary}
+
+\begin{remark}[Scope of the result]
+The paper shows that a MacCullagh-type transverse-elastic closure reproduces the
+vacuum Maxwell system at the level of linearized continuum mechanics. It does
+not yet derive charge, sources, constitutive coupling to matter, or quantum
+electrodynamics.
+\end{remark}
+
+\section{Interpretation of the Two Sectors}
+\label{sec:sectors}
+
+Within the present framework, the medium admits two distinct effective sectors:
+
+\begin{itemize}
+    \item a \emph{scalar/compressive sector}, associated with pressure,
+    incompressibility, and the interaction block developed in companion
+    papers M6--M8;
+
+    \item a \emph{transverse/rotational sector}, associated here with the
+    MacCullagh-type closure and the source-free Maxwell system.
+\end{itemize}
+
+\begin{remark}
+The separation between these sectors should not be overstated. In the present
+paper it is an effective decomposition of the linearized theory, not a complete
+nonlinear unification theorem.
+\end{remark}
+
+\section{Why the Transverse Sector is Not Yukawa-Screened}
+\label{sec:massless}
+
+Companion paper M3 \cite{DiazCanoM3} introduced a screened scalar sector of
+Helmholtz type. A natural question is why the transverse sector described here
+does not inherit the same screening term.
+
+The proposed answer is geometric: the incompressibility floor penalizes local
+compression, whereas the present transverse sector is built from
+volume-preserving rotational deformation. At the level of the effective theory,
+the scalar sector is associated with compressive regularization, while the
+transverse sector remains gapless.
+
+\begin{remark}[Interpretive status]
+This should be read as a structural motivation rather than as a complete proof
+of photon masslessness or gauge invariance from the full underlying theory.
+Those stronger claims would require a more complete treatment of the coupled
+scalar-vector system.
+\end{remark}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper develops a conditional transverse sector for the saturated
+incompressible medium used elsewhere in the VSV program. The main points are:
+
+\begin{enumerate}[label=\arabic*.]
+    \item In the effective incompressible regime, macroscopic longitudinal
+    propagation is suppressed.
+
+    \item Under a MacCullagh-type constitutive closure, the medium admits a
+    transverse wave equation with propagation speed
+    \[
+    c_s=\sqrt{\mu_m/\rho_m}.
+    \]
+
+    \item Under a direct kinematic isomorphism
+    \[
+    \mathbf{A}=\xi\mathbf{u},\qquad
+    \mathbf{E}=-\partial_t\mathbf{A},\qquad
+    \mathbf{B}=\nabla\times\mathbf{A},
+    \]
+    the source-free vacuum Maxwell equations are recovered.
+
+    \item If one further identifies \(c_s=c\), the transverse sector reproduces
+    the standard vacuum electromagnetic propagation speed.
+
+    \item The result is conditional: it depends on the effective rotational
+    elasticity hypothesis and does not yet constitute a first-principles
+    derivation of full electromagnetism from the foundational VSV dynamics.
+\end{enumerate}
+
+In this sense, the paper supplies a mechanically interpretable candidate for the
+vacuum transverse sector, while leaving the coupling to matter and the
+relativistic metric sector to later work.
+
+\begin{thebibliography}{99}
+
+\bibitem{DiazCanoM3}
+Agustin Diaz-Cano,
+\emph{Dimensional Screening in an Effective Incompressible Medium:
+A Conditional Identification of the Yukawa Length $\lambda=\ell_0\sqrt{D+1}$},
+preprint, 2026.
+
+\bibitem{DiazCanoM4}
+Agustin Diaz-Cano,
+\emph{A Diophantine Non-Resonance Ansatz for Vortex Rings:
+A Conditional Golden Phase Partition on $T^2$},
+preprint, 2026.
+
+\bibitem{DiazCanoM6}
+Agustin Diaz-Cano,
+\emph{A Pressure-Driven Interaction Law in a Regularized Incompressible Medium:
+Contact-Limit Consistency and a Constitutive Unification of Two Regimes},
+preprint, 2026.
+
+\bibitem{DiazCanoM7}
+Agustin Diaz-Cano,
+\emph{A Regularized Pressure Potential in a Superfluid-Medium Interaction Model:
+Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration},
+preprint, 2026.
+
+\bibitem{DiazCanoM8}
+Agustin Diaz-Cano,
+\emph{A Polytropic Medium Correction to Emergent Newtonian Gravity:
+A Conditional Account of Mercury's Perihelion Precession in VSV},
+preprint, 2026.
+
+\bibitem{MacCullagh1839}
+J.~MacCullagh,
+``An essay towards a dynamical theory of crystalline reflexion and refraction,''
+\emph{Transactions of the Royal Irish Academy} \textbf{21} (1839), 17--50.
+
+\bibitem{Volovik2003}
+G.~E.~Volovik,
+\emph{The Universe in a Helium Droplet},
+Oxford University Press, 2003.
+
+\end{thebibliography}
+
+\end{document}

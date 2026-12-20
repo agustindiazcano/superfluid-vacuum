@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{An Effective Acoustic Metric in a Saturated Superfluid Medium:}\\
+\textbf{Conditional Recovery of Light Deflection and Frame-Dragging Kinematics}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.4 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Within the Volumetric Superfluid Vacuum (VSV) program, macroscopic gravity is
+modeled as pressure-driven transport in an incompressible medium, while
+source-free electromagnetic waves are modeled in companion paper M9 as
+transverse shear modes propagating at speed $c$. A minimal consistency
+requirement for such an effective framework is compatibility with weak-field
+optical and gravitomagnetic kinematics: light deflection ($4GM/bc^2$) and
+Lense--Thirring frame-dragging ($1/r^3$).
+
+This note applies the standard acoustic-metric formalism of Analogue Gravity to
+a specified background flow field of the VSV medium. Under two explicit
+kinematic hypotheses---a radial escape-velocity inflow
+$\mathbf{v}(r) = -\sqrt{2GM/r}\,\hat{\mathbf{r}}$ and a dipolar rotational flow
+$\mathbf{v}_{\mathrm{rot}}(\mathbf{r}) = \frac{2G}{c^2 r^3}(\mathbf{J}\times\mathbf{r})$---the
+effective line element reduces to the Painlev\'e--Gullstrand form of the
+Schwarzschild metric and its weak-field gravitomagnetic extension.
+
+The scope of this result is strictly conditional: it does not derive the
+Einstein field equations or prove that the background flows arise uniquely from
+the VSV action. Rather, it shows that if the medium supports those far-field
+velocity profiles and transverse waves obey the corresponding acoustic null
+condition, then the weak-field lensing factor of 4 and the $1/r^3$
+Lense--Thirring acceleration are reproduced kinematically without invoking the
+scalar thermodynamic sector of M8.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+%% ============================================================
+\section{Introduction}
+%% ============================================================
+
+Scalar models of gravitation historically failed to reproduce the observed
+deflection of starlight by the Sun (the Nordstr\"om problem). In General
+Relativity (GR), light deflection and frame-dragging follow from the
+four-dimensional spacetime metric $g_{\mu\nu}$ determined by Einstein's field
+equations.
+
+In the VSV program, companion papers M7--M9
+\cite{DiazCanoM7,DiazCanoM8,DiazCanoM9} treat Newtonian gravity via a
+regularized pressure gradient, perihelion precession via a conditional
+polytropic stratification for massive bodies, and vacuum electromagnetism via a
+MacCullagh-type transverse shear sector with characteristic speed $c$.
+
+The narrower goal of the present note is to formulate the corresponding
+kinematic optical sector. Using the standard acoustic-metric construction of
+Analogue Gravity \cite{Barcelo2005}, we show conditionally how the
+Painlev\'e--Gullstrand line element, the weak-field deflection angle
+$4GM/bc^2$, and the $1/r^3$ Lense--Thirring gravitomagnetic field follow once
+specific far-field radial and rotational velocity profiles are adopted as
+constitutive hypotheses.
+
+%% ============================================================
+\section{Background Velocity Field of a Stationary Sink}
+\label{sec:velocity}
+%% ============================================================
+
+To map a stationary mass source $M$ onto an effective acoustic geometry, we
+adopt the standard Painlev\'e--Gullstrand inflow profile as a far-field
+kinematic hypothesis.
+
+\begin{hypothesis}[Far-field convective inflow profile]
+\label{hyp:inflow}
+Outside the regularized core ($r \gg \sqrt{\Pi}$), a stationary, spherically
+symmetric mass $M$ is modeled by a radial background flow equal to the local
+free-fall (escape) velocity:
+\begin{equation}
+    \mathbf{v}(r) = - \sqrt{\frac{2GM}{r}} \, \hat{\mathbf{r}},
+    \label{eq:velocity}
+\end{equation}
+where $G = \mathcal{K}/\rho_m$ is the effective gravitational coupling defined
+in companion paper M7 \cite{DiazCanoM7}.
+\end{hypothesis}
+
+\begin{remark}[Status of the inflow profile]
+Equation \eqref{eq:velocity} is consistent with Bernoulli energy conservation
+for an inviscid radial inflow driven by the far-field potential of M7, but it
+is treated here as a constitutive hypothesis rather than a solved boundary-value
+theorem of the full VSV equations. Inside the saturated core ($r \lesssim \sqrt{\Pi}$),
+the regularized potential of M7 ensures that the velocity remains finite.
+\end{remark}
+
+%% ============================================================
+\section{Effective Acoustic Metric}
+\label{sec:metric}
+%% ============================================================
+
+In continuum mechanics and Analogue Gravity \cite{Barcelo2005}, high-frequency
+wave propagation at local speed $c$ on a background flow $\mathbf{v}(\mathbf{r})$
+is governed by the null cones of an effective acoustic metric.
+
+\begin{proposition}[Painlev\'e--Gullstrand acoustic line element]
+Assuming transverse shear waves propagate locally at speed $c$ relative to the
+medium (as formulated conditionally in M9 \cite{DiazCanoM9}), their eikonal
+trajectories satisfy the null condition $ds^2 = 0$ of the effective metric
+\begin{equation}
+    ds^2 = -c^2 dt^2 + \delta_{ij} (dx^i - v^i dt)(dx^j - v^j dt).
+    \label{eq:acoustic_metric}
+\end{equation}
+\end{proposition}
+
+Expanding \eqref{eq:acoustic_metric} yields
+\begin{equation}
+    ds^2 = -\left(c^2 - |\mathbf{v}|^2\right) dt^2 - 2 \mathbf{v} \cdot d\mathbf{r} \, dt + d\mathbf{r} \cdot d\mathbf{r}.
+    \label{eq:PG_expanded}
+\end{equation}
+
+Substituting the radial inflow hypothesis \eqref{eq:velocity} into
+\eqref{eq:PG_expanded} gives the Painlev\'e--Gullstrand representation of the
+Schwarzschild line element \cite{Painleve1921}:
+\begin{equation}
+    ds^2 = -\left( c^2 - \frac{2GM}{r} \right) dt^2 - 2\sqrt{\frac{2GM}{r}} dr \, dt + dr^2 + r^2 d\Omega^2.
+    \label{eq:PG_Schwarzschild}
+\end{equation}
+
+\begin{remark}[Interpretive scope]
+Equation \eqref{eq:PG_Schwarzschild} is mathematically identical to the
+Schwarzschild metric in Painlev\'e--Gullstrand coordinates. Within the VSV
+interpretation, the constant-$t$ spatial slices remain flat Euclidean space
+($d\mathbf{r} \cdot d\mathbf{r}$), while the effective spacetime curvature
+experienced by wave packets arises from the cross term $-2v(r)\,dr\,dt$. This
+is a kinematic equivalence at the level of the effective metric, not a
+derivation of the full nonlinear Einstein equations.
+\end{remark}
+
+%% ============================================================
+\section{Weak-Field Light Deflection}
+\label{sec:lensing}
+%% ============================================================
+
+\begin{proposition}[Conditional weak-field deflection angle]
+Under Hypothesis~\ref{hyp:inflow} and the acoustic null condition $ds^2 = 0$ of
+\eqref{eq:PG_Schwarzschild}, the weak-field deflection angle for a light ray
+with impact parameter $b \gg 2GM/c^2$ matches the standard GR value:
+\begin{equation}
+    \delta_{\mathrm{VSV}} = \frac{4GM}{bc^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Setting $ds^2 = 0$ in the equatorial plane ($\theta = \pi/2$) gives
+\[
+    0 = -\left( c^2 - v^2 \right) dt^2 - 2v\,dr\,dt + dr^2 + r^2 d\phi^2.
+\]
+Along radial trajectories ($d\phi = 0$), the coordinate speed is
+\[
+    \frac{dr}{dt} = \pm c - v(r) = \pm c + \sqrt{\frac{2GM}{r}} \quad (\text{for } v = -\sqrt{2GM/r}).
+\]
+Because \eqref{eq:PG_Schwarzschild} is coordinate-equivalent to the standard
+Schwarzschild metric, its null geodesics and Fermat optical metric are
+identical to those of Schwarzschild spacetime. To first order in $GM/(rc^2)$,
+the effective isotropic refractive index is $n_{\mathrm{eff}}(r) \approx 1 + 2GM/(rc^2)$,
+which yields the weak-field deflection angle $\delta_{\mathrm{VSV}} = 4GM/(bc^2)$.
+\end{proof}
+
+This separates the optical sector from the scalar polytropic closure of M8: the
+factor of 4 arises purely from the acoustic metric kinematics rather than from
+the thermodynamic index $\gamma$.
+
+%% ============================================================
+\section{Weak-Field Frame-Dragging Kinematics}
+\label{sec:lense_thirring}
+%% ============================================================
+
+For a slowly rotating source of angular momentum $\mathbf{J}$, we introduce the
+weak-field gravitomagnetic flow profile as an explicit kinematic ansatz.
+
+\begin{hypothesis}[Far-field dipolar rotational flow]
+\label{hyp:rotflow}
+In the far field of a slowly rotating mass with angular momentum $\mathbf{J}$,
+the tangential dragging of the medium is modeled by the dipolar velocity field
+\begin{equation}
+    \mathbf{v}_{\mathrm{rot}}(\mathbf{r}) = \frac{2G}{c^2 r^3} (\mathbf{J} \times \mathbf{r}).
+    \label{eq:v_rot}
+\end{equation}
+\end{hypothesis}
+
+\begin{remark}[Status of Hypothesis~\ref{hyp:rotflow}]
+Equation \eqref{eq:v_rot} is not derived here from a Navier--Stokes or vortex
+boundary-value problem. It is adopted as the weak-field kinematic profile
+required for the acoustic cross term $g_{0i} = -v_i$ to match the linearized
+Kerr metric. Deriving the coefficient $2G/c^2$ from medium dynamics remains an
+open problem.
+\end{remark}
+
+\begin{definition}[Effective gravitomagnetic vector potential]
+From the off-diagonal metric component $g_{0i} = -v_{\mathrm{rot},i}$ in
+\eqref{eq:PG_expanded}, define the effective gravitomagnetic vector potential
+\begin{equation}
+    \mathbf{A}_g := \frac{\mathbf{v}_{\mathrm{rot}}}{c^2} = \frac{2G}{c^4 r^3} (\mathbf{J} \times \mathbf{r}).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Conditional Lense--Thirring field]
+Under Hypothesis~\ref{hyp:rotflow}, the curl $\mathbf{B}_g = \nabla \times \mathbf{A}_g$
+reproduces the standard dipolar Lense--Thirring gravitomagnetic field:
+\begin{equation}
+    \mathbf{B}_g = \nabla \times \left( \frac{2G}{c^4 r^3} (\mathbf{J} \times \mathbf{r}) \right)
+    = \frac{2G}{c^4 r^3} \left[ \mathbf{J} - 3(\mathbf{J} \cdot \hat{\mathbf{r}})\hat{\mathbf{r}} \right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Direct vector-calculus evaluation of the curl of $\frac{\mathbf{J}\times\mathbf{r}}{r^3}$
+for constant $\mathbf{J}$ and $r > 0$.
+\end{proof}
+
+In the weak-field geodesic limit of \eqref{eq:PG_expanded}, a test particle
+moving at velocity $\mathbf{v}_{\mathrm{test}}$ experiences the Coriolis-like
+gravitomagnetic acceleration $\mathbf{a}_{LT} = c^2 (\mathbf{v}_{\mathrm{test}} \times \mathbf{B}_g)$,
+consistent with the $1/r^3$ scaling measured by Gravity Probe B \cite{Everitt2011}.
+
+%% ============================================================
+\section{Limitations and Open Problems}
+\label{sec:limitations}
+%% ============================================================
+
+\begin{enumerate}[label=\arabic*.]
+    \item Both the radial inflow profile \eqref{eq:velocity} and the dipolar
+    rotational profile \eqref{eq:v_rot} are introduced as far-field kinematic
+    hypotheses, not derived from the full VSV action or boundary-value fluid
+    equations.
+    \item This note does not derive the Einstein field equations, gravitational
+    wave quadrupole radiation, or strong-field binary dynamics.
+    \item Reconciling the kinematic acoustic metric for massless waves with the
+    thermodynamic equation of state for massive bodies (M8) within a single
+    action remains an open problem.
+\end{enumerate}
+
+%% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% ============================================================
+
+Applying the acoustic-metric formalism of Analogue Gravity to the VSV medium
+shows conditionally that:
+\begin{enumerate}
+    \item Under the escape-velocity inflow hypothesis \eqref{eq:velocity}, the
+    acoustic line element coincides with the Painlev\'e--Gullstrand form of the
+    Schwarzschild metric, yielding the weak-field light deflection angle
+    $\delta_{\mathrm{VSV}} = 4GM/(bc^2)$ independently of the thermodynamic
+    sector of M8.
+    \item Under the dipolar rotational-flow hypothesis \eqref{eq:v_rot}, the
+    off-diagonal metric component reproduces the $1/r^3$ Lense--Thirring
+    gravitomagnetic field.
+\end{enumerate}
+
+These results establish kinematic compatibility of the VSV optical sector with
+weak-field relativistic tests, while leaving the dynamical derivation of the
+background flow profiles from a unified medium action as future work.
+
+%% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{DiazCanoM7}
+Agustin Diaz-Cano and Lucas Diaz-Cano,
+\emph{A Regularized Pressure Potential in a Superfluid-Medium Interaction Model:
+Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration},
+preprint, 2026 (M7).
+
+\bibitem{DiazCanoM8}
+Agustin Diaz-Cano and Lucas Diaz-Cano,
+\emph{A Polytropic Medium Correction to Emergent Newtonian Gravity:
+A Conditional Account of Mercury's Perihelion Precession in VSV},
+preprint, 2026 (M8).
+
+\bibitem{DiazCanoM9}
+Agustin Diaz-Cano and Lucas Diaz-Cano,
+\emph{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium:
+A Conditional Recovery of the Vacuum Maxwell Equations},
+preprint, 2026 (M9).
+
+\bibitem{Barcelo2005}
+C. Barcel\'o, S. Liberati, and M. Visser,
+``Analogue Gravity,''
+\emph{Living Reviews in Relativity} \textbf{8} (2005), 12.
+
+\bibitem{Painleve1921}
+P. Painlev\'e,
+``La m\'ecanique classique et la th\'eorie de la relativit\'e,''
+\emph{Comptes Rendus de l'Acad\'emie des Sciences} \textbf{173} (1921), 677--680.
+
+\bibitem{Everitt2011}
+C. W. F. Everitt et al.,
+``Gravity Probe B: Final Results of a Space Experiment to Test General Relativity,''
+\emph{Physical Review Letters} \textbf{106} (2011), 221101.
+
+\end{thebibliography}
+
+\end{document}

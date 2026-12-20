@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{An Exploratory Hollow-Core Spectral Problem for Vortex Stability:}\\
+\textbf{A Hydrodynamic Program for Swirl Selection and Probe-Dependent Effective Radii}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.3 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{conjecture}[proposition]{Conjecture}
+\newtheorem{observation}[proposition]{Observation}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This note formulates an exploratory mathematical and computational program for
+extending a volumetric incompressible-medium framework from static exclusion
+geometry to dynamical vortex stability and elastic-response modeling.
+The primary objective is to replace a previously postulated golden swirl
+amplitude \(\epsilon=\phi^{-2}\) by a well-posed spectral problem for a
+\(\Pi=1/4\) hollow-core vortex ring.
+
+The first part of the paper defines an approximate hollow-core Widnall--Tsai
+dispersion problem by combining a local outer-wall Doppler reduction, a
+modified-Bessel description of the annular pressure field, and a three-condition
+matching matrix. This yields a concrete determinant equation
+\[
+\mathcal D(\omega,k,m,\epsilon;\kappa)=0
+\]
+whose roots determine the growth rates of short-wave buckling modes. The golden
+amplitude is then reformulated not as an already-proved eigenvalue, but as a
+distinguished numerical conjecture: the maximal growth-rate functional
+\(\sigma_{\max}(\epsilon)\) may attain a minimum near \(\epsilon=\phi^{-2}\).
+
+The second part revisits the energetic role of swirl. By normalizing the annular
+swirl kinetic energy against the standard ring-energy prefactor, we obtain the
+exact algebraic correction
+\[
+\Delta C=\frac{\epsilon^2(1-\kappa^2)}{2},
+\]
+which reduces to
+\[
+\Delta C=\frac{3\epsilon^2}{8}
+\qquad
+(\kappa=\tfrac12).
+\]
+If the golden-helicity ansatz is adopted, this gives
+\(\Delta C=3/(8\phi^4)\), and hence a corresponding effective structural
+constant \(C_{\mathrm{eff}}\).
+
+Finally, we formulate a linear elastic-response hypothesis for
+probe-dependent effective radii. In this view, a proton-like state is modeled
+as a deformable hydrodynamic soliton rather than as a rigid charge
+distribution. No resolution of the proton-radius problem is claimed here.
+Instead, the paper defines a falsifiable program requiring:
+(i) spectral verification of a stability minimum near \(\phi^{-2}\),
+(ii) derivation of an effective bulk modulus from the soliton energy
+functional, and (iii) computation of the corresponding form factor \(F(q^2)\).
+\end{abstract}
+
+\section{Introduction}
+
+In companion work~\cite{DiazCano2026a}, a conditional exclusion-floor closure
+was proposed for incompressible media, giving \(\Pi=1/4\) in three spatial
+dimensions. In a separate geometric-consistency note, this value was shown to
+be compatible with the Kepler void fraction under a packed-sphere substrate
+assumption. These results motivate hollow-core configurations with a finite
+excluded region rather than point-like singularities.
+
+A purely static framework, however, does not address two dynamical questions.
+First, classical vortex rings are susceptible to azimuthal instabilities unless
+additional internal structure modifies the relevant dispersion relation
+\cite{Widnall1973,WidnallTsai1977}. Second, measured proton radii are not direct
+photographs of rigid objects, but effective parameters extracted from
+probe-dependent interactions. This motivates asking whether a deformable
+hydrodynamic soliton model could in principle generate probe-dependent effective
+radii.
+
+The purpose of the present note is not to claim a definitive solution to either
+problem. Instead, it formulates an exploratory hydrodynamic route to both:
+a proton-like state modeled as a hollow-core helical soliton with nonzero swirl
+and finite elastic response.
+
+The logic of the paper proceeds in three steps:
+\begin{enumerate}[label=(\roman*), leftmargin=1.1cm]
+    \item formulate a hollow-core spectral problem for the short-wave stability
+    of a swirling annular vortex ring;
+    \item compute the associated algebraic energy correction under a
+    uniform-swirl ansatz;
+    \item formulate a linear elastic-response hypothesis for probe-dependent
+    effective radii.
+\end{enumerate}
+
+\section{Strategic Objective: From Ansatz to Spectral Problem}
+
+In an earlier stage of the program, the proton-like state was modeled as a
+spinning hollow-core vortex whose structural energy receives a swirl-induced
+correction of the form
+\[
+\Delta C=\frac{3}{8\phi^4}
+\]
+once one postulates a uniform toroidal swirl with amplitude
+\[
+\epsilon=\phi^{-2}.
+\]
+
+That algebraic step is internally consistent under the plug-swirl ansatz, but it
+does not by itself prove that \(\epsilon=\phi^{-2}\) is dynamically selected by
+the fluid equations. The first strategic objective of the present note is
+therefore to replace the purely heuristic golden-amplitude claim by a spectral
+problem.
+
+The correct question is: given a hollow-core annular vortex with swirl amplitude
+\(\epsilon\), what are the complex frequencies
+\[
+\omega=\omega_r+i\sigma
+\]
+of its normal modes, and how does the maximal growth rate depend on
+\(\epsilon\)? In this setting, the golden value becomes a testable candidate
+rather than a declared theorem.
+
+A second objective is to connect the same helical structure to elastic-response
+modeling. If the proton-like state is a deformable soliton, then a more
+localized probe may induce a different effective radius than a diffuse one.
+Again, this is not claimed as a completed solution to the proton-radius issue,
+but as a hydrodynamic route to a falsifiable model.
+
+\section{Base Flow and Hollow-Core Geometry}
+
+We introduce local cylindrical coordinates \((r,\theta,z)\) centered on the
+vortex filament. The active fluid occupies the annular region
+\begin{equation}
+\kappa a \le r \le a,
+\qquad
+\kappa=\frac12,
+\end{equation}
+while the interior region
+\[
+0\le r<\kappa a
+\]
+is treated as an excluded void.
+
+As a first working model, the unperturbed base flow in the annulus is taken to
+be
+\begin{equation}
+\mathbf U_0(r)
+=
+W_0\,\hat{\mathbf z}
++
+V_0\,\hat{\boldsymbol\theta},
+\qquad
+V_0=\epsilon W_0,
+\end{equation}
+where \(W_0\) is a constant axial (poloidal) speed and \(\epsilon\) is the
+dimensionless swirl amplitude.
+
+Although \(V_0\) is uniform in magnitude, cylindrical geometry implies a
+nontrivial base vorticity:
+\begin{equation}
+(\nabla\times\mathbf U_0)_z
+=
+\frac1r\frac{d}{dr}(rV_0)
+=
+\frac{V_0}{r}.
+\end{equation}
+Thus the swirl contributes a distributed internal rotational gradient, which
+must be reflected in the perturbed radial equation.
+
+\begin{remark}
+The uniform-swirl profile is an ansatz. It is chosen because it allows a clean
+first spectral problem and yields a tractable closed-form energy correction. It
+is not claimed to be the unique relaxed Euler profile of the spinning annular
+soliton.
+\end{remark}
+
+\section{The Hollow-Core Widnall--Tsai Spectral Problem}
+
+\subsection{Normal modes}
+
+We consider perturbations of the form
+\begin{equation}
+f(r)\,e^{i(kz+m\theta-\omega t)},
+\qquad
+\omega=\omega_r+i\sigma,
+\end{equation}
+where \(k\) is the axial wavenumber and \(m\) is the azimuthal mode number.
+
+In the exact formulation, the Doppler-shifted frequency is
+\begin{equation}
+\Omega(r)=\omega-kW_0-\frac{mV_0}{r},
+\end{equation}
+which makes the radial problem a variable-coefficient ODE. For a first
+analytically manageable model, we adopt a local outer-wall approximation and
+freeze the Doppler shift at \(r=a\):
+\begin{equation}
+\Omega_a
+:=
+\omega-kW_0-\frac{mV_0}{a}.
+\end{equation}
+
+\begin{remark}
+The replacement \(\Omega(r)\mapsto \Omega_a\) is a local approximation. It is
+introduced to obtain a clean Bessel-type spectral problem. The full
+variable-coefficient ODE remains an open follow-up problem.
+\end{remark}
+
+\subsection{Reduced radial equation}
+
+Under the local approximation above, the pressure perturbation \(P(r)\)
+satisfies a reduced modified-Bessel equation of the form
+\begin{equation}
+\frac{d^2P}{dr^2}
++
+\frac1r\frac{dP}{dr}
+-
+\left(
+k^2+\frac{\nu^2}{r^2}
+\right)P
+=0,
+\end{equation}
+with effective order
+\begin{equation}
+\label{eq:nu}
+\nu^2
+=
+m^2-\frac{2k^2V_0^2}{\Omega_a^2}.
+\end{equation}
+
+The annular solution is therefore
+\begin{equation}
+\label{eq:annularP}
+P_{\mathrm{ann}}(r)
+=
+A\,I_\nu(kr)+B\,K_\nu(kr),
+\qquad
+\kappa a \le r \le a,
+\end{equation}
+where \(I_\nu\) and \(K_\nu\) are modified Bessel functions of order \(\nu\).
+
+Outside the annulus, the perturbation is taken to be irrotational and decaying:
+\begin{equation}
+\label{eq:extP}
+P_{\mathrm{ext}}(r)
+=
+C\,K_m(kr),
+\qquad
+r\ge a.
+\end{equation}
+
+\section{The Three-Condition Matching Problem}
+
+\subsection{Inner void condition}
+
+At the inner wall \(r=\kappa a\), the annular perturbation pressure is set to
+zero:
+\begin{equation}
+\label{eq:bc1}
+P_{\mathrm{ann}}(\kappa a)=0,
+\end{equation}
+that is,
+\begin{equation}
+A\,I_\nu(k\kappa a)+B\,K_\nu(k\kappa a)=0.
+\end{equation}
+
+\subsection{Pressure continuity at the outer wall}
+
+At \(r=a\), pressure is continuous:
+\begin{equation}
+\label{eq:bc2}
+P_{\mathrm{ann}}(a)=P_{\mathrm{ext}}(a),
+\end{equation}
+hence
+\begin{equation}
+A\,I_\nu(ka)+B\,K_\nu(ka)-C\,K_m(ka)=0.
+\end{equation}
+
+\subsection{Kinematic-dynamic matching at the outer wall}
+
+As a first effective closure, we impose
+\begin{equation}
+\label{eq:bc3}
+\frac{dP_{\mathrm{ann}}}{dr}(a)
++
+\frac{2V_0}{a\Omega_a}P_{\mathrm{ann}}(a)
+=
+\frac{dP_{\mathrm{ext}}}{dr}(a).
+\end{equation}
+
+Using
+\begin{equation}
+\frac{d}{dr}I_\nu(kr)=kI_\nu'(kr),
+\qquad
+\frac{d}{dr}K_\nu(kr)=kK_\nu'(kr),
+\end{equation}
+equation \eqref{eq:bc3} becomes
+\begin{equation}
+A\Bigl[kI_\nu'(ka)+\chi I_\nu(ka)\Bigr]
++
+B\Bigl[kK_\nu'(ka)+\chi K_\nu(ka)\Bigr]
+-
+C\,kK_m'(ka)
+=
+0,
+\end{equation}
+where
+\begin{equation}
+\chi:=\frac{2V_0}{a\Omega_a}.
+\end{equation}
+
+\section{The Matching Matrix and Dispersion Determinant}
+
+Collecting the three conditions above yields the homogeneous linear system
+\begin{equation}
+M(\omega,k,m,\epsilon;\kappa a,a)
+\begin{pmatrix}
+A\\B\\C
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\0\\0
+\end{pmatrix},
+\end{equation}
+with matching matrix
+\begin{equation}
+\label{eq:M}
+M=
+\begin{pmatrix}
+I_\nu(k\kappa a) & K_\nu(k\kappa a) & 0 \\[4pt]
+I_\nu(ka) & K_\nu(ka) & -K_m(ka) \\[4pt]
+kI_\nu'(ka)+\chi I_\nu(ka) &
+kK_\nu'(ka)+\chi K_\nu(ka) &
+-kK_m'(ka)
+\end{pmatrix}.
+\end{equation}
+
+A nontrivial solution exists if and only if
+\begin{equation}
+\label{eq:dispersion}
+\mathcal D(\omega,k,m,\epsilon;\kappa)
+:=
+\det M(\omega,k,m,\epsilon;\kappa a,a)
+=0.
+\end{equation}
+
+This defines the approximate hollow-core Widnall--Tsai dispersion relation.
+
+\subsection{Growth-rate functional}
+
+For each fixed \((k,m,\epsilon)\), the roots of \eqref{eq:dispersion} determine
+complex frequencies
+\[
+\omega(k,m,\epsilon)=\omega_r+i\sigma.
+\]
+We then define
+\begin{equation}
+\sigma(k,m,\epsilon)=\Im\omega(k,m,\epsilon),
+\end{equation}
+and the maximal growth rate over a chosen spectral domain \(\mathcal S\) by
+\begin{equation}
+\label{eq:sigmamax}
+\sigma_{\max}(\epsilon)
+:=
+\max_{(k,m)\in\mathcal S}\sigma(k,m,\epsilon).
+\end{equation}
+
+\begin{conjecture}[Golden non-resonant minimum]
+\label{conj:golden}
+Within the hollow-core dispersion problem \eqref{eq:dispersion}, the function
+\(\sigma_{\max}(\epsilon)\) attains a distinguished local or global minimum near
+\begin{equation}
+\epsilon=\phi^{-2}.
+\end{equation}
+\end{conjecture}
+
+\begin{remark}
+Conjecture~\ref{conj:golden} is intentionally weaker than claiming that
+\(\phi^{-2}\) has already been derived as an exact eigenvalue. It defines a
+concrete spectral property to be checked numerically and, if possible, later
+analyzed asymptotically.
+\end{remark}
+
+\section{Spin-Induced Energy Partition and \texorpdfstring{$C_{\mathrm{eff}}$}{Ceff}}
+
+We now return to the energetic role of swirl. In the present framework, spin is
+represented not as an abstract quantum label but as an additional longitudinal
+velocity component storing kinetic energy within the annular core.
+
+\subsection{Golden-helicity ansatz}
+
+To suppress destructive short-wave resonances, one may consider a distinguished
+non-resonant swirl amplitude
+\begin{equation}
+\epsilon=\phi^{-2}\approx 0.381966,
+\end{equation}
+motivated by Diophantine/KAM-type non-resonance arguments. At this stage, this
+value is treated as a candidate stabilizing amplitude to be tested against the
+hollow-core spectral problem, not as a theorem of the dynamics.
+
+\subsection{Normalized swirl-energy correction}
+
+Let the toroidal swirl be modeled by the uniform profile
+\begin{equation}
+V_\theta=\epsilon\,v_{\mathrm{pol}}
+\end{equation}
+across the active annular region \(\kappa a \le r \le a\), with \(\kappa=1/2\).
+The swirl contribution is introduced through the normalized ring-energy relation
+\begin{equation}
+E_{\mathrm{swirl}}=\frac{\rho \Gamma^2 R}{2}\,\Delta C.
+\end{equation}
+
+Using the plug-swirl ansatz and the annular volume
+\(2\pi^2Ra^2(1-\kappa^2)\), one obtains
+\begin{equation}
+\Delta C=\frac{\epsilon^2(1-\kappa^2)}{2}.
+\end{equation}
+For the exclusion value \(\kappa=1/2\), this reduces to
+\begin{equation}
+\Delta C=\frac{3\epsilon^2}{8}.
+\end{equation}
+If the golden-helicity ansatz is adopted, then
+\begin{equation}
+\Delta C=\frac{3}{8\phi^4}.
+\end{equation}
+
+\subsection{Effective structural constant}
+
+The corresponding effective structural constant is therefore
+\begin{equation}
+C_{\mathrm{eff}}=C_{\Pi}-\Delta C.
+\end{equation}
+Substituting the hollow-core value
+\begin{equation}
+C_{\Pi}=\frac{4\ln 2+3}{96}
+\end{equation}
+and the golden-helicity correction gives
+\begin{equation}
+C_{\mathrm{eff}}
+=
+\frac{4\ln 2+3}{96}
+-
+\frac{3}{8\phi^4}
+\approx 0.005419.
+\end{equation}
+
+\begin{remark}
+This expression is a subtraction of two independent contributions: the inert
+hollow-core structural constant and the normalized kinetic-energy correction
+induced by the swirl. It should be interpreted as an effective structural
+constant under the uniform-swirl and golden-helicity ansatz, not yet as the
+uniquely derived relaxed Euler value of the spinning proton-like state.
+\end{remark}
+
+\section{Elastic Response and Probe-Dependent Effective Radii}
+
+\subsection{Physical motivation}
+
+The radius extracted from spectroscopy or scattering is an effective structural
+parameter inferred from an interaction between a probe and the proton-like
+configuration. This motivates asking whether a hydrodynamic soliton with finite
+stiffness could exhibit probe-dependent effective radii.
+
+In the present framework, the proton-like state is treated as a deformable
+topological excitation rather than as a rigid charge distribution. The question
+is whether a sufficiently localized probe could perturb the surrounding medium
+strongly enough to deform the soliton during the measurement process.
+
+\subsection{Pressure-coupling ansatz}
+
+We introduce a phenomenological pressure-coupling ansatz in which the local
+perturbing pressure produced by a probe scales with its mass and local
+wavefunction density:
+\begin{equation}
+\Delta P_{\mathrm{probe}} \propto m_{\mathrm{probe}}\,|\psi_{\mathrm{probe}}(0)|^2.
+\end{equation}
+
+For hydrogenic scaling,
+\begin{equation}
+|\psi(0)|^2 \propto r_B^{-3},
+\end{equation}
+so that
+\begin{equation}
+\frac{\Delta P_\mu}{\Delta P_e}
+\sim
+\left(\frac{m_\mu}{m_e}\right)
+\left(\frac{r_{B,e}}{r_{B,\mu}}\right)^3.
+\end{equation}
+This yields an order-of-magnitude enhancement
+\begin{equation}
+\frac{\Delta P_\mu}{\Delta P_e}\sim 10^9.
+\end{equation}
+
+\begin{remark}
+This relation is a phenomenological ansatz, not a derived coupling law of the
+underlying medium. Its role is only to test whether a muonic probe could
+plausibly induce a much stronger local perturbation than an electronic one.
+\end{remark}
+
+\subsection{Linear elastic-response model}
+
+Assume that the proton-like soliton possesses an effective bulk modulus \(K\).
+Under a first-order isotropic linear-response approximation, the fractional
+radial deformation is modeled as
+\begin{equation}
+\frac{\Delta R}{R_{p,0}}
+\approx
+-\frac{\Delta P}{3K}.
+\end{equation}
+
+This equation does not derive \(K\); it merely states the simplest constitutive
+response law for testing the implications of finite soliton stiffness.
+
+If the pressure enhancement of the muonic probe is sufficiently large while the
+soliton stiffness remains finite, then a few-percent contraction becomes
+conceivable in principle. In that case, electronic and muonic probes would not
+necessarily be measuring two immutable radii of a rigid object, but two
+effective radii of a deformable soliton under different perturbative loads.
+
+\begin{remark}
+At the present stage this is a response hypothesis, not a closed solution of
+the proton-radius problem. The missing ingredients are the derivation of \(K\)
+from the soliton energy functional and the computation of the corresponding
+observable form factor \(F(q^2)\).
+\end{remark}
+
+\section{What Is Established and What Remains Open}
+
+To keep exact algebra separate from open dynamics, we summarize the status
+explicitly.
+
+\subsection*{Established within the present ansatz structure}
+
+\begin{enumerate}[label=(E\arabic*), leftmargin=1.4cm]
+    \item The local outer-wall approximation yields a well-defined matching
+    matrix and an approximate dispersion determinant
+    \(\mathcal D(\omega,k,m,\epsilon;\kappa)=0\).
+
+    \item Under the plug-swirl ansatz, the normalized structural correction is
+    \[
+    \Delta C=\frac{\epsilon^2(1-\kappa^2)}{2}.
+    \]
+
+    \item For \(\kappa=1/2\), this reduces exactly to
+    \[
+    \Delta C=\frac{3\epsilon^2}{8}.
+    \]
+
+    \item If the golden-helicity ansatz is adopted, then
+    \[
+    \Delta C=\frac{3}{8\phi^4}.
+    \]
+
+    \item The corresponding conditional structural constant is
+    \[
+    C_{\mathrm{eff}}
+    =
+    \frac{4\ln 2+3}{96}
+    -
+    \frac{3}{8\phi^4}.
+    \]
+\end{enumerate}
+
+\subsection*{Conjectural or still open}
+
+\begin{enumerate}[label=(O\arabic*), leftmargin=1.4cm]
+    \item Whether \(\epsilon=\phi^{-2}\) is actually selected as a minimum of
+    \(\sigma_{\max}(\epsilon)\) in the hollow-core spectral problem.
+
+    \item Whether the local outer-wall approximation faithfully captures the
+    relevant branch structure of the full variable-coefficient Widnall--Tsai
+    problem.
+
+    \item Whether the plug-swirl profile approximates the true relaxed Euler
+    solution for the spinning annular soliton.
+
+    \item The derivation of a finite bulk modulus \(K\) from the soliton energy
+    functional.
+
+    \item The mapping from probe density to medium pressure beyond the
+    phenomenological ansatz.
+
+    \item The computation of the form factor \(F(q^2)\) and its relation to
+    extracted effective radii.
+\end{enumerate}
+
+\section{Action Plan and Toolchain Requirements}
+
+To execute the present program, the following tasks are required:
+\begin{enumerate}[label=\arabic*., leftmargin=1.1cm]
+    \item \textbf{Complex Bessel evaluation:} robust computation of \(I_\nu\)
+    and \(K_\nu\) for complex order \(\nu(\omega)\).
+
+    \item \textbf{Dispersion root finding:} numerical search for roots of
+    \(\mathcal D(\omega,k,m,\epsilon)=0\) with full complex residual control.
+
+    \item \textbf{Branch tracking:} continuation in \(\epsilon\), \(k\), and
+    \(m\) to avoid spurious root switching.
+
+    \item \textbf{Spectral scan:} evaluation of \(\sigma_{\max}(\epsilon)\) over
+    a physically relevant short-wave domain.
+
+    \item \textbf{Elasticity closure:} derivation of \(K\) from second
+    derivatives of the soliton energy with respect to an appropriate geometric
+    variable.
+
+    \item \textbf{Form-factor computation:} calculation of \(F(q^2)\) for the
+    deformed proton-like profile.
+\end{enumerate}
+
+\section{Conclusion}
+
+The present note reframes the golden-swirl question as a concrete spectral
+problem rather than a declared theorem. The central mathematical object is the
+hollow-core matching determinant
+\[
+\mathcal D(\omega,k,m,\epsilon;\kappa)=0,
+\]
+whose roots define the growth rates of short-wave instability branches.
+
+Within this structure, the golden amplitude
+\[
+\epsilon=\phi^{-2}
+\]
+should presently be regarded as a distinguished non-resonant candidate to be
+tested through the function \(\sigma_{\max}(\epsilon)\), not as an already
+derived eigenvalue of the fluid equations.
+
+At the energetic level, the plug-swirl ansatz yields an exact normalized
+correction
+\[
+\Delta C=\frac{3\epsilon^2}{8}
+\qquad
+(\kappa=\tfrac12),
+\]
+and hence, under the golden-helicity ansatz,
+\[
+C_{\mathrm{eff}}
+=
+\frac{4\ln 2+3}{96}
+-
+\frac{3}{8\phi^4}.
+\]
+
+At the physical level, the proton-radius issue is not claimed to be solved here.
+Rather, a proton-like state is modeled as a deformable hydrodynamic soliton,
+and the problem is reformulated as a test of whether different probes can induce
+measurably different effective radii through differential loading of the
+medium.
+
+The program is therefore falsifiable in a precise sense: if the hollow-core
+spectral problem fails to show any distinguished minimum near \(\phi^{-2}\), or
+if the resulting elastic/form-factor model cannot reproduce or constrain
+probe-dependent effective radii, then the golden-helicity route must be revised
+or abandoned.
+
+\begin{thebibliography}{99}
+
+\bibitem{DiazCano2026a}
+Agustin Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media: A Conditional Variational
+Closure in $D+1$ Sectors},
+preprint, 2026.
+
+\bibitem{Widnall1973}
+S.~E.~Widnall and J.~P.~Sullivan,
+``On the stability of vortex rings,''
+\emph{Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences}
+\textbf{332} (1973), 335--353.
+
+\bibitem{WidnallTsai1977}
+S.~E.~Widnall and C.~Y.~Tsai,
+``The instability of the thin vortex ring of constant vorticity,''
+\emph{Philosophical Transactions of the Royal Society of London. Series A}
+\textbf{287} (1977), 273--305.
+
+
+\end{thebibliography}
+
+\end{document}

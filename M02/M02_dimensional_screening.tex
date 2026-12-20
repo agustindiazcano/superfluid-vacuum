@@ -1,0 +1,710 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Dimensional Screening in an Effective Incompressible Medium:}\\
+\textbf{A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.1 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{definition}[proposition]{Definition}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small DOI: \href{https://doi.org/10.5281/zenodo.19010916}{10.5281/zenodo.19010916}
+\end{center}
+
+\begin{abstract}
+We study the modified Helmholtz operator
+\[
+L_{\Pi,\ell_0}=-\nabla^2+\frac{\Pi}{\ell_0^2}
+\]
+on $\mathbb{R}^D$, where $\Pi>0$ is dimensionless and $\ell_0>0$ is a fixed
+reference coarse-graining length. In three spatial dimensions, its standard
+rotationally symmetric tempered fundamental solution decaying at infinity is the
+Yukawa kernel
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r},
+\]
+with screening length
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+\]
+More generally, in $\mathbb{R}^D$, the fundamental solution is given by the
+modified-Bessel Yukawa kernel. These mathematical facts are classical.
+
+The specific aim of the present paper is to discuss a conditional physical
+interpretation of the dimensionless coupling $\Pi$ within an effective
+incompressible-medium framework. In $D$ spatial dimensions, the incompressibility
+constraint
+\[
+\nabla\cdot\bm{\nu}=0
+\]
+may be enforced variationally by a scalar Lagrange multiplier, producing an
+extended description with $D+1$ off-shell sectors: $D$ kinematic velocity
+components and one scalar incompressibility sector. Under the mesoscopic
+closure proposed in the companion preprint \cite{DiazCano2026a},
+\[
+\Pi=\frac{1}{D+1},
+\]
+so that the screening length becomes
+\[
+\lambda=\ell_0\sqrt{D+1}.
+\]
+In particular, for $D=3$ one obtains $\lambda=2\ell_0$.
+
+The mathematical Yukawa relation is unconditional, whereas the dimensional law
+$\lambda=\ell_0\sqrt{D+1}$ is conditional on the effective-medium closure used
+to model the dimensionless coupling $\Pi$.
+\end{abstract}
+
+\section{Introduction}
+
+The modified Helmholtz operator
+\[
+L_{\Pi,\ell_0}=-\nabla^2+\frac{\Pi}{\ell_0^2}
+\]
+and its associated fundamental solutions are classical objects in mathematical
+physics. Here $\Pi>0$ is dimensionless and $\ell_0>0$ is a fixed reference
+coarse-graining length. In three spatial dimensions, the corresponding kernel is
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r},
+\qquad r=|\bm{r}|,
+\]
+and the associated screening length is
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+\]
+In arbitrary spatial dimension, the same fundamental solution is expressed in
+terms of modified Bessel functions.
+
+In standard applications, the parameter multiplying the identity in the
+Helmholtz operator is dimensional and sets an inverse squared screening length.
+The mathematical role of this parameter is always clear, but its physical origin
+depends on the model. The present paper separates these two layers explicitly.
+
+The question addressed here is the following: can the dimensionless Helmholtz
+coupling $\Pi$ be fixed, within an effective-medium description, from the
+constrained structure of an incompressible continuum rather than introduced as
+an independent free parameter? The present paper does not derive such an
+identification from first principles of continuum mechanics alone. Instead, it
+adopts the closure proposed in the companion preprint \cite{DiazCano2026a},
+according to which an incompressible medium in $D$ spatial dimensions admits an
+effective saturation-load partition
+\[
+\Pi=\frac{1}{D+1}.
+\]
+If one accepts that identification, then the screening length becomes
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}=\ell_0\sqrt{D+1}.
+\]
+In $\mathbb{R}^3$, this yields
+\[
+\lambda=2\ell_0.
+\]
+
+The logic of the paper is therefore deliberately separated into two layers. The
+first layer is mathematical and standard: the modified Helmholtz operator, its
+self-adjointness, its Fourier-space propagator, and its fundamental solution.
+The second layer is physical and conditional: the interpretation of the
+dimensionless Helmholtz coupling as an effective incompressibility-sector
+parameter determined by a closure in a constrained medium.
+
+\subsection{Physical motivation}
+
+In incompressible continuum models, the pressure field enforces the
+divergence-free constraint
+\[
+\nabla\cdot\bm{\nu}=0
+\]
+and thereby transmits a global constraint across the medium. In an ideal
+unstructured setting, such coupling does not by itself introduce a finite
+screening length. By contrast, in a saturated or internally structured medium,
+one may expect the response to localized perturbations to become effectively
+screened beyond a characteristic correlation scale.
+
+The physical question addressed here is whether such a screening scale can be
+modeled as emerging from the constrained structure of the medium itself, rather
+than introduced as an external parameter. In particular, if the medium admits
+an excluded-volume fraction associated with its saturated incompressible
+regime, that same volumetric structure may provide a natural basis for
+interpreting the screening parameter in the linearized response operator.
+
+The present paper does not derive screening from microscopic dynamics. Rather,
+it explores the conditional possibility that the dimensionless Yukawa coupling
+can be tied to the dimension-fixed closure structure of the extended
+incompressible formulation. In that sense, the screening length is not treated
+as an arbitrary independent scale once the effective-medium closure is adopted.
+
+\subsection*{Outline}
+
+Section 2 recalls the operator-theoretic framework for
+$L_{\Pi,\ell_0}$. Section 3 derives the fundamental solution in
+$\mathbb{R}^3$. Section 4 summarizes key properties of the Yukawa kernel.
+Section 5 states the conditional dimensional screening law under the effective
+incompressibility closure. Section 6 gives the general $D$-dimensional
+modified-Bessel form. Section 7 discusses the scope and limitations of the
+identification.
+
+\section{The Modified Helmholtz Operator}
+
+\subsection{Self-adjointness on $L^2$}
+
+Let $D\geq 1$, let $\Pi>0$ be dimensionless, and let $\ell_0>0$ be a fixed
+reference length. Define
+\[
+L_{\Pi,\ell_0}:=-\nabla^2+\frac{\Pi}{\ell_0^2}
+\]
+on $L^2(\mathbb{R}^D)$ with domain
+\[
+\mathrm{Dom}(L_{\Pi,\ell_0})=H^2(\mathbb{R}^D).
+\]
+The operator $-\nabla^2$ with domain $H^2(\mathbb{R}^D)$ is self-adjoint, and
+$(\Pi/\ell_0^2)I$ is bounded and self-adjoint. Hence $L_{\Pi,\ell_0}$ is
+self-adjoint by the bounded perturbation theorem.
+
+Under Fourier transform, $L_{\Pi,\ell_0}$ is unitarily equivalent to
+multiplication by
+\[
+|k|^2+\frac{\Pi}{\ell_0^2},
+\]
+and therefore
+\[
+\sigma(L_{\Pi,\ell_0})=\left[\frac{\Pi}{\ell_0^2},\infty\right).
+\]
+In particular, $L_{\Pi,\ell_0}$ is strictly positive and boundedly invertible on
+$L^2(\mathbb{R}^D)$.
+
+\begin{proposition}[Self-adjointness]\label{prop:selfadjoint}
+For every $\Pi>0$ and every $\ell_0>0$, the operator
+\[
+L_{\Pi,\ell_0}=-\nabla^2+\frac{\Pi}{\ell_0^2}
+\]
+is self-adjoint on $L^2(\mathbb{R}^D)$ with domain $H^2(\mathbb{R}^D)$. Its
+spectrum is
+\[
+\sigma(L_{\Pi,\ell_0})=\left[\frac{\Pi}{\ell_0^2},\infty\right).
+\]
+\end{proposition}
+
+\begin{proof}
+The proof is immediate from the self-adjointness of $-\nabla^2$ on
+$H^2(\mathbb{R}^D)$ and the bounded self-adjoint perturbation
+$(\Pi/\ell_0^2)I$. The spectral statement follows from the Fourier
+representation.
+\end{proof}
+
+\subsection{Form framework and weak solvability}
+
+Consider the bilinear form
+\[
+a_{\Pi,\ell_0}(f,g)
+:=
+\int_{\mathbb{R}^D}\nabla f\cdot \overline{\nabla g}\,d^Dx
++
+\frac{\Pi}{\ell_0^2}\int_{\mathbb{R}^D} f\overline{g}\,d^Dx,
+\qquad f,g\in H^1(\mathbb{R}^D).
+\]
+This form is symmetric, bounded, and coercive:
+\[
+a_{\Pi,\ell_0}(f,f)
+=
+\|\nabla f\|_{L^2}^2+\frac{\Pi}{\ell_0^2}\|f\|_{L^2}^2
+\ge
+\min\!\left(1,\frac{\Pi}{\ell_0^2}\right)\|f\|_{H^1}^2.
+\]
+
+Hence, by the Lax--Milgram theorem, for every source
+\[
+\varphi\in H^{-1}(\mathbb{R}^D)
+\]
+there exists a unique weak solution
+\[
+u\in H^1(\mathbb{R}^D)
+\]
+such that
+\[
+a_{\Pi,\ell_0}(u,v)=\varphi(v)
+\qquad
+\text{for all } v\in H^1(\mathbb{R}^D).
+\]
+
+\begin{remark}[Point sources and tempered distributions]
+For $D\ge 2$, the point mass $\delta_0$ does not belong to
+$H^{-1}(\mathbb{R}^D)$. Therefore the fundamental solution of
+\[
+L_{\Pi,\ell_0}G_{\Pi,\ell_0}=\delta_0
+\]
+is not obtained directly inside the $H^{-1}$ weak framework. Instead, it is
+constructed in the space of tempered distributions via Fourier transform.
+\end{remark}
+
+\section{The Fundamental Solution in $\mathbb{R}^3$}
+
+We derive the fundamental solution of
+\[
+L_{\Pi,\ell_0}G_{\Pi,\ell_0}=\delta_0
+\]
+in $\mathbb{R}^3$ by Fourier analysis.
+
+\subsection{Fourier transform}
+
+Taking Fourier transforms in the sense of tempered distributions gives
+\[
+\mathcal{F}[-\nabla^2 G_{\Pi,\ell_0}](k)=|k|^2 \widehat{G_{\Pi,\ell_0}}(k),
+\qquad
+\mathcal{F}\!\left[\frac{\Pi}{\ell_0^2} G_{\Pi,\ell_0}\right](k)=
+\frac{\Pi}{\ell_0^2}\widehat{G_{\Pi,\ell_0}}(k),
+\qquad
+\mathcal{F}[\delta_0](k)=1.
+\]
+Hence
+\[
+\left(|k|^2+\frac{\Pi}{\ell_0^2}\right)\widehat{G_{\Pi,\ell_0}}(k)=1,
+\]
+so that
+\[
+\widehat{G_{\Pi,\ell_0}}(k)=\frac{1}{|k|^2+\Pi/\ell_0^2}.
+\]
+
+\subsection{Inverse Fourier transform}
+
+Let $r=|\bm{r}|$. Then
+\[
+G_{\Pi,\ell_0}(r)=\frac{1}{(2\pi)^3}\int_{\mathbb{R}^3}
+\frac{e^{ik\cdot r}}{|k|^2+\Pi/\ell_0^2}\,d^3k.
+\]
+Passing to spherical coordinates in momentum space,
+\[
+G_{\Pi,\ell_0}(r)=\frac{1}{2\pi^2 r}\int_0^\infty
+\frac{k\sin(kr)}{k^2+\Pi/\ell_0^2}\,dk.
+\]
+For $r>0$, the contour may be closed in the upper half-plane. The integrand has
+simple poles at
+\[
+k=\pm i\frac{\sqrt{\Pi}}{\ell_0}.
+\]
+Taking the residue at $k=i\sqrt{\Pi}/\ell_0$ yields
+\[
+\int_0^\infty \frac{k\sin(kr)}{k^2+\Pi/\ell_0^2}\,dk
+=
+\frac{\pi}{2}e^{-\sqrt{\Pi}\,r/\ell_0}.
+\]
+Therefore,
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r}.
+\]
+
+\subsection{Distributional verification}
+
+We use the standard distributional identity
+\[
+\nabla^2\!\left(\frac{e^{-\mu r}}{r}\right)
+=
+\mu^2\frac{e^{-\mu r}}{r}-4\pi\delta_0
+\qquad\text{in }\mathcal{D}'(\mathbb{R}^3).
+\]
+With $\mu=\sqrt{\Pi}/\ell_0$ and
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r},
+\]
+we obtain
+\[
+-\nabla^2 G_{\Pi,\ell_0}
+=
+-\frac{\Pi}{\ell_0^2}G_{\Pi,\ell_0}+\delta_0.
+\]
+Hence
+\[
+L_{\Pi,\ell_0}G_{\Pi,\ell_0}
+=
+\left(-\frac{\Pi}{\ell_0^2}G_{\Pi,\ell_0}+\delta_0\right)
++\frac{\Pi}{\ell_0^2}G_{\Pi,\ell_0}
+=
+\delta_0.
+\]
+
+\begin{proposition}[Yukawa fundamental solution in $\mathbb{R}^3$]
+\label{prop:yukawa3d}
+For every $\Pi>0$ and every $\ell_0>0$, the operator
+\[
+L_{\Pi,\ell_0}=-\nabla^2+\frac{\Pi}{\ell_0^2}
+\]
+on $\mathbb{R}^3$ has the standard rotationally symmetric tempered fundamental
+solution decaying at infinity,
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r},
+\qquad r>0.
+\]
+Its screening length is
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+\]
+\end{proposition}
+
+\section{Properties of the Yukawa Kernel}
+
+\subsection{Limiting behaviour}
+
+\paragraph{Coulomb limit.}
+As $\Pi\to 0^+$,
+\[
+G_{\Pi,\ell_0}(r)\longrightarrow \frac{1}{4\pi r}.
+\]
+
+\paragraph{Near field.}
+For $r\ll \lambda$,
+\[
+e^{-\sqrt{\Pi}\,r/\ell_0}=1-\frac{\sqrt{\Pi}\,r}{\ell_0}
++O\!\left(\frac{\Pi r^2}{\ell_0^2}\right),
+\]
+hence
+\[
+G_{\Pi,\ell_0}(r)\sim \frac{1}{4\pi r}.
+\]
+Thus the kernel is Coulomb-like at short distance.
+
+\paragraph{Far field.}
+For $r\gg \lambda$,
+\[
+G_{\Pi,\ell_0}(r)\sim \frac{e^{-r/\lambda}}{4\pi r},
+\]
+which decays exponentially.
+
+\subsection{Integrability in $\mathbb{R}^3$}
+
+Unlike the Coulomb kernel, the Yukawa kernel is integrable over $\mathbb{R}^3$.
+Indeed,
+\[
+\int_{\mathbb{R}^3} G_{\Pi,\ell_0}(\bm{r})\,d^3r
+=
+4\pi\int_0^\infty \frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r}r^2\,dr
+=
+\int_0^\infty r e^{-\sqrt{\Pi}\,r/\ell_0}\,dr
+=
+\frac{\ell_0^2}{\Pi}.
+\]
+
+\subsection{Numerical comparison for $\Pi=1/4$}
+
+For $\Pi=1/4$, one has
+\[
+G_{\Pi,\ell_0}(r)=\frac{e^{-r/(2\ell_0)}}{4\pi r},
+\qquad
+G_0(r)=\frac{1}{4\pi r},
+\]
+so that
+\[
+\frac{G_{\Pi,\ell_0}(r)}{G_0(r)}=e^{-r/(2\ell_0)}.
+\]
+
+If one chooses $\ell_0=1$ as reference unit length, then:
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & $G_{\Pi,1}(r)$ & $G_0(r)$ & $G_{\Pi,1}/G_0$ \\
+\midrule
+0.01 & 7.9181 & 7.9577 & 0.9950 \\
+0.10 & 0.7570 & 0.7958 & 0.9512 \\
+0.50 & 0.1239 & 0.1592 & 0.7788 \\
+1.00 & 0.04827 & 0.07958 & 0.6065 \\
+2.00 & 0.01464 & 0.03979 & 0.3679 \\
+4.00 & $2.69\times 10^{-3}$ & 0.01989 & 0.1353 \\
+8.00 & $1.82\times 10^{-4}$ & $9.95\times 10^{-3}$ & 0.01832 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conditional Dimensional Screening Law}
+
+Sections 2--4 treat $\Pi$ as a free positive dimensionless parameter. We now
+state the effective closure that fixes it.
+
+\subsection{Effective incompressibility-sector interpretation}
+
+The companion preprint \cite{DiazCano2026a} proposes that an incompressible
+medium in $D$ spatial dimensions, described off-shell by $D$ velocity
+components together with one scalar incompressibility sector, admits the
+effective mesoscopic closure
+\[
+\Pi=\frac{1}{D+1}.
+\]
+We do not rederive that closure here. In the present paper it is taken as the
+physical input that conditionally models the dimensionless Helmholtz coupling in
+terms of the constrained incompressibility sector of the medium.
+
+\begin{remark}[Status of the closure]
+The identification
+\[
+\Pi=\frac{1}{D+1}
+\]
+is a model-dependent effective closure, not a theorem of the modified Helmholtz
+operator itself.
+\end{remark}
+
+\subsection{Dimensional screening law}
+
+\begin{proposition}[Dimensional screening under effective incompressibility closure]
+\label{prop:screeninglaw}
+Consider an effective incompressible medium in $D$ spatial dimensions, after
+fixing a reference coarse-graining length $\ell_0>0$, whose linearized response
+to a point source is governed by
+\[
+\left(-\nabla^2+\frac{\Pi}{\ell_0^2}\right)G_{\Pi,\ell_0}=\delta_0,
+\qquad \Pi>0.
+\]
+Then the associated screening length is
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+\]
+If, in addition, the dimensionless coupling is modeled through the closure
+\[
+\Pi=\frac{1}{D+1},
+\]
+then
+\[
+\lambda=\ell_0\sqrt{D+1}.
+\]
+Thus, under the effective incompressibility closure, the screening scale is
+fixed by spatial dimensionality up to the reference coarse-graining length.
+\end{proposition}
+
+\begin{proof}
+The modified Helmholtz/Yukawa relation gives
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+\]
+Substituting
+\[
+\Pi=\frac{1}{D+1}
+\]
+yields
+\[
+\lambda=\frac{\ell_0}{\sqrt{1/(D+1)}}=\ell_0\sqrt{D+1}.
+\]
+\end{proof}
+
+For low dimensions one obtains:
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$D$ & $\Pi=1/(D+1)$ & $\lambda=\ell_0\sqrt{D+1}$ & Fundamental solution $G(r)$ \\
+\midrule
+1 & $1/2$ & $\ell_0\sqrt{2}$ & $\frac{\ell_0}{\sqrt{2}} e^{-|x|/(\ell_0\sqrt{2})}$ \\
+2 & $1/3$ & $\ell_0\sqrt{3}$ & $\frac{1}{2\pi} K_0(r/(\ell_0\sqrt{3}))$ \\
+3 & $1/4$ & $2\ell_0$ & $\frac{1}{4\pi r} e^{-r/(2\ell_0)}$ \\
+4 & $1/5$ & $\ell_0\sqrt{5}$ & $\frac{1}{4\pi^2 r \ell_0\sqrt{5}} K_1(r/(\ell_0\sqrt{5}))$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Generalisation to $\mathbb{R}^D$}
+
+The Fourier-space propagator remains
+\[
+\widehat{G_{\Pi,\ell_0}^{(D)}}(k)=\frac{1}{|k|^2+\Pi/\ell_0^2}
+\]
+in every dimension. The rotationally symmetric tempered fundamental solution is
+\[
+G_{\Pi,\ell_0}^{(D)}(r)
+=
+\frac{\left(\sqrt{\Pi}/\ell_0\right)^{D/2-1}}{(2\pi)^{D/2}\,r^{D/2-1}}
+K_{D/2-1}\!\left(\frac{\sqrt{\Pi}\,r}{\ell_0}\right),
+\]
+where $K_\nu$ is the modified Bessel function of the second kind.
+
+For $D=1$, this reduces to
+\[
+G_{\Pi,\ell_0}^{(1)}(x)=\frac{\ell_0}{2\sqrt{\Pi}}
+e^{-\sqrt{\Pi}|x|/\ell_0}.
+\]
+For $D=2$, one obtains
+\[
+G_{\Pi,\ell_0}^{(2)}(r)=\frac{K_0(\sqrt{\Pi}\,r/\ell_0)}{2\pi}.
+\]
+For $D=3$, using
+\[
+K_{1/2}(x)=\sqrt{\frac{\pi}{2x}}\,e^{-x},
+\]
+one recovers
+\[
+G_{\Pi,\ell_0}^{(3)}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r}.
+\]
+For $D=4$, using the general formula, one obtains
+\[
+G_{\Pi,\ell_0}^{(4)}(r)=
+\frac{\sqrt{\Pi}}{4\pi^2 \ell_0 r}\,
+K_1\!\left(\frac{\sqrt{\Pi}\,r}{\ell_0}\right).
+\]
+
+Thus, in every dimension,
+\[
+\lambda=\frac{\ell_0}{\sqrt{\Pi}}
+\]
+for the modified Helmholtz/Yukawa kernel. Under the effective closure
+\[
+\Pi=\frac{1}{D+1},
+\]
+this yields
+\[
+\lambda=\ell_0\sqrt{D+1}.
+\]
+
+\section{Discussion}
+
+\subsection{What is classical}
+
+The modified Helmholtz operator, its Fourier-space propagator, and the Yukawa
+kernel are standard mathematical constructions. The operator-theoretic
+statements and the modified-Bessel representation are not claimed as new.
+
+\subsection{What is conditional here}
+
+The specific proposal discussed here is the interpretation of the dimensionless
+screening parameter as an effective incompressibility-sector coupling modeled by
+the closure
+\[
+\Pi=\frac{1}{D+1}.
+\]
+Under that closure, the screening length is no longer a free
+dimensionless ratio once the coarse-graining scale $\ell_0$ is fixed, but
+becomes
+\[
+\lambda=\ell_0\sqrt{D+1}.
+\]
+
+\subsection{Scope and limitations}
+
+The paper does not derive the closure
+\[
+\Pi=\frac{1}{D+1}
+\]
+from the modified Helmholtz operator alone. That step depends on the separate
+effective-medium argument of \cite{DiazCano2026a}. Accordingly, the law
+\[
+\lambda=\ell_0\sqrt{D+1}
+\]
+should be read as a conditional physical consequence rather than as an
+unconditional theorem of mathematical physics.
+
+\section{Conclusion}
+
+We summarize the main points:
+
+\begin{enumerate}[label=\arabic*.]
+    \item For every $\Pi>0$ and every $\ell_0>0$, the modified Helmholtz operator
+    \[
+    L_{\Pi,\ell_0}=-\nabla^2+\frac{\Pi}{\ell_0^2}
+    \]
+    is self-adjoint on $L^2(\mathbb{R}^D)$ with domain $H^2(\mathbb{R}^D)$.
+
+    \item In $\mathbb{R}^3$, its standard rotationally symmetric tempered
+    fundamental solution decaying at infinity is the Yukawa kernel
+    \[
+    G_{\Pi,\ell_0}(r)=\frac{e^{-\sqrt{\Pi}\,r/\ell_0}}{4\pi r},
+    \]
+    with screening length
+    \[
+    \lambda=\frac{\ell_0}{\sqrt{\Pi}}.
+    \]
+
+    \item In general dimension $D$, the fundamental solution is given by the
+    modified-Bessel Yukawa kernel, and the same relation
+    \[
+    \lambda=\frac{\ell_0}{\sqrt{\Pi}}
+    \]
+    remains valid.
+
+    \item If the dimensionless coupling is modeled through the effective
+    incompressibility closure
+    \[
+    \Pi=\frac{1}{D+1},
+    \]
+    then the screening length becomes
+    \[
+    \lambda=\ell_0\sqrt{D+1}.
+    \]
+    In particular, for $D=3$ one obtains
+    \[
+    \Pi=\frac14,
+    \qquad
+    \lambda=2\ell_0.
+    \]
+
+    \item The specific contribution of the present paper is therefore not the
+    classical Yukawa derivation itself, but the conditional interpretation of
+    its dimensionless coupling in terms of a dimension-fixed effective
+    incompressibility parameter.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Evans}
+L.~C.~Evans,
+\emph{Partial Differential Equations},
+2nd ed., American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness},
+Academic Press, New York, 1975.
+
+\bibitem{Brezis}
+H.~Br\'ezis,
+\emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations},
+Springer, New York, 2011.
+
+\bibitem{Yukawa}
+H.~Yukawa,
+``On the Interaction of Elementary Particles. I,''
+\emph{Proceedings of the Physico-Mathematical Society of Japan}
+\textbf{17} (1935), 48--57.
+
+\bibitem{Albeverio}
+S.~Albeverio, F.~Gesztesy, R.~H\o egh-Krohn, and H.~Holden,
+\emph{Solvable Models in Quantum Mechanics},
+2nd ed., AMS Chelsea Publishing, Providence, RI, 2005.
+
+\bibitem{ChenKarageorghisSmyrlis2022}
+C.~S.~Chen, A.~Karageorghis, and Y.~Smyrlis,
+\emph{An Introduction to the Method of Fundamental Solutions},
+Springer, Singapore, 2022.
+
+\bibitem{DiazCano2026a}
+A.~Diaz-Cano and L.~Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.19010375}{doi:10.5281/zenodo.19010375}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$:}\\
+\textbf{Admissibility of $\Pi=1/4$ under the Kepler Void Fraction}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.1 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{observation}[proposition]{Observation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small DOI: \href{https://doi.org/10.5281/zenodo.19022115}{10.5281/zenodo.19022115}
+\end{center}
+
+\begin{abstract}
+We study a limited geometric consistency question for an effective excluded-volume
+parameter $\Pi$ in three spatial dimensions. The rigorous input is the Kepler
+packing theorem, proved by Hales, which implies that the maximal density of a
+packing of congruent non-overlapping spheres in $\mathbb{R}^3$ is
+\[
+\eta_{\max}=\frac{\pi}{3\sqrt{2}}\approx 0.74048.
+\]
+The complementary void fraction is therefore
+\[
+v_{\mathrm{void}}=1-\frac{\pi}{3\sqrt{2}}\approx 0.25952.
+\]
+
+We consider an effective-medium interpretation in which $\Pi$ denotes a
+coarse-grained fraction of local cell volume treated as unavailable to further
+compression. Under a packed-sphere substrate assumption, we adopt the
+admissibility condition
+\[
+\Pi \le v_{\mathrm{void}},
+\]
+namely that the effective exclusion should not exceed the complementary void
+fraction of the packing model. This condition is not a theorem of packing
+theory alone; it is a model-dependent consistency principle.
+
+A companion paper~\cite{DiazCano2026a} proposes a dimensional closure
+\[
+\Pi(D)=\frac{1}{D+1},
+\]
+whose three-dimensional member is $\Pi(3)=1/4$. Restricting attention to the
+associated unit-fraction family $\{1/n:n\in\mathbb{N}\}$, we show that $1/4$ is
+the largest admissible unit fraction below the Kepler void ceiling, since
+$1/3>v_{\mathrm{void}}$ while $1/4<v_{\mathrm{void}}$.
+
+The result is conditional and local in scope. It does not derive $\Pi=1/4$
+from packing geometry. Rather, it shows that if an independent closure selects
+the unit-fraction family and if the effective exclusion is required not to exceed
+the geometric void fraction of an underlying packed-sphere substrate, then the
+three-dimensional value $\Pi=1/4$ is geometrically admissible while the next
+larger unit fraction $1/3$ is not.
+\end{abstract}
+
+\section{Introduction}
+
+Continuum field descriptions typically treat space as continuously divisible.
+In such a framework, any lower bound on compression or exclusion must be imposed
+through constitutive assumptions, variational closures, or additional geometric
+constraints.
+
+A different viewpoint becomes available if the effective continuum is interpreted
+as emerging from a discrete heterogeneous substrate at some underlying scale.
+In that case, macroscopic constraints may inherit geometric information from the
+microstructure~\cite{Torquato2002,RubinsteinTorquato1989,SteebRenner2019}. The present
+paper considers a particularly simple substrate idealization: a packing of
+congruent non-overlapping spheres in $\mathbb{R}^3$.
+
+The companion paper~\cite{DiazCano2026a} proposes an effective dimensional
+closure
+\[
+\Pi(D)=\frac{1}{D+1},
+\]
+so that in three dimensions one obtains $\Pi(3)=1/4$. The present note does
+not derive this formula from packing theory. Its narrower goal is to ask whether
+the specific three-dimensional value $1/4$ is geometrically compatible with the
+packing bound associated with the substrate assumption.
+
+\medskip
+\noindent\textbf{Geometric ceiling.}\enspace
+By the Kepler conjecture, proved by Hales~\cite{Hales} and subsequently
+formalized in the Flyspeck project~\cite{HalesFlyspeck}, the maximal packing
+density of congruent spheres in $\mathbb{R}^3$ is $\pi/(3\sqrt{2})$. The
+complementary void fraction therefore gives a distinguished geometric scale
+\[
+v_{\mathrm{void}}=1-\frac{\pi}{3\sqrt{2}}.
+\]
+
+\medskip
+\noindent\textbf{Effective-medium interpretation.}\enspace
+In the framework considered here, $\Pi$ is interpreted as a coarse-grained
+excluded-volume parameter: a fraction of local cell volume treated as effectively
+unavailable to further compression. No identity between geometric porosity and
+the effective exclusion parameter is assumed. The only proposal is a conditional
+admissibility principle: under a packed-sphere interpretation, the effective
+exclusion should not exceed the complementary void fraction of the substrate
+model, namely
+\[
+\Pi \le v_{\mathrm{void}}.
+\]
+This is not a theorem of packing theory; it is a model-dependent consistency
+condition.
+
+\medskip
+\noindent\textbf{Restriction to unit fractions.}\enspace
+The companion closure~\cite{DiazCano2026a} selects the unit-fraction family
+$1/(D+1)$. Accordingly, the question addressed here is not which real numbers
+below $v_{\mathrm{void}}$ are admissible in general, but rather which members of
+the unit-fraction family remain compatible with the geometric ceiling in three
+dimensions.
+
+\medskip
+The main conclusion is limited and precise: among unit fractions, $1/4$ is the
+largest one below the Kepler void ceiling. Thus, if an independent effective
+closure selects $\Pi(3)=1/4$, then this three-dimensional value is geometrically
+compatible with the packed-sphere bound, while the next larger unit fraction
+$1/3$ is not.
+
+\section{The Geometric Void Bound in $\mathbb{R}^3$}
+
+\subsection{The Hales packing theorem}
+
+Consider packings of congruent non-overlapping spheres in $\mathbb{R}^3$. The
+Kepler conjecture states that the maximal packing density is achieved by the
+face-centered cubic and hexagonal close-packed arrangements. The theorem proved
+by Hales is the density bound itself:
+
+\begin{theorem}[Hales~\cite{Hales}, formalized in~\cite{HalesFlyspeck}]
+\label{thm:hales}
+For every packing of congruent non-overlapping spheres in $\mathbb{R}^3$,
+\[
+\eta \le \frac{\pi}{3\sqrt{2}}.
+\]
+\end{theorem}
+
+Only this density bound is needed here.
+
+\subsection{Complementary void fraction}
+
+\begin{proposition}[Geometric void bound]
+\label{prop:void}
+If a three-dimensional substrate is modeled by a packing of congruent
+non-overlapping spheres, then its void fraction satisfies
+\[
+1-\eta \ge v_{\mathrm{void}}:=1-\frac{\pi}{3\sqrt{2}}
+\approx 0.259519510\ldots
+\]
+\end{proposition}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:hales}: if $\eta \le \eta_{\max}$, then
+\[
+1-\eta \ge 1-\eta_{\max}=1-\frac{\pi}{3\sqrt{2}}=v_{\mathrm{void}}.
+\]
+\end{proof}
+
+\begin{remark}[Interpretive status of $v_{\mathrm{void}}$]
+\label{rem:voidstatus}
+The quantity $v_{\mathrm{void}}$ is a property of the packed-sphere substrate
+model. It is not identified here with the effective exclusion parameter $\Pi$.
+Rather, it serves as a geometric upper bound in the specific effective-medium
+interpretation adopted in this paper.
+\end{remark}
+
+\section{Effective Exclusion and Conditional Admissibility}
+
+\subsection{Effective exclusion parameter}
+
+\begin{definition}[Effective exclusion parameter]
+Let $\Pi$ denote a coarse-grained excluded-volume parameter in an effective
+continuum description, interpreted as the fraction of a local cell volume treated
+as unavailable to further compression.
+\end{definition}
+
+\begin{remark}[Conditional admissibility principle]
+\label{rem:admiss}
+The condition
+\[
+\Pi \le v_{\mathrm{void}}
+\]
+is not a theorem of sphere-packing theory. It is a model-dependent admissibility
+principle: if the continuum is interpreted as emerging from a packed-sphere
+substrate, and if $\Pi$ is taken to represent coarse-grained irreducible
+interstitial exclusion, then the effective exclusion should not exceed the
+geometric void fraction of that substrate model. In this sense the argument is
+consistent with the general effective-medium viewpoint that macroscopic
+constraints inherit information from microscopic geometry
+\cite{Torquato2002,RubinsteinTorquato1989,SteebRenner2019}.
+\end{remark}
+
+\subsection{Unit-fraction candidates}
+
+The companion closure~\cite{DiazCano2026a} proposes values of the form
+$1/(D+1)$, so that the natural candidate family is the set of unit fractions
+$1/n$.
+
+\begin{theorem}[Largest admissible unit fraction]
+\label{thm:unit}
+Among unit fractions $1/n$ with $n\in\mathbb{N}$, the largest one satisfying
+\[
+\frac{1}{n}\le v_{\mathrm{void}}
+\]
+is
+\[
+\Pi=\frac{1}{4}.
+\]
+\end{theorem}
+
+\begin{proof}
+We seek the smallest denominator $n$ such that
+\[
+\frac{1}{n}\le 1-\frac{\pi}{3\sqrt{2}}.
+\]
+Since
+\[
+\frac{1}{3}\approx 0.33333 > 0.25952 \approx v_{\mathrm{void}},
+\]
+the case $n=3$ fails. Since
+\[
+\frac{1}{4}=0.25 < 0.25952 \approx v_{\mathrm{void}},
+\]
+the case $n=4$ succeeds. Therefore $1/4$ is the largest admissible unit
+fraction.
+\end{proof}
+
+\begin{observation}[Numerical margin]
+\label{obs:margin}
+The clearance of $1/4$ below the geometric ceiling is
+\[
+v_{\mathrm{void}}-\frac{1}{4}
+=
+1-\frac{\pi}{3\sqrt{2}}-\frac{1}{4}
+\approx 0.00952.
+\]
+Relative to the ceiling $v_{\mathrm{void}}$, this is approximately $3.7\%$.
+By contrast, the inadmissible candidate $1/3$ exceeds the ceiling by
+approximately
+\[
+\frac{1}{3}-v_{\mathrm{void}}\approx 0.07381.
+\]
+Thus, within the unit-fraction family, $1/4$ lies close to the upper admissible
+geometric ceiling, whereas $1/3$ fails by a much larger margin.
+\end{observation}
+
+\begin{corollary}
+\label{cor:3d}
+If an independent effective closure yields
+\[
+\Pi(D)=\frac{1}{D+1},
+\]
+then in three spatial dimensions the value $\Pi(3)=1/4$ is geometrically
+admissible under the packed-sphere void ceiling, while the next larger unit
+fraction $1/3$ is not.
+\end{corollary}
+
+\section{Logical Status of the Argument}
+
+Because the paper combines a rigorous geometric theorem with a model-dependent
+effective interpretation, it is useful to separate the logical components
+explicitly.
+
+\begin{enumerate}[label=\arabic*.]
+    \item The Hales density bound in $\mathbb{R}^3$ is rigorous
+    (Theorem~\ref{thm:hales}).
+
+    \item The complementary void fraction
+    \[
+    v_{\mathrm{void}}=1-\frac{\pi}{3\sqrt{2}}
+    \]
+    follows immediately from the density bound
+    (Proposition~\ref{prop:void}).
+
+    \item The admissibility condition
+    \[
+    \Pi \le v_{\mathrm{void}}
+    \]
+    is not proved by packing theory alone; it is a model-dependent
+    effective-medium principle adopted here.
+
+    \item The restriction to unit fractions does not come from packing theory
+    either; it comes from the companion closure $\Pi(D)=1/(D+1)$.
+
+    \item Therefore the selection of $1/4$ is conditional on both the
+    admissibility principle in item 3 and the unit-fraction restriction in item
+    4.
+\end{enumerate}
+
+This separation is essential to the intended scope of the paper. No claim is
+made that packing theory alone derives the value $\Pi=1/4$.
+
+\section{Relation to the Dimensional Exclusion Program}
+
+The broader program motivating the present note seeks an exclusion law of the
+form
+\[
+\Pi(D)=\frac{1}{D+1}.
+\]
+The role of the present paper is narrower. It does not establish that law in
+arbitrary dimension, nor does it derive it from packing geometry. It supplies
+a three-dimensional consistency check under a specific substrate assumption.
+
+The logical direction is one-way:
+\begin{itemize}
+    \item companion work~\cite{DiazCano2026a} proposes the dimensional formula
+    from an independent variational closure;
+    \item a subsequent note~\cite{DiazCano2026b} transfers the same closure to a
+    conditional Yukawa screening law;
+    \item the present paper checks whether the three-dimensional value selected
+    by that closure is compatible with a geometric upper bound associated with
+    optimal sphere packing.
+\end{itemize}
+
+\section{Discussion}
+
+\subsection{Rigorous content}
+
+The rigorous mathematical content of the paper consists of the Hales density
+bound and the immediate complementary void fraction bound. Once the
+unit-fraction family has been specified, the identification of $1/4$ as the
+largest admissible unit fraction is a simple arithmetic consequence.
+
+\subsection{Model-dependent content}
+
+The step
+\[
+\Pi \le v_{\mathrm{void}}
+\]
+belongs to the effective-medium interpretation, not to sphere-packing theory
+alone. Likewise, the restriction to the family $1/(D+1)$ comes from companion
+work, not from the present geometric argument.
+
+\subsection{Why the result is still useful}
+
+Within the restricted setting considered here, the value $\Pi(3)=1/4$ is not an
+arbitrary three-dimensional candidate. Under the packed-sphere substrate
+assumption and within the unit-fraction family selected by the companion
+closure, it is the closest admissible candidate below the Kepler void ceiling.
+
+\subsection{Limitations}
+
+The paper does not derive $\Pi$ from microscopic dynamics, homogenization
+theory, or a rigorous coarse-graining limit. It does not show that all relevant
+substrates should be modeled by congruent sphere packings. It does not prove
+that the dimensional formula $\Pi(D)=1/(D+1)$ follows from geometric packing
+arguments. Its conclusion is a conditional compatibility statement inside a
+specific substrate idealization.
+
+\section{Conclusion}
+
+\begin{enumerate}[label=\arabic*.]
+    \item The Hales theorem gives the maximal sphere-packing density
+    \[
+    \eta_{\max}=\frac{\pi}{3\sqrt{2}},
+    \]
+    hence the complementary geometric void fraction
+    \[
+    v_{\mathrm{void}}=1-\frac{\pi}{3\sqrt{2}}\approx 0.25952.
+    \]
+
+    \item Under the packed-sphere effective-medium interpretation adopted
+    here, the exclusion parameter $\Pi$ is required to satisfy
+    \[
+    \Pi \le v_{\mathrm{void}}.
+    \]
+
+    \item Restricting attention to the unit-fraction family $1/n$, the largest
+    admissible value is
+    \[
+    \Pi=\frac{1}{4}.
+    \]
+
+    \item Therefore, if an independent closure selects
+    \[
+    \Pi(D)=\frac{1}{D+1},
+    \]
+    then its three-dimensional member $\Pi(3)=1/4$ is geometrically compatible
+    with the Kepler void ceiling, while the next larger unit fraction $1/3$ is
+    not.
+
+    \item This conclusion is conditional: it does not derive $\Pi=1/4$ from
+    packing theory alone, but establishes a limited geometric consistency result
+    for the three-dimensional case.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Hales}
+T.~C.~Hales,
+``A proof of the Kepler conjecture,''
+\emph{Annals of Mathematics} \textbf{162} (2005), no.~3, 1065--1185.
+
+\bibitem{HalesFlyspeck}
+T.~Hales, M.~Adams, G.~Bauer, T.~D.~Dang, J.~Harrison, L.~H.~Truong,
+C.~Kaliszyk, V.~Magron, S.~McLaughlin, T.~T.~Nguyen, Q.~T.~N.~Nguyen,
+T.~Nipkow, S.~Obua, J.~Pleso, J.~Rute, A.~Solovyev, A.~T.~Hoa, T.~T.~Trieu,
+J.~Urban, K.~K.~Vu, and R.~Zumkeller,
+``A formal proof of the Kepler conjecture,''
+\emph{Forum of Mathematics, Pi} \textbf{5} (2017), e2.
+doi:10.1017/fmp.2017.1.
+
+\bibitem{Torquato2002}
+S.~Torquato,
+\emph{Random Heterogeneous Materials: Microstructure and Macroscopic Properties},
+Interdisciplinary Applied Mathematics, Vol.~16,
+Springer-Verlag, New York, 2002.
+
+\bibitem{RubinsteinTorquato1989}
+J.~Rubinstein and S.~Torquato,
+``Flow in random porous media: mathematical formulation, variational principles,
+and rigorous bounds,''
+\emph{Journal of Fluid Mechanics} \textbf{206} (1989), 25--46.
+
+\bibitem{SteebRenner2019}
+H.~Steeb and J.~Renner,
+``Mechanics of Poro-Elastic Media: A Review with Emphasis on Foundational State Variables,''
+\emph{Transport in Porous Media} \textbf{130} (2019), 437--461.
+doi:10.1007/s11242-019-01319-6.
+
+\bibitem{DiazCano2026a}
+A.~Diaz-Cano and L.~Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.19010375}{doi:10.5281/zenodo.19010375}.
+
+\bibitem{DiazCano2026b}
+A.~Diaz-Cano and L.~Diaz-Cano,
+\emph{Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.19010916}{doi:10.5281/zenodo.19010916}.
+
+\end{thebibliography}
+
+\end{document}

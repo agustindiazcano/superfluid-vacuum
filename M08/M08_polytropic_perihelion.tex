@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{A Polytropic Medium Correction to Emergent Newtonian Gravity:}\\
+\textbf{A Conditional Account of Mercury's Perihelion Precession in VSV}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.4 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Within the VSV program, macroscopic gravity is modeled as a pressure-transport
+phenomenon in a regularized incompressible medium. Companion paper M7 showed
+that Newtonian gravity is recovered exactly in the far field under the
+simplifying assumption of a spatially uniform background density. The present
+note explores a conditional thermodynamic extension of that framework.
+
+We introduce a polytropic closure
+\[
+P_m \propto \rho_m^\gamma
+\]
+for the effective medium and show that, near a massive source, the associated
+pressure depression induces a weak radial stratification of the background
+density. Because the emergent gravitational coupling of M7 scales as
+\(G \propto 1/\rho_m\), this produces an effective \(1/r^3\) correction to the
+Newtonian force law.
+
+Applying Binet's orbit equation to the resulting central force, we obtain a
+conditional expression for the apsidal precession of a massive test body. By
+matching the resulting formula to the observed anomalous perihelion precession
+of Mercury, one obtains an effective identification of the adiabatic index,
+\[
+\gamma=\frac{1}{6}\approx 0.167.
+\]
+
+The result should be read as a conditional thermodynamic extension of the VSV
+framework rather than as a closed derivation from first principles. The
+polytropic equation of state, the vacuum energy-density relation, and the
+matter/light sector split are treated here as explicit hypotheses. Within those
+assumptions, the framework yields a \(1/r^3\) correction of the correct sign and
+scale to account for Mercury's anomalous precession.
+
+We also explain why this thermodynamic mechanism is intended for massive,
+slow-moving bodies and should not be applied directly to massless wave
+propagation. In the present program, light deflection is deferred to the
+kinematic acoustic-metric sector developed separately.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+The anomalous precession of Mercury's perihelion, approximately \(43''\) per
+century after subtraction of Newtonian perturbations, is one of the classic
+tests of relativistic gravitation. In General Relativity (GR), this anomaly is
+accounted for by the Schwarzschild geometry, yielding
+\begin{equation}
+    \Delta\theta_{\mathrm{GR}}
+    =
+    \frac{6\pi(G_0 M)^2}{h^2 c^2},
+    \label{eq:precGR}
+\end{equation}
+per revolution, where \(h\) is the specific orbital angular momentum and \(c\)
+is the speed of light.
+
+In the VSV program, gravity is modeled not as curvature of empty spacetime but
+as a pressure-gradient interaction in an effective medium. Companion paper
+M7~\cite{DiazCanoM7} showed that, for a uniform background density \(\rho_0\),
+the regularized source potential yields an emergent Newtonian force law
+\[
+F=\frac{G_0 M_1 m_2}{r^2},
+\]
+with effective coupling
+\begin{equation}
+    G_0=\frac{\mathcal{K}}{\rho_0}.
+    \label{eq:G_emergent}
+\end{equation}
+
+However, the assumption of a strictly uniform background density is a
+far-field approximation. If the surrounding medium is allowed a weak
+thermodynamic response to the source pressure field, then \(\rho_m(r)\) may
+decrease slightly near the central mass. Since \(G\propto 1/\rho_m\) in the
+M7 interaction block, this suggests a radial enhancement of the effective
+gravitational coupling and hence a post-Newtonian correction to the force law.
+
+The purpose of the present note is to formalize that idea under a simple
+polytropic closure. The logic is:
+
+\begin{enumerate}[label=\arabic*.]
+    \item introduce a polytropic equation of state for the effective medium;
+    \item derive the induced density stratification near a massive source;
+    \item obtain the resulting \(1/r^3\) correction to the Newtonian force;
+    \item compute the corresponding apsidal precession using Binet's equation;
+    \item identify the value of \(\gamma\) required to match Mercury.
+\end{enumerate}
+
+The result is conditional. It depends on explicit thermodynamic and kinematic
+hypotheses that are not yet derived from the foundational variational sector of
+the program.
+
+\section{Thermodynamics of the Superfluid Medium}
+\label{sec:thermo}
+
+\subsection{Polytropic equation of state}
+
+\begin{hypothesis}[Polytropic medium]
+\label{hyp:polytropic}
+We model the effective background medium by a polytropic equation of state
+\begin{equation}
+    P_m = \kappa \rho_m^\gamma,
+    \label{eq:eos}
+\end{equation}
+where \(\gamma>0\) is an effective adiabatic index and \(\kappa\) is a state
+constant. This closure is adopted here as a constitutive hypothesis; its
+derivation from the variational framework of companion paper
+M2~\cite{DiazCanoM2} is not attempted in the present note.
+\end{hypothesis}
+
+Taking the logarithmic differential of \eqref{eq:eos} gives
+\begin{equation}
+    \frac{dP_m}{P_m}=\gamma\,\frac{d\rho_m}{\rho_m}.
+    \label{eq:differential_eos}
+\end{equation}
+
+\subsection{Density stratification near a massive source}
+
+From M7, the far-field pressure profile generated by a source of mass \(M\) is
+\begin{equation}
+    P_m(r)\approx \Psi_{\mathrm{vac}}-\frac{\mathcal{K}M}{r},
+    \label{eq:Pm}
+\end{equation}
+where \(\Psi_{\mathrm{vac}}\) is the asymptotic background pressure.
+
+Substituting \eqref{eq:Pm} into \eqref{eq:differential_eos} and integrating
+from infinity, where \(P_m\to \Psi_{\mathrm{vac}}\) and \(\rho_m\to \rho_0\),
+gives
+\begin{equation}
+    \rho_m(r)
+    =
+    \rho_0\left(\frac{P_m(r)}{\Psi_{\mathrm{vac}}}\right)^{1/\gamma}
+    =
+    \rho_0
+    \left(1-\frac{\mathcal{K}M}{\Psi_{\mathrm{vac}}\,r}\right)^{1/\gamma}.
+\end{equation}
+
+For planetary orbits, we assume the perturbation is weak:
+\[
+\frac{\mathcal{K}M}{\Psi_{\mathrm{vac}}\,r}\ll 1.
+\]
+Expanding to first order gives
+\begin{equation}
+    \rho_m(r)
+    \approx
+    \rho_0\left(1-\frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}\,r}\right).
+    \label{eq:rho_profile}
+\end{equation}
+
+\begin{definition}[Thermodynamic perturbation length]
+Define
+\begin{equation}
+    \epsilon_m:=\frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}},
+    \label{eq:epsilon_def}
+\end{equation}
+so that the density profile becomes
+\begin{equation}
+    \rho_m(r)=\rho_0\left(1-\frac{\epsilon_m}{r}\right).
+    \label{eq:rho_simple}
+\end{equation}
+\end{definition}
+
+\begin{remark}
+The parameter \(\epsilon_m\) is not a new free constant. It is a derived
+source-dependent length scale controlling the strength of the thermodynamic
+correction in the weak-stratification regime.
+\end{remark}
+
+\section{Post-Newtonian Force Correction and Orbital Precession}
+\label{sec:precession}
+
+\subsection{Variable effective coupling \(G(r)\)}
+
+In the VSV interaction law, inertial mass is interpreted as displaced volume,
+\(V_d=m/\rho_m\). A body moving in a region of lower medium density therefore
+couples through a larger effective displaced volume. Substituting
+\eqref{eq:rho_simple} into \eqref{eq:G_emergent} gives
+\begin{equation}
+    G(r)
+    =
+    \frac{\mathcal{K}}{\rho_m(r)}
+    =
+    \frac{\mathcal{K}}{\rho_0\left(1-\epsilon_m/r\right)}
+    \approx
+    G_0\left(1+\frac{\epsilon_m}{r}\right),
+    \label{eq:Gr}
+\end{equation}
+to first order in \(\epsilon_m/r\).
+
+The corresponding effective force on a test body of mass \(m\) is then
+\begin{equation}
+    F(r)
+    =
+    G(r)\frac{Mm}{r^2}
+    \approx
+    \frac{G_0Mm}{r^2}
+    +
+    \frac{G_0Mm\,\epsilon_m}{r^3}.
+    \label{eq:F_precession}
+\end{equation}
+
+Thus the thermodynamic stratification induces an attractive \(1/r^3\)
+correction to the Newtonian force.
+
+\subsection{Apsidal precession from Binet's equation}
+\label{subsec:binet}
+
+Set \(u=1/r\). For the central force
+\[
+F(r)=-\frac{G_0Mm}{r^2}-\frac{G_0Mm\epsilon_m}{r^3},
+\]
+Binet's equation gives
+\begin{equation}
+    \frac{d^2u}{d\theta^2}+u
+    =
+    -\frac{F(1/u)}{m h^2 u^2}
+    =
+    \frac{G_0M}{h^2}+\frac{G_0M\epsilon_m}{h^2}u,
+    \label{eq:binet_full}
+\end{equation}
+where \(h\) is the conserved specific angular momentum. Rearranging,
+\begin{equation}
+    \frac{d^2u}{d\theta^2}
+    +
+    \left(1-\frac{G_0M\epsilon_m}{h^2}\right)u
+    =
+    \frac{G_0M}{h^2}.
+    \label{eq:binet_ode}
+\end{equation}
+
+Define
+\[
+\alpha:=\frac{G_0M\epsilon_m}{h^2}\ll 1.
+\]
+Then the radial oscillation frequency in \(\theta\) is
+\[
+\omega_r=\sqrt{1-\alpha}.
+\]
+The angular period of the radial oscillation is
+\[
+T_\theta=\frac{2\pi}{\sqrt{1-\alpha}}
+\approx 2\pi\left(1+\frac{\alpha}{2}\right).
+\]
+Hence the apsidal advance per revolution is
+\begin{equation}
+    \Delta\theta_{\mathrm{VSV}}
+    =
+    T_\theta-2\pi
+    =
+    \pi\alpha
+    =
+    \frac{\pi G_0M\epsilon_m}{h^2}.
+    \label{eq:precession_VSV}
+\end{equation}
+
+\begin{remark}
+The correct first-order result is \(\Delta\theta=\pi\alpha\), not
+\(2\pi\alpha\). This factor matters for the identification of \(\gamma\).
+\end{remark}
+
+\section{Conditional Identification of the Adiabatic Index}
+\label{sec:fixation}
+
+\begin{hypothesis}[Vacuum energy-density scale]
+\label{hyp:energy}
+We assume that the asymptotic vacuum pressure satisfies
+\begin{equation}
+    \Psi_{\mathrm{vac}}=\rho_0 c^2.
+    \label{eq:Psi_vac}
+\end{equation}
+This relation is used here as a constitutive identification linking the
+background pressure scale to the effective propagation scale \(c\). It is not
+derived from the present paper's equations.
+\end{hypothesis}
+
+Using \eqref{eq:G_emergent}, we rewrite
+\[
+\mathcal{K}=G_0\rho_0.
+\]
+Substituting this and \eqref{eq:Psi_vac} into \eqref{eq:epsilon_def} gives
+\begin{equation}
+    \epsilon_m
+    =
+    \frac{\mathcal{K}M}{\gamma\Psi_{\mathrm{vac}}}
+    =
+    \frac{G_0\rho_0 M}{\gamma\rho_0 c^2}
+    =
+    \frac{G_0M}{\gamma c^2}.
+    \label{eq:epsilon_expanded}
+\end{equation}
+
+Substituting \eqref{eq:epsilon_expanded} into \eqref{eq:precession_VSV} gives
+\begin{equation}
+    \Delta\theta_{\mathrm{VSV}}
+    =
+    \frac{\pi G_0M}{h^2}\cdot \frac{G_0M}{\gamma c^2}
+    =
+    \frac{1}{\gamma}\,
+    \frac{\pi(G_0M)^2}{h^2c^2}.
+    \label{eq:delta_theta_final}
+\end{equation}
+
+\begin{theorem}[Conditional identification of \(\gamma\)]
+\label{thm:gamma}
+If the VSV precession formula \eqref{eq:delta_theta_final} is required to match
+the standard Mercury precession value
+\eqref{eq:precGR}, then the corresponding adiabatic index must satisfy
+\begin{equation}
+    \gamma=\frac{1}{6}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set \eqref{eq:delta_theta_final} equal to \eqref{eq:precGR}:
+\[
+\frac{1}{\gamma}\,
+\frac{\pi(G_0M)^2}{h^2c^2}
+=
+\frac{6\pi(G_0M)^2}{h^2c^2}.
+\]
+Canceling the common orbital factor yields
+\[
+\frac{1}{\gamma}=6,
+\]
+hence
+\[
+\gamma=\frac{1}{6}.
+\]
+\end{proof}
+
+\begin{corollary}[Numerical value]
+The conditional identification of Theorem~\ref{thm:gamma} gives
+\[
+\gamma=\frac{1}{6}\approx 0.167.
+\]
+\end{corollary}
+
+\begin{remark}
+This should not be interpreted as a first-principles derivation of the vacuum
+equation of state. It is an effective value selected by requiring the present
+conditional thermodynamic extension to reproduce Mercury's anomalous
+precession.
+\end{remark}
+
+\subsection{Numerical consistency check for Mercury}
+
+Using Solar parameters
+\[
+M_\odot=1.989\times 10^{30}\,\mathrm{kg},
+\]
+Mercury's semi-major axis
+\[
+a=5.791\times 10^{10}\,\mathrm{m},
+\]
+eccentricity
+\[
+e=0.2056,
+\]
+and the standard relation
+\[
+h=\sqrt{G_0M_\odot a(1-e^2)},
+\]
+the conditional formula \eqref{eq:delta_theta_final} with
+\(\gamma=1/6\) reproduces the standard anomalous-precession scale at the
+level of the present model.
+
+\begin{remark}
+A detailed numerical table may be added in a later version. At the present
+stage, the important point is the algebraic matching structure rather than a
+claim of new-precision observational agreement.
+\end{remark}
+
+\begin{remark}[Interpretation of \(\epsilon_m\)]
+\label{rem:epsilon}
+With \(\gamma=1/6\), one obtains
+\begin{equation}
+    \epsilon_m=\frac{6\,G_0M}{c^2}.
+\end{equation}
+This defines the source-dependent length scale at which the thermodynamic
+correction becomes relevant in the present model.
+\end{remark}
+
+\section{Matter vs.\ Light: Separation of Regimes}
+\label{sec:nordstrom}
+
+\subsection{Why the thermodynamic mechanism is not applied to light}
+
+A critical issue for any non-standard gravitation model is light deflection. If
+one incorrectly applies the same scalar thermodynamic correction used for
+massive matter directly to light propagation, one generically encounters a
+mismatch in the required parameter values. In the present framework, this is
+taken as evidence that the matter and light sectors should not be governed by
+the same effective mechanism.
+
+The proposed separation is:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Massive bodies (\(m>0\))}: thermodynamic regime. Their motion
+    depends on displaced volume and therefore on the scalar density profile
+    \(\rho_m(r)\).
+
+    \item \textbf{Massless waves}: kinematic regime. They do not couple through
+    displaced rest volume in the same way and are therefore not assigned the
+    same buoyancy-type correction.
+\end{enumerate}
+
+\begin{remark}
+Within the program, light deflection is deferred to the kinematic
+acoustic-metric sector rather than to the present thermodynamic equation of
+state. This is a structural assumption of the framework, not a theorem proved
+in the present paper.
+\end{remark}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Under a polytropic closure for the effective medium, the VSV interaction model
+admits a weak radial density stratification near a massive source. Because the
+effective coupling of M7 scales as \(G\propto 1/\rho_m\), this generates a
+post-Newtonian correction of order \(1/r^3\) to the Newtonian force law.
+
+Applying Binet's equation to the corrected force yields a conditional apsidal
+precession formula,
+\[
+\Delta\theta_{\mathrm{VSV}}=\frac{\pi G_0M\epsilon_m}{h^2}.
+\]
+If this expression is required to match the standard Mercury precession value,
+then the corresponding effective adiabatic index is
+\[
+\gamma=\frac{1}{6}.
+\]
+
+The result is therefore best understood as a conditional thermodynamic
+extension of the VSV framework. Its main ingredients --- the polytropic equation
+of state, the vacuum energy-density relation, and the matter/light regime split
+--- remain explicit hypotheses. Within those assumptions, the framework yields a
+post-Newtonian correction of the correct structure to account for Mercury's
+anomalous perihelion precession.
+
+\begin{thebibliography}{99}
+
+\bibitem{DiazCanoM2}
+Agustin Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media:
+A Conditional Variational Closure in $D+1$ Sectors},
+preprint, 2026.
+
+\bibitem{DiazCanoM4}
+Agustin Diaz-Cano,
+\emph{A Diophantine Non-Resonance Ansatz for Vortex Rings:
+A Conditional Golden Phase Partition on $T^2$},
+preprint, 2026.
+
+\bibitem{DiazCanoM7}
+Agustin Diaz-Cano,
+\emph{A Regularized Pressure Potential in a Superfluid-Medium Interaction Model:
+Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration},
+preprint, 2026.
+
+\bibitem{Einstein1915}
+A.~Einstein,
+\emph{Erklärung der Perihelbewegung des Merkur aus der allgemeinen
+Relativitätstheorie},
+Sitzungsberichte der Preussischen Akademie der Wissenschaften (1915), 831--839.
+
+\bibitem{Goldstein}
+H.~Goldstein, C.~Poole, and J.~Safko,
+\emph{Classical Mechanics},
+3rd ed., Addison-Wesley, 2002.
+
+\bibitem{Barcelo2005}
+C.~Barceló, S.~Liberati, and M.~Visser,
+\emph{Analogue Gravity},
+Living Reviews in Relativity \textbf{8} (2005), 12.
+
+\end{thebibliography}
+
+\end{document}

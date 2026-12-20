@@ -1,0 +1,1132 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Volumetric Superfluid Vacuum (VSV):}\\
+\textbf{A Lightweight Conceptual Prior-Art Record}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.3 --- March 2026}
+
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small DOI: \href{https://doi.org/10.5281/zenodo.19011253}{10.5281/zenodo.19011253}
+\end{center}
+
+\begin{abstract}
+This document records the conceptual prior art of the Volumetric Superfluid
+Vacuum (VSV) framework in a lightweight form. It is not intended as a complete
+technical paper and does not replace the companion M-series, where the detailed
+mathematical constructions, conditional derivations, and domain-specific
+applications are developed separately.
+
+The purpose of the present note is narrower: to register the ontological
+starting point, the main conceptual claims, the core structural principles, and
+the general research scope of VSV. In this framework, the vacuum is modeled as a
+structured superfluid-like medium, and gravity, matter-like structures, waves,
+and large-scale organization are treated as different regimes or manifestations
+of the same physical substrate.
+
+The document also situates VSV within broader prior research traditions,
+including analogue gravity, superfluid-vacuum approaches, condensate-based
+effective media, pilot-wave hydrodynamics, walking-droplet systems,
+acoustic-black-hole analogues, and recent dynamic-vacuum quantization programs.
+What is claimed here as original is not the generic idea that the vacuum may
+behave like a medium, but the specific VSV architecture: pressure-driven
+interaction, volumetric exclusion, finite-core regularization, non-resonant
+geometric structure, and the attempt to use a single substrate across
+microphysical and macrophysical phenomena.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Purpose and Status of This Document}
+
+This document is a conceptual prior-art record of the Volumetric Superfluid
+Vacuum (VSV) framework. Its role is to register the main ontological and
+physical ideas of the program in a concise and unified form. It is not intended
+as a full technical article, a completed theory paper, or a replacement for the
+companion M-series. The detailed mathematical developments, conditional
+closures, phenomenological tests, and specialized applications belong to those
+separate documents.
+
+Accordingly, the present text should be read as a lightweight conceptual map of
+the framework: what kind of physical picture it proposes, what general class of
+problems it seeks to address, what conceptual claims it advances, and how it is
+positioned relative to prior literature on medium-based and emergent approaches
+to gravity, matter, and wave propagation.
+
+\subsection*{Methodological preference}
+
+The framework is guided by a parsimonious research strategy. Its starting
+question is not how many additional dimensions, particle sectors, or dark
+components may be introduced, but how much of the observed phenomenology of
+quantum mechanics, gravitation, and large-scale structure might already be
+reinterpreted within a single structured substrate. In this sense, the program
+proceeds from observed phenomenology to candidate mechanism: it first asks what
+nature appears to be doing, and only afterwards seeks the simplest physical
+organization capable of generating those effects.
+
+\section{Research Context and Prior Traditions}
+
+The central intuition of VSV --- namely, that the vacuum may be more
+fruitfully modeled as a structured physical medium than as an empty passive
+background --- does not emerge in isolation. It belongs to a broader family of
+research traditions that have explored related ideas from different directions.
+
+First, the analogue-gravity program has shown that fluid systems, condensates,
+and other continuous media can reproduce effective metrics, horizon-like
+structures, acoustic black-hole analogues, sonic horizons, wave propagation on
+curved backgrounds, and other kinematic features normally associated with
+gravitation. In that literature, spacetime geometry is not always treated as
+fundamentally primary; rather, it may arise as an effective large-scale
+description of propagation in a medium.
+
+Second, superfluid-vacuum and emergent-vacuum approaches have proposed that
+gravitational, relativistic, and matter-like phenomena might arise from a
+deeper substrate with collective degrees of freedom, rather than from an empty
+background endowed from the start with abstract geometric structure. Such
+programs provide a legitimate intellectual context for asking whether gravity,
+waves, and localized excitations can be described within a common medium-based
+ontology.
+This broader lineage includes early medium-oriented reflections such as
+Dirac's discussion of a physical ether, explicit superfluid-vacuum proposals
+by Sinha, Sivaram, and Sudarshan, the condensed-matter and emergent-vacuum
+program associated with Volovik, and more recent superfluid-vacuum approaches
+such as that of Zloshchastiev.
+
+Third, condensate-based and hydrodynamic quantum analogues --- including
+Bose--Einstein-condensate models, pilot-wave hydrodynamics, walking-droplet
+systems, and related resonant-wave platforms --- have reinforced the broader
+methodological lesson that phenomena often regarded as intrinsically mysterious
+at the formal level may sometimes admit more concrete mechanical
+interpretations when a structured medium is introduced.
+
+Fourth, recent work on dynamic-vacuum quantization has continued to investigate
+whether quantization-like behavior may emerge from organized vacuum dynamics,
+wave structure, and nontrivial dispersion relations. This further supports the
+view that treating the vacuum as a dynamical medium is an active research
+direction rather than an isolated speculation.
+
+Fifth, cosmic-void and bubble-like large-scale-structure studies provide an
+additional contextual background for medium-oriented readings of large-scale
+organization. While such work does not by itself imply the VSV ontology, it
+does show that void structure, pressure-like organization, and domain dynamics
+are already recognized as relevant physical themes in cosmological reasoning.
+
+\subsection*{What is not claimed as original here}
+
+The present note does not claim originality for the generic idea that the
+vacuum may behave like a medium; nor for the broader existence of analogue
+gravity, superfluid-vacuum programs, condensate-based effective descriptions,
+pilot-wave hydrodynamics, walking-droplet analogies, or acoustic-horizon
+analogues. Those belong to a substantial prior literature.
+
+\subsection*{What is claimed as specific to VSV}
+
+What VSV claims as specific is the particular combination of assumptions and
+closures that define its own program: a pressure-driven interaction picture, a
+volumetric incompressibility floor, a finite-core regularization principle, a
+non-resonant geometric structure, and the attempt to interpret both small-scale
+and large-scale phenomena within the same substrate.
+
+\section{Identity of the Framework}
+
+The name of the framework is \emph{Volumetric Superfluid Vacuum} (VSV). This
+name reflects the three central ontological commitments of the program:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Volumetric:} physical structures are treated in terms of
+    displaced volume, exclusion, saturation, finite-core organization, and
+    medium occupancy rather than as point-like primitives;
+
+    \item \textbf{Superfluid:} the vacuum is modeled as a structured
+    low-dissipation medium capable of supporting organized flow, vorticity,
+    wave propagation, and stable localized excitations;
+
+    \item \textbf{Vacuum:} the framework concerns the physical substrate
+    ordinarily treated as empty background in conventional field theories.
+\end{enumerate}
+
+The present document records the conceptual prior art of VSV. The companion
+M-series contains the more detailed mathematical and phenomenological
+developments of the same program.
+
+\subsection*{Relation to the M-series}
+
+The M-series develops the framework in modular form, from exclusion and
+screening to gravity, waves, compact objects, phenomenological reinterpretation,
+and other applications. The present note has a different function: it records
+the conceptual skeleton of that broader program in a single lightweight text.
+
+\section{Core Ontological Statement}
+
+The ontological starting point of VSV is that the vacuum is not treated as a
+passive emptiness, but as a dynamical physical substrate with structured
+response. Within this perspective, gravity, matter-like objects, waves,
+vortical structures, and large-scale organization are not assigned to distinct
+fundamental ontologies from the outset. Instead, they are explored as different
+regimes, excitations, or effective manifestations of a common medium.
+
+The guiding methodological principle is parsimony. Before introducing enlarged
+particle inventories, extra dimensions, or dark sectors as fundamental
+ontology, the framework asks how much of the observed phenomenology may already
+be interpreted by assuming a structured superfluid-like vacuum with pressure,
+flow, vorticity, saturation, and finite-core behavior.
+
+\section{What Is Original in VSV}
+
+What is claimed as original in VSV is not the generic idea that the vacuum may
+behave like a medium. That broader idea already belongs to several research
+traditions discussed above. Rather, the specific originality claim of VSV
+concerns the particular architecture of its conceptual synthesis.
+
+At the most general level, VSV proposes that a single structured superfluid
+substrate may be used to interpret, within a unified picture, the following:
+
+\begin{enumerate}[label=\arabic*.]
+    \item gravity as a pressure-driven response of the medium rather than as an
+    ontologically primary curvature of empty space;
+
+    \item matter-like structures as stable vortical, solitonic, or otherwise
+    organized excitations of the same substrate rather than as primitive point
+    particles;
+
+    \item finite-core regularization through an incompressibility or exclusion
+    floor, replacing divergent point-like singularities by saturated states;
+
+    \item non-resonant geometric organization, including a privileged role for
+    golden-ratio closures in recurrent or vortical structures;
+
+    \item dark-matter-like phenomenology as an emergent consequence of pressure
+    gradients, flow organization, and large-scale medium structure rather than
+    as evidence for an additional unseen particle sector;
+
+    \item large-scale cosmic organization through void-like or bubble-like
+    domains of the superfluid medium, whose interaction shapes galaxy
+    distribution and effective attraction;
+
+    \item relativistic, optical, and wave-propagation phenomena as effective
+    manifestations of the geometry and propagation properties of the medium
+    itself;
+
+    \item the use of the same substrate across microphysical and macrophysical
+    domains, rather than a framework that changes ontology between quantum,
+    gravitational, and cosmological regimes.
+\end{enumerate}
+
+The program therefore claims novelty not at the level of a single isolated
+analogy, but at the level of a unified pressure-driven, volumetric,
+finite-core, non-resonant, cross-scale architecture.
+
+\subsection*{Conceptual originality claims recorded in VSV}
+
+The following conceptual claims belong specifically to the VSV program as a
+whole, in the lightweight and programmatic sense intended by this document:
+
+\begin{enumerate}[label=\arabic*.]
+    \item the vacuum is modeled as a \emph{volumetric superfluid} rather than
+    as an empty passive stage;
+
+    \item gravity is interpreted as a pressure-gradient effect of the medium,
+    with a reading analogous in spirit to an inverse Archimedean response;
+
+    \item the medium admits a finite incompressibility or exclusion floor that
+    regularizes interaction and replaces singular cores by saturated states;
+
+    \item localized matter-like entities are interpreted as finite organized
+    structures of the medium, especially vortices or solitons;
+
+    \item antimatter is interpreted through opposite rotational or helicity
+    structure rather than through a time-reversal ontology;
+
+    \item large-scale cosmic voids are interpreted as bubble-like or
+    domain-like structures of the medium;
+
+    \item gravitational attraction is also read, at large scale, through an
+    externally organized pressure landscape of the medium, with void-like
+    domains contributing to that pressure architecture;
+
+    \item effects commonly attributed to dark matter are reinterpreted as
+    effective consequences of superfluid pressure, flow, and saturation
+    structure;
+
+    \item black holes are interpreted as extreme-pressure or maximally
+    saturated centers of the medium rather than as physically realized
+    singularities;
+
+    \item the Solar System may be interpreted as a compressed organized vortex
+    or bubble-like structure of the same substrate;
+
+    \item the Big Bang is reinterpreted as a violent transition, nucleation,
+    or ebullici\'on-like event of the medium rather than as creation
+    \emph{ex nihilo};
+
+    \item relativistic geometry is read as the effective large-scale geometry
+    of the medium rather than as the primitive ontology of empty spacetime;
+
+    \item light is interpreted as a propagating transverse disturbance of the
+    medium, and the speed of light as the characteristic propagation speed of
+    the relevant wave sector of the substrate;
+
+    \item singularity resolution is interpreted as a direct consequence of a
+    finite incompressibility principle of the medium rather than as an
+    external mathematical patch;
+
+    \item gravitational waves are interpreted as physical disturbances of the
+    same substrate rather than as oscillations of an otherwise empty
+    background;
+
+    \item gravitational lensing is interpreted as a fluid-optical or
+    medium-optical effect associated with propagation through a structured
+    substrate;
+
+    \item perihelion precession and related relativistic corrections are
+    interpreted as manifestations of the effective geometry and thermodynamic
+    state of the medium rather than as evidence that abstract geometry is
+    ontologically primary.
+\end{enumerate}
+
+These claims are recorded here as conceptual prior art. Their mathematical
+status, level of derivation, and phenomenological strength vary across the
+companion M-series and should not be conflated with fully proven results.
+
+\section{Core Structural Principles}
+
+Several structural principles organize the VSV program at a level more basic
+than any single equation or application.
+
+\subsection*{Volumetric principle}
+
+VSV treats finite physical occupancy, displaced volume, volumetric exclusion,
+and geometric saturation as central physical notions. In this respect, the
+framework resists the use of point-particle idealization as an ontologically
+primary description. Volume matters physically: structures occupy, exclude,
+displace, and organize the medium.
+
+\subsection*{Incompressibility and exclusion floor}
+
+A core principle of the program is that the medium admits a finite lower limit
+to compression, represented in the technical developments by an exclusion or
+incompressibility floor. This idea serves several purposes at once:
+
+\begin{enumerate}[label=\arabic*.]
+    \item it prevents unlimited compression of the substrate;
+
+    \item it replaces divergent singular behavior by finite saturated states;
+
+    \item it provides a structural length or scale for near-core regularization;
+
+    \item it creates a bridge between geometric occupancy and effective
+    interaction laws.
+\end{enumerate}
+
+\subsection*{Principle of incompressibility as a resolution of singularities}
+
+A central structural claim of the framework is that singular behavior signals
+the breakdown of a point-like idealization rather than a physically realized
+infinite compression of the substrate. VSV therefore adopts, at the conceptual
+level, a principle of incompressibility-based singularity resolution: the
+medium cannot be compressed beyond a finite saturation threshold, and intense
+configurations must pass instead into a finite-core saturated regime.
+
+This principle has two roles at once. First, it provides ontological
+parsimony: singularities are not treated as physical objects. Second, it gives
+a physical mechanism for regularization: the medium itself resists unlimited
+compression. In this sense, singularity resolution is not imported from outside
+the framework as a purely formal correction, but is tied directly to the
+material behavior attributed to the substrate.
+
+\subsection*{Maximum-compression principle}
+
+Closely related to the incompressibility floor is a maximum-compression
+principle. The framework assumes that there exists a finite limiting regime
+beyond which further compression of the medium is not physically realized.
+Compact objects, contact regions, and other high-intensity configurations must
+therefore be described by finite saturated states rather than by indefinitely
+collapsing point cores.
+
+\subsection*{Finite-core regularization}
+
+Instead of allowing interaction laws to diverge indefinitely as
+$r \rightarrow 0$, the framework introduces finite-core behavior. At the
+conceptual level, this means that intense structures of the medium are not
+treated as infinitely concentrated mathematical points but as finite,
+saturated, organized cores.
+
+\subsection*{Pressure-driven interaction}
+
+A further organizing principle is that interaction is read through pressure,
+pressure gradients, displaced volume, and medium response. In VSV, pressure is
+not merely an auxiliary thermodynamic variable but one of the main physical
+carriers of interaction.
+
+\subsection*{Non-resonant structural organization}
+
+The program also gives conceptual weight to non-resonant closures in recurrent
+or vortical structures. In the detailed companion work, this appears through
+golden-ratio-based non-resonant constructions. At the present conceptual level,
+the important point is simply that structural stability is linked not only to
+geometry and energy, but also to resonance avoidance.
+
+\subsection*{Cross-scale substrate continuity}
+
+The same substrate is used across distinct scales and domains. VSV therefore
+aims at ontological continuity between:
+
+\begin{itemize}
+    \item localized matter-like structures,
+    \item gravitational interaction,
+    \item wave propagation,
+    \item large-scale cosmic organization,
+    \item and extreme compact or saturated states.
+\end{itemize}
+
+This continuity is one of the main reasons the framework is pursued as a
+unified program rather than as an isolated analogy.
+
+\section{What Matter, Gravity, Quantum Gravity, Time, Energy, Thermodynamics, and the Big Bang Are in VSV}
+
+This section records the conceptual meaning of several major physical notions
+within the VSV ontology.
+
+\subsection*{Matter}
+
+Matter is interpreted as a stable organized structure of the superfluid vacuum.
+Typical conceptual candidates include vortices, solitons, confined rotational
+structures, or other persistent medium excitations. Matter is therefore not
+treated as a primitive point-like substance independent of the vacuum; it is an
+organized state \emph{of} the vacuum medium.
+
+\subsection*{Mass}
+
+Mass is interpreted as the energetic and structural cost of maintaining such a
+configuration of the medium. In this sense, mass is associated with confined
+flow, pressure organization, rotational structure, or other forms of stored
+medium energy rather than with an irreducible primitive scalar attached to a
+point.
+
+\subsection*{Gravity}
+
+Gravity is interpreted as a pressure-driven response of the medium. A mass-like
+structure generates a local organization of pressure and medium displacement,
+and other structures respond to the resulting pressure-gradient field. In this
+sense, attraction is modeled as a medium effect.
+
+At the conceptual level, the framework also allows a broader large-scale
+reading in which gravitational attraction is associated with an externally
+organized pressure landscape of the substrate itself. In that picture,
+void-like cosmic domains are treated as bubble-like regions of the superfluid
+medium whose interaction contributes to the background pressure architecture
+through which bodies move. This gives gravity an interpretation combining
+pressure transport, inverse-Archimedean response, and a near-core Hooke-like
+regularized regime within the same substrate language.
+
+\subsection*{Quantum gravity}
+
+Within VSV, quantum gravity is not approached primarily as the quantization of
+empty spacetime geometry. Rather, it is understood as the regime in which the
+same structured substrate must account simultaneously for localized excitations,
+wave behavior, non-resonant organization, and gravitational response at small
+scales. In this reading, quantum-gravitational questions become questions about
+the microdynamics and structural organization of the vacuum medium itself.
+
+\subsection*{Time}
+
+Time is interpreted not as an independent substance or as a completely detached
+background parameter, but as the local rate of physical evolution of the
+medium and of its organized structures. Time-dilation-like effects are then
+understood as changes in the rate of processes induced by the local state of
+the substrate.
+
+\subsection*{Energy}
+
+Energy is interpreted as the capacity of the medium to do work through
+organized pressure, flow, vorticity, deformation, and wave transport. In VSV,
+energy is therefore not separated sharply from medium organization; it is one
+expression of that organization.
+
+\subsection*{Thermodynamics}
+
+Thermodynamics becomes the macroscopic theory of distribution, saturation,
+dissipation, relaxation, and phase behavior of the superfluid substrate. It
+governs how the medium stores energy, changes phase, organizes pressure
+contrasts, and evolves under large-scale stress or excitation.
+
+\subsection*{The Big Bang}
+
+The Big Bang is not treated as literal creation from nothing, but as an extreme
+transition, nucleation, or ebullici\'on-like event of the superfluid medium. In
+this interpretation, early cosmic evolution is viewed through phase change,
+pressure release, domain formation, and subsequent large-scale organization.
+
+\section{Core Definitions and Notation}
+
+The companion M-series uses a recurring notation which is recorded here in
+lightweight form.
+
+\begin{align*}
+P_m          &: \text{pressure field of the medium},\\
+\nabla P_m   &: \text{pressure gradient of the medium},\\
+V_d          &: \text{displaced or effective coupling volume},\\
+r            &: \text{radial distance or interaction distance},\\
+\Pi          &: \text{incompressibility or exclusion floor},\\
+S            &: \text{local saturation variable},\\
+S_{\max}     &: \text{maximum saturation level},\\
+\rho_m       &: \text{medium density},\\
+\omega       &: \text{local vorticity, spin, or rotational scale},\\
+\phi         &: \text{geometric phase factor, often associated with the golden ratio},\\
+\nu          &: \text{effective viscosity or damping scale},\\
+\Psi_{\mathrm{vac}} &: \text{vacuum pressure scale}.
+\end{align*}
+
+\begin{remark}
+The precise dimensional and mathematical role of these symbols may vary between
+the different companion M-documents. The purpose of the present note is only to
+record their recurring conceptual meaning within the VSV program.
+\end{remark}
+
+\section{Core Effective Principles and Laws}
+
+The present document does not attempt to reproduce the detailed derivations of
+the M-series. Nevertheless, several generic law-types and closure principles
+belong to the conceptual prior art of the program.
+
+\subsection*{Short-distance regularization}
+
+At a conceptual level, the framework uses finite-core regularization in the
+interaction sector. Symbolically, this can be represented by replacing
+singular point-like short-distance behavior with a regularized structure of the
+form
+\[
+r^2 \;\mapsto\; r^2 + \Pi.
+\]
+The exact technical implementation depends on context, but the conceptual role
+is always the same: interaction and structure remain finite near the core.
+
+\subsection*{Pressure-volume interaction form}
+
+A generic interaction pattern of the framework is that the force response is
+proportional to a pressure gradient, a displaced or effective coupling volume,
+and a geometric modulation factor. In symbolic form:
+\[
+\mathbf{F}_{\mathrm{eff}}
+\propto
+-(\nabla P_m)\,V_d\,\mathcal{R}(r,\Pi,\phi),
+\]
+where $\mathcal{R}$ denotes a regularizing or closure factor depending on the
+specific regime under study.
+
+\subsection*{Saturation and exclusion closures}
+
+The framework repeatedly uses closures based on finite saturation, excluded
+volume, and incompressibility. These closures are part of the structural logic
+of the program and are intended to prevent divergences while preserving a
+mechanistic interpretation of the interaction.
+
+\subsection*{Screening and finite-range modification}
+
+In some companion developments, the scalar sector of the medium is associated
+with screened or Helmholtz-like effective operators. At the present conceptual
+level, this is recorded simply as the idea that the medium may support both
+long-range and finite-range effective regimes depending on its state and the
+sector under consideration.
+
+\subsection*{Non-resonant geometric closure}
+
+The framework also includes geometric closures associated with non-resonant
+organization of recurrent or vortical structures. In the companion work this is
+expressed in more detail through golden-ratio constructions. Here it is enough
+to note that VSV links stability not only to energy and geometry, but also to
+resonance structure.
+
+\section{Phenomena Covered by the Framework}
+
+VSV is intended as a broad conceptual program rather than a single-domain model.
+The following classes of phenomena are among those it seeks to interpret within
+a unified substrate picture:
+
+\begin{enumerate}[label=\arabic*.]
+    \item gravitational attraction as pressure-gradient transport;
+
+    \item matter-like localized structures as vortices, solitons, or organized
+    medium excitations;
+
+    \item antimatter-like structures through opposite rotational or helicity
+    organization;
+
+    \item transverse wave propagation and light-like phenomena in the medium;
+
+    \item interference, resonance, and related quantum-like wave effects;
+
+    \item large-scale cosmic organization through bubble-like void domains and
+    pressure-structured environments;
+
+    \item dark-matter-like phenomenology as an emergent effect of medium
+    structure rather than of additional unseen matter sectors;
+
+    \item compact extreme objects, including black-hole-like or saturated-core
+    states, as finite configurations of the substrate;
+
+    \item relativistic optical and geometric phenomena, including lensing-like
+    or effective-curvature behavior, as manifestations of medium geometry and
+    wave propagation;
+
+    \item memory-like residual effects, such as displacement or vorticity
+    persistence, interpreted through medium relaxation rather than through
+    purely abstract geometric residue.
+\end{enumerate}
+
+\subsection*{Unified phenomenological reading}
+
+One of the motivations of the VSV program is that the same medium-based
+language may be used to reinterpret a broad range of phenomena that are usually
+distributed across distinct formal sectors. In this unified phenomenological
+reading:
+
+\begin{itemize}
+    \item gravity is read as pressure-driven transport in the medium;
+    \item matter is read as structured finite excitation of the medium;
+    \item light is read as transverse propagation in the medium;
+    \item relativistic geometry is read as effective medium geometry;
+    \item lensing is read as fluid or medium optics;
+    \item time-dilation-like behavior is read as variation in process rates
+    induced by the local state of the substrate;
+    \item compact objects are read as finite saturated states rather than as
+    physically realized singularities;
+    \item large-scale organization is read through the pressure structure,
+    bubble-like domains, and transport behavior of the same substrate.
+\end{itemize}
+
+This does not by itself prove the framework, but it clarifies the intended
+scope of the unification.
+
+\section{Relation to the M-Series}
+
+The VSV program is developed technically through a modular M-series of
+companion documents. The present note does not replace those texts. Instead, it
+records the conceptual skeleton that connects them.
+
+At a broad level, the M-series develops topics such as:
+
+\begin{itemize}
+    \item admissibility and exclusion-floor constructions;
+    \item variational or effective incompressibility closures;
+    \item screened scalar-sector behavior;
+    \item non-resonant rotational and phase structures;
+    \item exploratory hadronic correspondences and compact-object models;
+    \item pressure-driven gravitational interaction and regularized force laws;
+    \item thermodynamic extensions and orbital corrections;
+    \item transverse wave and electromagnetism-like sectors;
+    \item hydrodynamic reinterpretations of memory-like effects;
+    \item and other specialized applications or extensions.
+\end{itemize}
+
+The present prior-art record therefore plays a different role. It answers, in
+compressed form, the question: \emph{what kind of theory is VSV supposed to be?}
+The M-series then addresses, one by one, the more technical question:
+\emph{how is that framework developed, tested, or formalized in specific
+domains?}
+
+\subsection*{Computational and operational character}
+
+The VSV program is not intended to remain purely verbal or purely
+philosophical. Part of its motivation is that the same medium-based logic can,
+at least in simplified form, be expressed computationally across multiple
+domains. Such computations are not presented here as final validation, but as
+evidence that the framework is intended to be operationalizable rather than
+merely rhetorical.
+
+\section{Scope and Limitations}
+
+This document is intentionally limited in scope.
+
+It does \emph{not} claim:
+\begin{enumerate}[label=\arabic*.]
+    \item a complete and final derivation of quantum mechanics from first
+    principles;
+
+    \item a complete and final derivation of general relativity from first
+    principles;
+
+    \item a closed derivation of all Standard Model particle species and
+    couplings;
+
+    \item a finished cosmological model covering all observational datasets;
+
+    \item a complete experimental validation of the framework;
+
+    \item or a fully unified and final theory in the strongest technical sense.
+\end{enumerate}
+
+What it \emph{does} claim is narrower:
+\begin{enumerate}[label=\arabic*.]
+    \item to register the conceptual prior art of a unified medium-based
+    framework called VSV;
+
+    \item to distinguish VSV from generic medium analogies by recording its own
+    specific architectural claims;
+
+    \item to establish a clear conceptual bridge between the framework and the
+    technical M-series;
+
+    \item and to provide a parsimonious ontological statement of the program
+    before the reader encounters the more technical conditional constructions.
+\end{enumerate}
+
+\begin{remark}
+The present document records conceptual prior art only. In particular, claims
+about medium-based reinterpretations of singularity resolution, relativity,
+dark-matter-like effects, compact objects, cosmological structure, or quantum
+phenomena should not be read here as complete derivations. Their status within
+the VSV program ranges from structural principle to conditional closure to
+conjectural extension, depending on the specific domain.
+\end{remark}
+
+\begin{remark}
+This text is intended as a conceptual prior-art note only. It should not be
+read as a substitute for technical proof, detailed derivation, or empirical
+closure.
+\end{remark}
+
+In short, the present note should be read as a lightweight conceptual
+declaration of the VSV research program, not as its final proof.
+
+
+\section{Enumerated Conceptual Claims of VSV}
+
+For prior-art clarity, the main conceptual claims of the VSV program are also
+recorded below in explicit enumerated form. These items are stated at the
+conceptual level and should not be read here as claims of complete technical
+closure.
+
+\begin{enumerate}[label=\arabic*.]
+    \item The vacuum is modeled as a real structured physical substrate rather than as a passive emptiness.
+    \item The substrate is described in volumetric rather than point-primitive terms.
+    \item The substrate is treated as superfluid-like at the effective level.
+    \item The same substrate is used across microphysical and macrophysical domains.
+    \item The framework is guided by parsimonious ontology before enlarged formal constructions.
+    \item Gravity is interpreted as a pressure-driven response of the medium.
+    \item Gravitational attraction is read in inverse-Archimedean terms through medium response.
+    \item Interaction is organized through pressure gradients and displaced or effective coupling volume.
+    \item Displaced volume is treated as a physically central variable.
+    \item Short-distance interaction is regularized through a finite exclusion floor.
+    \item Near-core behavior transitions to an effective Hooke-like regime rather than a divergence.
+    \item Physical singularities are replaced by finite saturated states.
+    \item Black holes are interpreted as extreme-pressure or maximally saturated centers of the medium.
+    \item The medium admits an incompressibility or exclusion floor.
+    \item A volumetric closure of the form $\Pi = 1/(D+1)$ is used in the companion program.
+    \item In three spatial dimensions, this closure yields $\Pi = 1/4$.
+    \item Contact and compact-core behavior are governed by saturation rather than by point collapse.
+    \item Matter is interpreted as finite organized structure of the medium.
+    \item Particle-like entities are read as vortices, solitons, or confined excitations of the substrate.
+    \item Mass is interpreted as the energetic cost of maintaining organized structure of the medium.
+    \item Antimatter is interpreted through opposite helicity, chirality, or circulation structure.
+    \item Annihilation is interpreted as topological cancellation of opposite organized states.
+    \item Hadron-like structure is interpreted through confined vortical or finite-core configurations.
+    \item Light is interpreted as a transverse propagating disturbance of the substrate.
+    \item A transverse wave sector is treated as part of the same ontological medium.
+    \item Scalar and transverse sectors are conceptually distinguished within one substrate.
+    \item Quantum-like phenomena are interpreted through resonance, wave structure, and medium dynamics.
+    \item Interference and tunneling are treated as phenomena potentially readable within substrate dynamics.
+    \item Time is interpreted as the local rate of physical evolution of the medium and its structures.
+    \item Time-dilation-like effects are interpreted as changes in local response rates of the substrate.
+    \item Energy is interpreted as organized pressure, flow, vorticity, deformation, and transport capacity of the medium.
+    \item Thermodynamics is interpreted as the macroscopic physics of distribution, saturation, dissipation, and phase behavior of the substrate.
+    \item Relativistic geometry is interpreted as effective geometry of the medium.
+    \item Apparent curvature is read as geometry of the fluid substrate rather than primitive curvature of empty space.
+    \item Gravitational waves are interpreted as physical disturbances of the same medium.
+    \item Gravitational lensing is interpreted as a fluid-optical or medium-optical effect.
+    \item Relativistic orbital corrections are interpreted as consequences of the effective geometry and state of the medium.
+    \item Cosmic voids are interpreted as bubble-like or domain-like structures of the substrate.
+    \item Interaction among large-scale void-like structures contributes to pressure organization on cosmic scales.
+    \item Gravitational attraction may be read as response to an externally organized pressure field of the substrate, with void-like domains contributing to that large-scale pressure landscape.
+    \item The gravitational reading combines pressure transport, inverse-Archimedean response, and a near-core Hooke-like regularized regime within one substrate picture.
+    \item Galaxy distribution is interpreted in relation to pressure-structured, bubble-like, or domain-like organization of the medium.
+    \item Dark-matter-like phenomenology is reinterpreted as an emergent consequence of pressure, flow, and substrate structure.
+    \item Halo-like effective behavior is read as a manifestation of the medium rather than of an additional unseen particle sector.
+    \item The Solar System may be interpreted as an organized compressed vortex or bubble-like structure of the substrate.
+    \item The Big Bang is interpreted as an extreme transition, nucleation, or ebullicion-like event of the medium.
+    \item Large-scale cosmic structure formation is interpreted as self-organization of the same substrate.
+    \item Memory-like gravitational effects are interpreted as residual relaxation or displacement of the medium.
+    \item Spin-memory-like effects are interpreted as residual vorticity or wake structure of the medium.
+    \item Asymptotic-symmetry-like structures may be read in correspondence with relabeling-like fluid symmetries.
+    \item The speed of light is interpreted, within VSV, as the characteristic propagation speed of the relevant transverse wave sector of the substrate.
+    \item Mass-generating structures are treated as localized pressure centers or pressure sinks in the medium.
+    \item Planetary and orbital attraction is interpreted as response to the pressure-gradient structure generated by such centers.
+    \item The program seeks a single substrate language for matter, gravity, waves, and cosmological organization.
+\end{enumerate}
+
+\appendix
+
+\section{Enumerated Conceptual Prior-Art Claims of VSV}
+
+This appendix records, in grouped form, the main conceptual claims associated
+with the VSV research program. Each item is marked by its present status within
+the program. The labels used are:
+
+\begin{itemize}
+    \item \textbf{Ontology}: a basic statement of what physically exists in the framework.
+    \item \textbf{Interpretive principle}: a proposed physical reading of a known phenomenon.
+    \item \textbf{Ansatz}: a structured modeling assumption introduced for exploration.
+    \item \textbf{Closure}: a constitutive or effective assumption used to close a model.
+    \item \textbf{Conjecture}: a claim proposed as plausible but not yet established.
+    \item \textbf{Programmatic claim}: a statement about the intended architecture or method of the program.
+\end{itemize}
+
+Their inclusion here does not imply identical mathematical status or empirical
+support. The purpose of this appendix is conceptual registration.
+
+\begin{enumerate}[label=\arabic*.]
+
+\item \textbf{Vacuum as structured medium.} \emph{[Ontology]}  
+The vacuum is modeled not as empty passive background, but as a structured
+physical substrate.
+
+\item \textbf{Volumetric ontology.} \emph{[Ontology]}  
+Physical structure is treated in terms of volume, occupancy, exclusion,
+displacement, and saturation rather than point-like primitives.
+
+\item \textbf{Superfluid vacuum hypothesis.} \emph{[Ontology]}  
+The vacuum is interpreted as a superfluid-like medium with organized collective
+response.
+
+\item \textbf{Finite-core over point-particle ontology.} \emph{[Ontology]}  
+Localized structures are interpreted as finite-core objects rather than exact
+points.
+
+\item \textbf{Incompressibility floor.} \emph{[Closure]}  
+The medium admits a finite lower limit to compression.
+
+\item \textbf{Exclusion floor.} \emph{[Closure]}  
+Finite exclusion is treated as a structural principle of the medium.
+
+\item \textbf{Incompressibility as singularity resolution.} \emph{[Interpretive principle]}  
+Singularities are reinterpreted as failures of point idealization, replaced by
+finite saturated states.
+
+\item \textbf{Maximum-compression principle.} \emph{[Programmatic claim / Closure]}  
+There exists a limiting compression regime beyond which further collapse is not
+physically realized.
+
+\item \textbf{Finite-core regularization of interaction.} \emph{[Closure]}  
+Short-distance divergence is replaced by regularized finite-core behavior.
+
+\item \textbf{Near-core Hooke-like regime.} \emph{[Interpretive principle / Ansatz]}  
+Very short-distance response is interpreted as entering a regularized
+approximately linear regime.
+
+\item \textbf{Regularized interaction kernel.} \emph{[Closure]}  
+Short-distance regularization is expressed through finite-core kernel structure
+rather than divergent point laws.
+
+\item \textbf{Common substrate across micro and macro scales.} \emph{[Programmatic claim]}  
+The same physical substrate is used to interpret both microphysical and
+macrophysical phenomena.
+
+\item \textbf{Non-resonant structural organization.} \emph{[Programmatic claim]}  
+Stability is linked not only to energy and geometry but also to resonance
+avoidance.
+
+\item \textbf{Golden-ratio privileged closure.} \emph{[Closure / Conjecture]}  
+Golden-ratio structure is used as a distinguished non-resonant closure in
+recurrent configurations.
+
+\medskip
+\noindent\textbf{Matter, mass, spin, and antimatter}
+
+\item \textbf{Mass as medium structure.} \emph{[Interpretive principle]}  
+Mass is not primitive point substance, but the energetic or structural cost of
+an organized excitation of the substrate.
+
+\item \textbf{Matter as vortical or solitonic excitation.} \emph{[Ontology / Conjecture]}  
+Matter-like objects are interpreted as stable structured excitations of the
+medium.
+
+\item \textbf{Displaced-volume reading of inertial response.} \emph{[Interpretive principle]}  
+Inertial response is linked to the volume effectively displaced in the medium.
+
+\item \textbf{Spin as organized circulation.} \emph{[Interpretive principle]}  
+Spin-like structure is interpreted through circulation, swirl, or organized
+vorticity rather than as a purely abstract label.
+
+\item \textbf{Antimatter as opposite helicity or chirality structure.} \emph{[Interpretive principle / Conjecture]}  
+Antimatter is interpreted through opposite rotational organization rather than
+time-reversal ontology.
+
+\item \textbf{Annihilation as topological cancellation.} \emph{[Interpretive principle / Conjecture]}  
+Matter-antimatter annihilation is interpreted as cancellation of opposed
+structured circulation with energy release into the medium.
+
+\medskip
+\noindent\textbf{Gravity, relativity, compact objects, and large-scale interaction}
+
+\item \textbf{Pressure-driven gravity.} \emph{[Interpretive principle]}  
+Gravity is interpreted as a response to pressure gradients in the medium.
+
+\item \textbf{Inverse-Archimedean reading of attraction.} \emph{[Interpretive principle]}  
+Attraction is interpreted in a medium-response sense analogous to an inverse
+Archimedean effect.
+
+\item \textbf{Pressure-volume interaction logic.} \emph{[Programmatic claim]}  
+Effective force laws are built from pressure gradients and displaced or
+effective coupling volume.
+
+\item \textbf{Screened scalar-sector behavior.} \emph{[Closure]}  
+The scalar sector may admit finite-range or screened effective regimes.
+
+\item \textbf{Large-scale gravity from pressure architecture.} \emph{[Interpretive principle / Conjecture]}  
+Gravitational behavior at large scale is read through the externally organized
+pressure field of the medium.
+
+\item \textbf{Relativistic geometry as effective fluid geometry.} \emph{[Interpretive principle]}  
+Relativistic geometry is interpreted as effective geometry of the substrate.
+
+\item \textbf{Spacetime curvature as secondary language.} \emph{[Interpretive principle]}  
+Curvature is treated as effective description rather than primary ontology.
+
+\item \textbf{Gravitational lensing as fluid or medium optics.} \emph{[Interpretive principle]}  
+Lensing is interpreted as propagation through a structured refractive medium.
+
+\item \textbf{Time dilation as process-rate modulation.} \emph{[Interpretive principle]}  
+Time-dilation-like effects are interpreted as changes in local process rates
+induced by the state of the medium.
+
+\item \textbf{Gravitational waves as disturbances of the medium.} \emph{[Interpretive principle]}  
+Gravitational waves are interpreted as physical propagating disturbances of the
+substrate.
+
+\item \textbf{Memory effects as medium relaxation residue.} \emph{[Interpretive principle]}  
+Memory-like effects are interpreted through residual displacement, vorticity, or
+relaxation of the medium.
+
+\item \textbf{Black holes as extreme-pressure or saturated centers.} \emph{[Interpretive principle]}  
+Black holes are interpreted as maximally saturated or extreme-pressure states,
+not physically realized singularities.
+
+\item \textbf{Compact objects as finite saturated configurations.} \emph{[Interpretive principle]}  
+Extreme compact structures remain finite in the substrate picture.
+
+\item \textbf{Solar System as organized vortex or bubble structure.} \emph{[Conjecture]}  
+The Solar System may be interpreted as a compressed organized structure of the
+same medium.
+
+\medskip
+\noindent\textbf{Waves, electromagnetism, and quantum-like behavior}
+
+\item \textbf{Light as transverse disturbance of the medium.} \emph{[Interpretive principle]}  
+Light is interpreted as transverse propagation in the substrate.
+
+\item \textbf{Speed of light as characteristic wave speed of the medium.} \emph{[Interpretive principle / Ansatz]}  
+The speed of light is interpreted as the characteristic propagation speed of the
+relevant wave sector of the substrate.
+
+\item \textbf{Electromagnetism as medium kinematics.} \emph{[Interpretive principle / Conjecture]}  
+Electromagnetic behavior is interpreted through organized transverse and
+rotational states of the medium.
+
+\item \textbf{Magnetic sector as vorticity-related structure.} \emph{[Interpretive principle]}  
+Magnetic-like behavior is linked to local rotational organization of the medium.
+
+\item \textbf{Scalar sector / vector sector distinction.} \emph{[Programmatic claim]}  
+Pressure/compression and transverse/vortical propagation belong to distinct but
+related sectors of the same substrate.
+
+\item \textbf{Wave-mechanical phenomena as medium phenomena.} \emph{[Interpretive principle]}  
+Interference and related quantum-like effects are interpreted through structured
+wave behavior of the substrate.
+
+\item \textbf{Quantum-gravity problem as substrate microdynamics.} \emph{[Programmatic claim]}  
+Quantum gravity is reframed as the problem of the small-scale dynamics and
+organization of the vacuum medium.
+
+\medskip
+\noindent\textbf{Cosmology, voids, dark-matter-like effects, and early universe}
+
+\item \textbf{Dark-matter-like effects as medium effects.} \emph{[Interpretive principle / Conjecture]}  
+Phenomena often attributed to dark matter are reinterpreted as consequences of
+pressure, flow, and saturation structure of the medium.
+
+\item \textbf{No dark-matter particle sector as primary ontology.} \emph{[Programmatic claim]}  
+The framework seeks to explain such effects without introducing dark matter as a
+fundamental unseen particle inventory.
+
+\item \textbf{Cosmic voids as bubble-like domains.} \emph{[Interpretive principle]}  
+Large-scale voids are interpreted as bubble-like or domain-like structures of
+the substrate.
+
+\item \textbf{Void interaction as source of pressure organization.} \emph{[Interpretive principle / Conjecture]}  
+Interactions among void-like regions contribute to the large-scale pressure
+landscape.
+
+\item \textbf{Galactic organization from void-medium structure.} \emph{[Interpretive principle / Conjecture]}  
+Galaxy placement and motion are related to the structured medium environment,
+especially void/wall/bubble organization.
+
+\item \textbf{Big Bang as phase transition or ebullici\'on-like event.} \emph{[Interpretive principle / Conjecture]}  
+The Big Bang is interpreted as an extreme transition of the medium rather than
+creation \emph{ex nihilo}.
+
+\item \textbf{Thermodynamics as macroscopic theory of the substrate.} \emph{[Interpretive principle]}  
+Thermodynamics describes saturation, dissipation, relaxation, and phase behavior
+of the medium.
+
+\item \textbf{Energy as organized capacity of the medium.} \emph{[Interpretive principle]}  
+Energy is interpreted through organized pressure, flow, vorticity, deformation,
+and transport in the substrate.
+
+\medskip
+\noindent\textbf{Method and program architecture}
+
+\item \textbf{Phenomenology before extra ontology.} \emph{[Programmatic claim]}  
+The research method prioritizes explaining observed phenomena with the simplest
+substrate picture before adding dimensions or sectors.
+
+\item \textbf{Mechanism before formal decoration.} \emph{[Programmatic claim]}  
+Equations are required to correspond to a physical mechanism of the medium, not
+only to formal closure.
+
+\item \textbf{Unified research-program architecture.} \emph{[Programmatic claim]}  
+The framework is organized as a modular program linking exclusion, screening,
+gravity, waves, compact objects, and cosmological reinterpretation within one
+substrate-based ontology.
+
+\item \textbf{Prior-art distinction between generic medium ideas and VSV-specific architecture.} \emph{[Programmatic claim]}  
+The originality claim is not the generic vacuum-as-medium intuition, but the
+specific VSV combination of pressure-driven interaction, volumetric exclusion,
+finite-core regularization, non-resonant structure, and cross-scale substrate
+continuity.
+
+\item \textbf{Conceptual prior-art note as program skeleton.} \emph{[Programmatic claim]}  
+The prior-art document functions as a compact research skeleton intended to
+organize, expose, and make falsifiable the broader VSV program.
+
+\item \textbf{Cold-language discipline in formal documents.} \emph{[Programmatic claim]}  
+Formal texts should distinguish ontology, ansatz, closure, conjecture, and
+result without rhetorical inflation.
+
+\item \textbf{Falsifiability as program requirement.} \emph{[Programmatic claim]}  
+Substantial claims should be connected to possible failure conditions, empirical
+tests, or rejection criteria.
+
+\item \textbf{Computational realizability as supporting criterion.} \emph{[Programmatic claim]}  
+The framework should be expressible, at least in simplified form, in explicit
+computational or simulation language.
+
+\item \textbf{Cross-domain continuity as success criterion.} \emph{[Programmatic claim]}  
+A successful development of VSV should reduce ontological cost while preserving
+continuity across matter, gravity, waves, compact objects, and cosmology.
+
+\end{enumerate}
+
+\section{Bibliography}
+
+\begin{thebibliography}{99}
+
+\bibitem{BarceloLiberatiVisser2005}
+C.~Barcel\'o, S.~Liberati, and M.~Visser,
+``Analogue gravity,''
+\emph{Living Reviews in Relativity} \textbf{8} (2005), 12.
+
+\bibitem{BarceloBEC2001}
+C.~Barcel\'o, S.~Liberati, and M.~Visser,
+``Analogue gravity from Bose--Einstein condensates,''
+\emph{Classical and Quantum Gravity} \textbf{18} (2001), 1137--1156.
+
+\bibitem{Bush2015}
+J.~W.~M.~Bush,
+``Pilot-wave hydrodynamics,''
+\emph{Annual Review of Fluid Mechanics} \textbf{47} (2015), 269--292.
+
+\bibitem{CouderFort2006}
+Y.~Couder and E.~Fort,
+``Single-particle diffraction and interference at a macroscopic scale,''
+\emph{Physical Review Letters} \textbf{97} (2006), 154101.
+
+\bibitem{Unruh1981}
+W.~G.~Unruh,
+``Experimental black-hole evaporation?''
+\emph{Physical Review Letters} \textbf{46} (1981), 1351--1353.
+
+\bibitem{Volovik1990}
+G.~E.~Volovik,
+``Superfluid $^3$He-B and gravity,''
+\emph{Physica B} \textbf{162} (1990), 222--230.
+
+\bibitem{Volovik2003}
+G.~E.~Volovik,
+\emph{The Universe in a Helium Droplet},
+Oxford University Press, Oxford, 2003.
+
+\bibitem{Volovik2008}
+G.~E.~Volovik,
+``Emergent physics: Fermi point scenario,''
+\emph{Philosophical Transactions of the Royal Society A} \textbf{366} (2008),
+2935--2951.
+
+\bibitem{Volovik2020}
+G.~E.~Volovik,
+``$^3$He universe 2020,''
+arXiv:2008.04682, 2020.
+
+\bibitem{WhiteEtAl2026}
+H.~White, J.~Vera, A.~Sylvester, and L.~Dudzinski,
+``Emergent quantization from a dynamic vacuum,''
+\emph{Physical Review Research} \textbf{8} (2026), 013264.
+
+\bibitem{WeygaertPlaten2011}
+R.~van de Weygaert and E.~Platen,
+``Cosmic voids: structure, dynamics and galaxies,''
+\emph{International Journal of Modern Physics: Conference Series} \textbf{1}
+(2011), 41--66.
+
+\bibitem{Yusofi2019}
+E.~Yusofi et al.,
+``Surface tension of cosmic voids as a possible source for dark energy,''
+arXiv:1907.12418, 2019.
+
+\bibitem{Dirac1951}
+P.~A.~M.~Dirac,
+``Is there an aether?''
+\emph{Nature} \textbf{168} (1951), 906--907.
+
+\bibitem{SinhaSivaramSudarshan1976}
+K.~P.~Sinha, C.~Sivaram, and E.~C.~G.~Sudarshan,
+``Aether as a superfluid state of particle-antiparticle pairs,''
+\emph{Foundations of Physics} \textbf{6} (1976), 65--70.
+
+\bibitem{SinhaEtAl1976Cosmo}
+K.~P.~Sinha, C.~Sivaram, and E.~C.~G.~Sudarshan,
+``The superfluid vacuum state, time-varying cosmological constant, and
+nonsingular cosmological models,''
+\emph{Foundations of Physics} \textbf{6} (1976), 717--726.
+
+\end{thebibliography}
+
+\end{document}

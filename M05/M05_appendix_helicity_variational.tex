@@ -1,0 +1,601 @@
+\appendix
+
+\section{Negative Linear Results and Variational Reconstruction of the Helicity Problem}
+\label{app:m5c}
+
+This appendix records the current technical status of the helicity-selection
+problem after analytical and numerical testing. Its role is threefold:
+\begin{enumerate}[label=\arabic*.]
+    \item to record two negative results excluding common linear selection
+    routes for the candidate helicity amplitude
+    \[
+    \epsilon=\phi^{-2};
+    \]
+    \item to isolate which parts of the present proton-like vortex model remain
+    ansatz-dependent and which parts are already algebraically established;
+    \item to reformulate the helicity-selection problem as a nonlinear
+    resonant variational problem.
+\end{enumerate}
+
+The broader motivation for exploring medium-based descriptions of relativistic
+and quantum phenomena is not without precedent. On the quantum side, Madelung
+showed that the Schrödinger equation admits an exact hydrodynamic
+reformulation~\cite{Madelung1927}. On the relativistic side, analogue-gravity
+models have shown that effective curved-spacetime kinematics may arise in
+flowing media~\cite{Unruh1981,BarceloLiberatiVisser2005}. More broadly,
+emergent-vacuum and superfluid-vacuum programs have investigated whether
+low-energy gravity and matter might arise from a deeper condensed-matter-like
+substrate~\cite{Volovik2001,Volovik2003,Volovik2010}.
+
+The present program differs from those lines of work in both scope and claim. It
+does not assert that the full structure of relativity or quantum theory has
+already been derived from a fluid medium. Rather, it proposes that a proton-like
+state may be modeled as a confined vortex soliton in an incompressible
+structured medium, and that the corresponding helicity-selection problem should
+be treated as a question of nonlinear topological stability.
+
+\subsection{Hydrodynamic interpretation of proton mass}
+
+Within the present framework, proton-like mass is interpreted as the kinetic
+energy stored in a structured velocity field induced by a confined vortex
+soliton. Rather than being treated as an intrinsic scalar property of matter,
+mass is read as the energetic cost of maintaining a stable topological
+circulation in an incompressible medium.
+
+For a vortex ring of radius $R$ and core radius $a$, the classical kinetic
+energy is
+\begin{equation}
+E_{\mathrm{ring}}
+=
+\frac{\rho \Gamma^2 R}{2}
+\left(
+\ln\left(\frac{8R}{a}\right)-C
+\right),
+\end{equation}
+where $\rho$ is the medium density, $\Gamma$ is the circulation, and $C$ is a
+structural constant determined by the internal vorticity
+distribution~\cite{Saffman1992}.
+
+\begin{remark}
+Within the present interpretation, this energy may be read as the macroscopic
+manifestation of the dynamic pressure field induced by the soliton. The
+proton-like mass is therefore associated with the kinetic energy of a confined
+topological flow rather than an intrinsic point-particle attribute.
+\end{remark}
+
+\subsection{Geometric confinement in a close-packed medium}
+
+The background medium is modeled as a close-packed structure with packing
+fraction
+\begin{equation}
+\Pi=\frac{1}{4}.
+\end{equation}
+The proton-like vortex occupies an octahedral void of a face-centered cubic
+(FCC) lattice. The corresponding void radius is
+\begin{equation}
+r_{\mathrm{oct}}=(\sqrt{2}-1)R_{\mathrm{sub}}.
+\end{equation}
+
+Confinement modifies the kinetic energy relative to the unbounded case. This
+effect is quantified by the drag-like ratio
+\begin{equation}
+f_{\mathrm{FCC}}
+=
+\frac{E_{\mathrm{confined}}}{E_{\mathrm{free}}}.
+\end{equation}
+
+\begin{remark}
+The quantity $f_{\mathrm{FCC}}$ is not introduced as an arbitrary fit
+parameter, but as the energetic efficiency of the confined configuration
+relative to the free ring.
+\end{remark}
+
+\subsection{Linear hydrodynamic tests}
+
+A central question is whether the swirl ratio
+\begin{equation}
+\epsilon=\frac{\Omega_t}{\Omega_p}
+\end{equation}
+can be derived from standard linear hydrodynamic mechanisms. Two such routes
+were tested.
+
+\subsubsection{Rayleigh linear perturbation analysis}
+
+A hollow Rankine vortex profile with hollowness fraction
+\begin{equation}
+\kappa=\frac{1}{2}
+\end{equation}
+was analyzed using Chebyshev spectral collocation. The axial velocity profile
+consistent with a hollow core is
+\begin{equation}
+V_z(r)=\frac{r^2-\kappa^2}{r(1-\kappa^2)}.
+\end{equation}
+
+The perturbation problem contains the Doppler-shifted frequency
+\begin{equation}
+\gamma(r)=\omega-kV_z(r)-\frac{m}{r}V_\theta(r).
+\end{equation}
+
+Sweeping numerically over
+\[
+\epsilon\in[0,1.5]
+\]
+reveals persistent critical layers satisfying
+\begin{equation}
+\gamma(r_c)=0
+\end{equation}
+for which
+\begin{equation}
+\Im(\omega)>0
+\end{equation}
+across the explored parameter space.
+
+\begin{proposition}[Negative Rayleigh result]
+Within the bounded hollow-core profile tested here, Rayleigh linear perturbation
+theory does not produce a neutral-stability root at
+\[
+\epsilon=\phi^{-2}
+\]
+or at any other finite value in the explored range.
+\end{proposition}
+
+\begin{remark}
+This excludes the hypothesis that the golden-helicity amplitude is selected by
+the linear Rayleigh sector of the confined vortex problem.
+\end{remark}
+
+\subsubsection{Linear Bragg--Hawthorne (Beltrami) branch}
+
+The axisymmetric Bragg--Hawthorne equation was solved under the linear closure
+\begin{equation}
+F(\Psi)\propto \Psi,
+\end{equation}
+which corresponds to a Beltrami-type branch.
+
+The resulting eigenvalue spectrum for the confined annular domain yields
+\begin{align}
+\lambda_1 &\approx 6.47089,\\
+\lambda_2 &\approx 12.66422,\\
+\lambda_3 &\approx 18.91531.
+\end{align}
+
+\begin{proposition}[Negative Beltrami result]
+The linear Bragg--Hawthorne/Beltrami branch requires a swirl scale far larger
+than the candidate low-energy proton-like state and therefore cannot account
+for a golden-helicity regime near
+\[
+\epsilon=\phi^{-2}.
+\]
+\end{proposition}
+
+\begin{remark}
+The numerical fact that $\lambda_1\approx 6.47$ is a hard exclusion of the
+simplest linear stationary branch as the source of the candidate helicity.
+\end{remark}
+
+\subsection{Consequences of the linear exclusions}
+
+The two negative results imply:
+\begin{enumerate}[label=\arabic*.]
+    \item Rayleigh linear perturbation theory does not select the golden
+    helicity.
+    \item The linear Bragg--Hawthorne/Beltrami branch demands excessive swirl
+    and is incompatible with the target soliton regime.
+\end{enumerate}
+
+Therefore, if a golden-helicity state exists, it must arise from nonlinear
+topological stabilization rather than from linear hydrodynamic modes.
+
+\subsection{Energetic cost of swirl}
+
+Under the uniform-swirl ansatz
+\begin{equation}
+V_\theta=\epsilon\,v_{\mathrm{pol}},
+\end{equation}
+the additional toroidal kinetic energy yields the normalized correction
+\begin{equation}
+\Delta C=\frac{\epsilon^2(1-\kappa^2)}{2}.
+\end{equation}
+For the exclusion value $\kappa=1/2$ this reduces to
+\begin{equation}
+\Delta C=\frac{3\epsilon^2}{8}.
+\end{equation}
+
+\begin{remark}
+This formula is an exact algebraic consequence of the uniform-swirl ansatz and
+the chosen normalization. It does not derive the swirl profile from the relaxed
+Euler or Bragg--Hawthorne equations.
+\end{remark}
+
+\subsection{Resonant variational formulation}
+
+A confined vortex ring possesses two fundamental cycles:
+\begin{itemize}
+    \item a poloidal cycle with frequency $\Omega_p$,
+    \item a toroidal cycle with frequency $\Omega_t$.
+\end{itemize}
+
+Their ratio defines the helicity parameter
+\begin{equation}
+\epsilon=\frac{\Omega_t}{\Omega_p}.
+\end{equation}
+
+Perturbations on the helical torus decompose into modes labeled by integers
+$(m,k)$, with frequencies
+\begin{equation}
+\omega_{mk}=k\Omega_p+m\Omega_t.
+\end{equation}
+Dividing by $\Omega_p$ gives
+\begin{equation}
+\omega_{mk}=\Omega_p(k+m\epsilon).
+\end{equation}
+
+Near resonances, where $k+m\epsilon\approx 0$, the small denominators of
+perturbation theory enhance the response. This motivates the resonance penalty
+\begin{equation}
+R(\epsilon)=
+\sum_{m,k}
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2+\delta_{mk}^2},
+\end{equation}
+where $A_{mk}$ are modal coupling weights and $\delta_{mk}>0$ are finite-width
+regularizers representing non-ideal broadening.
+
+The full variational functional is then
+\begin{equation}
+\mathcal{J}(\epsilon)
+=
+\frac{3}{8}\epsilon^2
++
+\alpha
+\sum_{m,k}
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2+\delta_{mk}^2}.
+\end{equation}
+
+\begin{remark}
+This is the key reconstruction step: the resonance landscape is not imposed by
+hand through arithmetic barriers at $p/q$, but emerges dynamically from modal
+locking on the helical torus.
+\end{remark}
+
+\subsection{Mathematical structure of the resonant functional}
+
+The functional
+\begin{equation}
+\mathcal{J}(\epsilon)
+=
+\frac{3}{8}\epsilon^2
++
+\alpha
+\sum_{m,k}
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2+\delta_{mk}^2}
+\end{equation}
+contains singular structures associated with the small denominators of
+perturbation theory.
+
+\subsubsection{Resonance singularity structure}
+
+We first establish that rational ratios correspond to exact modal locking
+conditions.
+
+\begin{proposition}[Resonant locking of rational ratios]
+Let $\epsilon=p/q$ be rational, with integers $p,q$ and $q\neq 0$. Then there
+exist integers $(m,k)$ such that
+\begin{equation}
+k+m\epsilon=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take
+\[
+m=q,\qquad k=-p.
+\]
+Then
+\[
+k+m\epsilon=-p+q\frac{p}{q}=0.
+\]
+\end{proof}
+
+\begin{corollary}
+Every rational helicity ratio corresponds to an exact resonance of the helical
+mode spectrum.
+\end{corollary}
+
+\begin{remark}
+With vanishing regularization, the resonance penalty diverges at such points.
+With finite $\delta_{mk}$, the resonance is rounded into a sharp but finite
+barrier.
+\end{remark}
+
+\subsubsection{Diophantine stability condition}
+
+Irrational ratios avoid exact resonances, but may still approach them
+arbitrarily closely. To quantify robust irrationality we introduce the standard
+Diophantine condition.
+
+\begin{definition}[Diophantine ratio]
+An irrational number $\epsilon$ is said to satisfy a Diophantine condition if
+there exist constants $C>0$ and $\tau>1$ such that
+\begin{equation}
+|k+m\epsilon|\ge \frac{C}{|m|^\tau}
+\end{equation}
+for all integers $(m,k)$ with $m\neq 0$.
+\end{definition}
+
+\begin{theorem}[Bounded susceptibility under Diophantine control]
+Assume that $\epsilon$ satisfies a Diophantine condition and that the modal
+weights obey
+\begin{equation}
+|A_{mk}|^2\le \frac{A_0}{|m|^\sigma}
+\end{equation}
+for some $A_0>0$ and some $\sigma$ large enough that the induced series
+converges. Then the resonance penalty
+\begin{equation}
+R(\epsilon)=
+\sum_{m,k}
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2+\delta_{mk}^2}
+\end{equation}
+remains finite.
+\end{theorem}
+
+\begin{proof}
+Using the Diophantine estimate,
+\[
+|k+m\epsilon|^2\ge \frac{C^2}{|m|^{2\tau}}.
+\]
+Hence, away from the finite-width regularization scale,
+\[
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2}
+\le
+\frac{A_0}{|m|^\sigma}\cdot \frac{|m|^{2\tau}}{C^2}
+=
+\frac{A_0}{C^2}|m|^{2\tau-\sigma}.
+\]
+The series converges whenever the decay in the modal weights dominates the
+Diophantine growth, i.e. when the resulting exponent yields a summable
+sequence.
+\end{proof}
+
+\begin{remark}
+This theorem does not determine the exact minimizer. It proves a weaker but
+important statement: irrational ratios satisfying Diophantine bounds suppress
+the resonant amplification that afflicts rational locking.
+\end{remark}
+
+\subsubsection{Noble irrational ratios}
+
+Numbers with continued-fraction expansions dominated by ones are especially
+resistant to rational approximation. The extremal case is the golden ratio
+\begin{equation}
+\phi=\frac{1+\sqrt{5}}{2}.
+\end{equation}
+Its inverse powers generate the noble family relevant to the present problem.
+
+In particular,
+\begin{equation}
+\epsilon=\phi^{-2}\approx 0.381966
+\end{equation}
+lies in the interval
+\[
+\frac13<\phi^{-2}<\frac12,
+\]
+that is, between the two lowest-order rational barriers most naturally
+associated with the present helical geometry.
+
+\begin{remark}
+Within the variational framework, noble irrational ratios emerge as
+low-susceptibility candidates. Whether the exact global minimizer is precisely
+$\phi^{-2}$ depends on the physical modal weights $A_{mk}$ and remains open.
+\end{remark}
+
+\subsubsection{Localization of the stable window}
+
+The functional
+\begin{equation}
+\mathcal{J}(\epsilon)
+=
+\frac{3}{8}\epsilon^2
++
+\alpha
+\sum_{m,k}
+\frac{|A_{mk}|^2}{(k+m\epsilon)^2+\delta_{mk}^2}
+\end{equation}
+contains two competing tendencies:
+\begin{enumerate}[label=(\roman*)]
+    \item the energetic term $\frac{3}{8}\epsilon^2$, which favors smaller
+    values of $\epsilon$;
+    \item the resonance term, which becomes large near low-order rational
+    ratios.
+\end{enumerate}
+
+We now isolate the first physically relevant low-susceptibility window.
+
+\begin{proposition}[Exclusion of the low-order rational barriers]
+Assume that the dominant resonant contributions come from the low-order modes
+associated with the fractions
+\[
+\epsilon=\frac13,
+\qquad
+\epsilon=\frac12,
+\]
+and that the corresponding modal coefficients satisfy
+\[
+|A_{3,-1}|^2>0,
+\qquad
+|A_{2,-1}|^2>0.
+\]
+Then the functional $\mathcal{J}(\epsilon)$ cannot attain a strict local
+minimum at either $\epsilon=1/3$ or $\epsilon=1/2$. Moreover, if the resonance
+penalty dominates the quadratic gain near those barriers, any interior minimizer
+must lie in the open interval
+\[
+\frac13<\epsilon<\frac12.
+\]
+\end{proposition}
+
+\begin{proof}
+Near $\epsilon=1/3$, the term with $(m,k)=(3,-1)$ contributes
+\[
+\frac{|A_{3,-1}|^2}{(3\epsilon-1)^2+\delta_{3,-1}^2},
+\]
+which becomes sharply peaked as $\epsilon\to 1/3$. Likewise, near
+$\epsilon=1/2$, the term with $(m,k)=(2,-1)$ contributes
+\[
+\frac{|A_{2,-1}|^2}{(2\epsilon-1)^2+\delta_{2,-1}^2},
+\]
+which becomes sharply peaked as $\epsilon\to 1/2$.
+
+The quadratic term $\frac{3}{8}\epsilon^2$ is smooth and strictly increasing for
+$\epsilon>0$, so by itself it favors smaller $\epsilon$. However, the resonance
+barriers at $1/3$ and $1/2$ raise the functional locally near both endpoints.
+
+Therefore the minimum cannot be attained at either barrier. Once the low-order
+rational endpoints are excluded by the resonance penalty, the first admissible
+interior basin is precisely the interval
+\[
+\frac13<\epsilon<\frac12.
+\]
+\end{proof}
+
+\begin{remark}
+This does not prove that the global minimizer is exactly $\phi^{-2}$. It proves
+the weaker but significant statement that the first dynamically admissible
+low-susceptibility basin is the interval $(1/3,1/2)$, which already contains
+the candidate value $\phi^{-2}$.
+\end{remark}
+
+\subsection{Modal coupling coefficients and the open problem}
+
+The coefficients $A_{mk}$ represent the coupling between the vortex base state
+and the perturbation modes. A general form is
+\begin{equation}
+A_{mk}
+=
+\int
+\Phi_{mk}^*(r)\,
+\mathcal{S}[U_p,U_t](r)\,
+r\,dr,
+\end{equation}
+where
+\begin{itemize}
+    \item $\Phi_{mk}(r)$ are radial eigenfunctions,
+    \item $\mathcal{S}[U_p,U_t]$ is a source operator built from the base-state
+    shear, vorticity, or curvature structure.
+\end{itemize}
+
+\begin{remark}
+Deriving the physical $A_{mk}$ is the central open problem. Once they are known,
+the resonance functional becomes predictive rather than schematic, and the
+exact minimizer can be tested directly.
+\end{remark}
+
+\subsection{Status of the golden-helicity ansatz}
+
+At the present stage,
+\begin{equation}
+\epsilon=\phi^{-2}
+\end{equation}
+is not a derived eigenvalue or theorem of the full nonlinear system.
+
+Its current status is:
+\begin{enumerate}[label=\arabic*.]
+    \item it is \emph{not} selected by the Rayleigh linear sector;
+    \item it is \emph{not} selected by the linear Bragg--Hawthorne/Beltrami
+    branch;
+    \item it remains a physically motivated candidate lying inside the first
+    low-order irrational stability window;
+    \item it becomes a natural candidate minimizer within the resonant
+    variational problem.
+\end{enumerate}
+
+Thus, the golden-helicity claim is currently an ansatz under nonlinear
+variational reconstruction, not a closed derivation.
+
+\subsection{CFD falsification protocol}
+
+This subsection records the computational falsification protocol associated
+with the present framework.
+
+\subsubsection*{Computational domain}
+
+The medium is modeled as a periodic FCC lattice with packing fraction
+\[
+\Pi=\frac14.
+\]
+A minimum spatial resolution of
+\[
+N=64^3
+\]
+is required for a first CFD test.
+
+\subsubsection*{Soliton initialization}
+
+A hollow Rankine vortex ring is initialized with hollowness fraction
+\[
+\kappa=\frac12.
+\]
+The candidate spinning state is tested under the golden-helicity ansatz
+\[
+V_\theta=\phi^{-2}v_{\mathrm{pol}}.
+\]
+
+\subsubsection*{Observable}
+
+The primary observable is the energy ratio
+\begin{equation}
+f_{\mathrm{FCC}}
+=
+\frac{E_{\mathrm{confined}}}{E_{\mathrm{free}}}.
+\end{equation}
+
+\subsubsection*{Working predictions}
+
+For the inert state,
+\[
+f_{\mathrm{FCC}}\approx 0.8287.
+\]
+For the candidate spinning state under the golden-helicity ansatz,
+\[
+f_{\mathrm{FCC}}\approx 0.8175.
+\]
+
+\begin{remark}
+A computational divergence from these targets beyond standard numerical
+uncertainty would falsify the structural-efficiency hypothesis associated with
+the present ansatz.
+\end{remark}
+
+\bibitem{Madelung1927}
+E.~Madelung,
+``Quantentheorie in hydrodynamischer Form,''
+\emph{Zeitschrift für Physik} \textbf{40} (1927), 322--326.
+
+\bibitem{Unruh1981}
+W.~G.~Unruh,
+``Experimental black-hole evaporation?''
+\emph{Physical Review Letters} \textbf{46} (1981), 1351--1353.
+
+\bibitem{BarceloLiberatiVisser2005}
+C.~Barceló, S.~Liberati, and M.~Visser,
+``Analogue Gravity,''
+\emph{Living Reviews in Relativity} \textbf{8} (2005), 12.
+
+\bibitem{Volovik2001}
+G.~E.~Volovik,
+``Superfluid analogies of cosmological phenomena,''
+\emph{Physics Reports} \textbf{351} (2001), 195--348.
+
+\bibitem{Volovik2003}
+G.~E.~Volovik,
+\emph{The Universe in a Helium Droplet},
+Oxford University Press, 2003.
+
+\bibitem{Volovik2010}
+G.~E.~Volovik,
+``The Superfluid Universe,''
+arXiv:1004.0597, 2010.
+
+\bibitem{Saffman1992}
+P.~G.~Saffman,
+\emph{Vortex Dynamics},
+Cambridge University Press, 1992.

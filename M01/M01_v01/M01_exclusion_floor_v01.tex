@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{An Exclusion Floor in Incompressible Media:}\\
+\textbf{A Conditional Variational Closure in $D+1$ Sectors}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.1 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{definition}[proposition]{Definition}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small DOI: \href{https://doi.org/10.5281/zenodo.19010375}{10.5281/zenodo.19010375}
+\end{center}
+
+\begin{abstract}
+We consider a constrained continuum medium in Euclidean space $\mathbb{R}^D$
+with velocity field $\bm{\nu}$ subject to the incompressibility condition
+\[
+\nabla\cdot\bm{\nu}=0.
+\]
+When this constraint is imposed variationally by a scalar Lagrange multiplier
+$P$, the resulting extended constrained formulation contains $D$ kinematic
+components together with one scalar constraint field. The corresponding
+off-shell field count is therefore $D+1$.
+
+We then introduce an explicit mesoscopic closure intended for the saturation
+regime of the constrained medium. The closure is formulated through a quadratic
+load-imbalance functional on a coarse-grained control cell. Its minimizer
+represents a stationary neutral state of the extended $D+1$-sector system, in
+which no sector sustains a privileged share of the total saturation load. This
+yields
+\[
+E_P=\frac{E_{\mathrm{tot}}}{D+1},
+\]
+where $E_P$ is the load carried by the incompressibility sector.
+
+To connect this stationary load partition with a geometric exclusion fraction,
+we further identify the incompressibility-sector load with the pressure-volume
+work required to sustain an excluded core at saturation:
+\[
+E_P=P_{\mathrm{sat}}V_{\mathrm{core}},
+\qquad
+E_{\mathrm{tot}}=P_{\mathrm{sat}}V_{\mathrm{cell}}.
+\]
+Under these constitutive identifications, the excluded-volume fraction is fixed
+algebraically as
+\[
+\Pi=\frac{V_{\mathrm{core}}}{V_{\mathrm{cell}}}=\frac{1}{D+1}.
+\]
+For $D=3$, this yields $\Pi=1/4$.
+
+The exclusion floor is therefore presented as a mesoscopic closure consequence
+of the extended constrained variational structure, rather than as a
+first-principles theorem of unconstrained continuum mechanics alone.
+\end{abstract}
+
+\section{Introduction}
+
+Singular behaviour at short distance is a recurrent difficulty in continuum and
+field descriptions. Point-like idealisations permit arbitrarily strong local
+compression and can thereby produce divergent densities, pressures, or
+self-energies as $r\to 0$. One natural alternative is to work with a medium in
+which incompressibility is imposed exactly.
+
+In the present note, we consider a constrained continuum medium in $\mathbb{R}^D$
+with velocity field $\bm{\nu}$ satisfying
+\[
+\nabla\cdot\bm{\nu}=0.
+\]
+When incompressibility is imposed variationally by a scalar Lagrange multiplier,
+the resulting extended formulation contains $D$ kinematic components together
+with one scalar constraint field. This is a standard structural feature of
+constrained variational descriptions of incompressible flow
+\cite{Batchelor,LandauLifshitz,MorrisonAndreussiPegoraro2020,Brenier1989}.
+
+The central question explored here is whether this off-shell field structure can
+be combined with an explicit mesoscopic closure so as to define a
+dimension-fixed excluded-volume fraction in a saturated incompressible medium.
+We argue that, under such a closure together with a saturation identification of
+constraint-sector work, the excluded fraction is fixed as
+\[
+\Pi=\frac{1}{D+1}.
+\]
+In particular, for $D=3$ one obtains
+\[
+\Pi=\frac14.
+\]
+
+The logical status of the argument is intentionally limited. The off-shell field
+count is established directly from the extended constrained variational
+formulation. By contrast, the stationary neutrality functional introduced below
+is a mesoscopic closure model for the saturated regime, not a consequence of
+the variational equations alone. Once that closure is adopted, however, the
+excluded fraction follows algebraically and without additional fit parameters
+inside the model.
+
+\subsection*{Outline}
+
+Section 2 formulates the minimal extended constrained variational system.
+Section 3 establishes the off-shell $D+1$ field count and distinguishes it from
+on-shell physical degrees of freedom. Section 4 introduces the mesoscopic
+load functional, the stationary neutrality closure, and the volumetric
+saturation identifications. Section 5 lists explicit values. Section 6 situates
+the argument relative to standard incompressible flow, constrained variational
+formulations, and effective-medium ideas. Section 7 separates what is
+established from what is assumed.
+
+\section{The Extended Incompressible Variational System}
+
+\subsection{Setup}
+
+Let $D\geq 1$. Consider a velocity field
+\[
+\bm{\nu}:\mathbb{R}^D\times\mathbb{R}\to\mathbb{R}^D
+\]
+with constant density $\rho>0$ and kinetic energy density
+\[
+\ell_{\mathrm{kin}}=\frac12 \rho |\bm{\nu}|^2.
+\]
+We impose the incompressibility condition
+\[
+\nabla\cdot\bm{\nu}=0.
+\]
+
+To enforce this constraint variationally, introduce a scalar Lagrange multiplier
+\[
+P:\mathbb{R}^D\times\mathbb{R}\to\mathbb{R},
+\]
+and define the minimal extended constrained Lagrangian density
+\[
+\ell_{\mathrm{ext}}=\frac12 \rho |\bm{\nu}|^2 - P(\nabla\cdot\bm{\nu}).
+\]
+Variation with respect to $P$ enforces incompressibility, while variation with
+respect to $\bm{\nu}$ yields the corresponding stationarity condition in which
+$P$ acts as the multiplier associated with the constraint.
+
+\begin{remark}[Scope of the variational ansatz]
+The present Lagrangian is used only to identify the off-shell constrained field
+structure relevant for the closure argument. No claim is made that this minimal
+ansatz exhausts the full dynamical content of incompressible Euler flow in all
+its standard formulations.
+\end{remark}
+
+\subsection{Extended field count}
+
+The extended constrained formulation contains the fields
+\[
+\nu_1,\dots,\nu_D,\quad P.
+\]
+
+\begin{proposition}[Off-shell field count]\label{prop:dplus1}
+The minimal extended incompressible constrained formulation contains exactly
+$D+1$ independent off-shell variational field variables: the $D$ components of
+$\bm{\nu}$ and the scalar multiplier $P$.
+\end{proposition}
+
+\begin{proof}
+The action is varied independently with respect to
+\[
+\delta\nu_1,\dots,\delta\nu_D,\delta P.
+\]
+Hence the extended constrained formulation contains precisely $D+1$ independent
+off-shell variational field variables.
+\end{proof}
+
+\begin{remark}[Off-shell versus on-shell]
+Proposition~\ref{prop:dplus1} is a structural statement about the extended
+variational formulation. After imposing incompressibility and the equations of
+motion, the number of physical propagating degrees of freedom is smaller. For
+example, in $\mathbb{R}^3$, a divergence-free velocity field has two transverse
+on-shell degrees of freedom. The present paper uses the off-shell $D+1$ field
+structure only as the basis for a coarse-grained saturation closure.
+\end{remark}
+
+\section{Mesoscopic Load Closure at Saturation}
+
+\subsection{Why textbook equipartition does not apply directly}
+
+The kinematic terms
+\[
+\frac12 \rho \nu_i^2
+\]
+are quadratic in the velocity components, whereas the constraint term
+\[
+P(\nabla\cdot\bm{\nu})
+\]
+is linear in $P$. For this reason, the classical textbook equipartition theorem
+does not directly assign an equal thermal energy share to the multiplier sector.
+
+\begin{remark}[Interpretation of the incompressibility sector]
+The multiplier sector is not treated here as an autonomous matter field with a
+standard quadratic Hamiltonian. Instead, in the saturation regime it is modeled
+as a load-bearing sector associated with the mechanical work required to enforce
+the excluded core against further volumetric collapse.
+\end{remark}
+
+\subsection{Cell-level bookkeeping}
+
+Let $V_{\mathrm{cell}}$ be a local effective control-cell volume. Let
+$E_{\mathrm{tot}}$ denote the total mechanical load associated with that cell,
+and let $E_P$ denote the portion carried by the incompressibility sector in the
+saturated regime.
+
+We distinguish total loads
+\[
+E_{\mathrm{tot}},\qquad E_P
+\]
+from effective load densities
+\[
+\varepsilon_{\mathrm{tot}}:=\frac{E_{\mathrm{tot}}}{V_{\mathrm{cell}}},
+\qquad
+\varepsilon_P:=\frac{E_P}{V_{\mathrm{cell}}}.
+\]
+
+\begin{remark}[Effective pressure-like load density]
+Rather than identifying pressure directly with an energy density in all
+circumstances, we model the constraint-sector load density by an effective
+pressure-like energy density,
+\[
+\varepsilon_P := P_{\mathrm{eff}},
+\]
+appropriate to the saturated coarse-grained regime.
+\end{remark}
+
+\subsection{Stress-based motivation}
+
+At the continuum level, the Cauchy stress tensor of an incompressible fluid may
+be written schematically as
+\[
+\sigma_{ij}=-P\delta_{ij}+\rho \nu_i \nu_j.
+\]
+This expression separates the isotropic pressure contribution from the
+kinematic transport contribution. At the coarse-grained level, however, as the
+medium approaches structural saturation, these two mechanisms are treated within
+a unified saturation load budget. They remain causally distinct---one inertial,
+the other constraint-enforcing---but both contribute to the total mechanical
+load that must be balanced in the stationary saturated state.
+
+\subsection{Mesoscopic neutrality functional}
+
+To make the stationary closure explicit, we introduce a mesoscopic
+load-imbalance functional on a control cell in the saturated regime.
+
+Let
+\[
+E_{\mathrm{tot}}=\sum_{i=1}^{D}E_i+E_P
+\]
+denote the total mechanical load associated with a coarse-grained control cell,
+where $E_i$ is the load carried by the $i$-th spatial sector and $E_P$
+is the load carried by the incompressibility sector.
+
+Define the mean sector load
+\[
+\bar E := \frac{E_{\mathrm{tot}}}{D+1}.
+\]
+
+We model the stationary saturated state as the minimizer of the quadratic
+mesoscopic imbalance functional
+\[
+\mathcal{J}[E_1,\dots,E_D,E_P]
+=
+\frac12\sum_{i=1}^{D}(E_i-\bar E)^2
++
+\frac12(E_P-\bar E)^2.
+\]
+
+\begin{remark}[Interpretation of \(\mathcal{J}\)]
+The functional \(\mathcal{J}\) is not a thermal free energy and does not invoke
+the textbook equipartition theorem. Rather, it is a coarse-grained stability
+functional that penalizes persistent load imbalance across the extended
+\(D+1\) sectors of the constrained system. In the stationary saturated regime,
+a sector carrying a privileged load share would induce internal redistribution
+and therefore fail to represent a neutral mesoscopic closure.
+\end{remark}
+
+\begin{remark}[Quadratic choice]
+Among smooth positive-definite local penalties of sector-load mismatch, the
+quadratic choice is the minimal analytic closure near the neutral state.
+\end{remark}
+
+\begin{proposition}[Stationary neutrality closure]\label{prop:neutrality}
+Fix \(E_{\mathrm{tot}}>0\). Among all sector loads satisfying
+\[
+\sum_{i=1}^{D}E_i+E_P=E_{\mathrm{tot}},
+\]
+the functional \(\mathcal{J}\) is minimized uniquely by the uniform assignment
+\[
+E_1=\cdots=E_D=E_P=\frac{E_{\mathrm{tot}}}{D+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+\mathcal{J}
+=
+\frac12\sum_{i=1}^{D}(E_i-\bar E)^2
++
+\frac12(E_P-\bar E)^2
+=
+\frac12\sum_{a=1}^{D+1}(E_a-\bar E)^2,
+\]
+where \(E_{D+1}:=E_P\). Since \(\mathcal{J}\) is a sum of squares,
+\[
+\mathcal{J}\geq 0.
+\]
+Moreover, \(\mathcal{J}=0\) holds if and only if
+\[
+E_a=\bar E
+\qquad
+\text{for all } a\in\{1,\dots,D+1\}.
+\]
+Because
+\[
+\bar E=\frac{E_{\mathrm{tot}}}{D+1},
+\]
+the unique minimizer is therefore
+\[
+E_1=\cdots=E_D=E_P=\frac{E_{\mathrm{tot}}}{D+1}.
+\]
+\end{proof}
+
+\begin{remark}[Relation to spatial isotropy]
+Spatial isotropy already motivates
+\[
+E_1=\cdots=E_D.
+\]
+The role of the functional \(\mathcal{J}\) is to extend this neutrality to the
+incompressibility sector by penalizing any persistent mismatch between the
+constraint-sector load and the characteristic load of a spatial sector in the
+stationary saturated state.
+\end{remark}
+
+It follows immediately from Proposition~\ref{prop:neutrality} that
+\[
+E_P=\frac{E_{\mathrm{tot}}}{D+1}.
+\]
+
+\subsection{Volumetric saturation identifications}
+
+Let \(V_{\mathrm{core}}\) denote the portion of the local cell volume that is
+effectively unavailable to further compression at saturation. Define the
+exclusion fraction
+\[
+\Pi:=\frac{V_{\mathrm{core}}}{V_{\mathrm{cell}}}.
+\]
+
+We now connect the stationary neutrality closure with a geometric exclusion
+ratio through the constitutive identifications
+\[
+E_P=P_{\mathrm{sat}}V_{\mathrm{core}},
+\qquad
+E_{\mathrm{tot}}=P_{\mathrm{sat}}V_{\mathrm{cell}},
+\]
+where \(P_{\mathrm{sat}}>0\) is the effective saturation pressure.
+
+\begin{remark}[Status of the saturation identifications]
+These identities are constitutive assumptions of the saturated coarse-grained
+model. They express the idea that the incompressibility-sector load is the
+pressure-volume work required to sustain the excluded core, while the total
+cell load equals the saturation pressure acting over the full control-cell
+volume.
+\end{remark}
+
+\begin{proposition}[Exclusion fraction from mesoscopic neutrality]\label{prop:exclusion}
+Assume the stationary neutrality closure of
+Proposition~\ref{prop:neutrality} together with the volumetric saturation
+identifications
+\[
+E_P=P_{\mathrm{sat}}V_{\mathrm{core}},
+\qquad
+E_{\mathrm{tot}}=P_{\mathrm{sat}}V_{\mathrm{cell}}.
+\]
+Then the excluded-volume fraction satisfies
+\[
+\Pi:=\frac{V_{\mathrm{core}}}{V_{\mathrm{cell}}}=\frac{1}{D+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+From Proposition~\ref{prop:neutrality},
+\[
+E_P=\frac{E_{\mathrm{tot}}}{D+1}.
+\]
+Using the saturation identities,
+\[
+P_{\mathrm{sat}}V_{\mathrm{core}}
+=
+\frac{P_{\mathrm{sat}}V_{\mathrm{cell}}}{D+1}.
+\]
+Since \(P_{\mathrm{sat}}>0\), division by \(P_{\mathrm{sat}}V_{\mathrm{cell}}\)
+gives
+\[
+\frac{V_{\mathrm{core}}}{V_{\mathrm{cell}}}=\frac{1}{D+1}.
+\]
+Hence
+\[
+\Pi=\frac{1}{D+1}.
+\]
+\end{proof}
+
+\begin{corollary}
+In \(\mathbb{R}^3\), one obtains
+\[
+\Pi=\frac14.
+\]
+\end{corollary}
+
+\begin{remark}[Logical status]
+The off-shell \(D+1\) field structure follows directly from the constrained
+variational formulation. By contrast, the functional \(\mathcal{J}\) and the
+saturation identifications are mesoscopic closure ingredients for the
+stationary saturated regime. The result \(\Pi=1/(D+1)\) should therefore be
+read as a minimizer-compatible closure consequence rather than as a theorem of
+unconstrained continuum mechanics alone.
+\end{remark}
+
+\section{Explicit Values}
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$D$ & $\Pi=1/(D+1)$ & $V_{\mathrm{core}}/V_{\mathrm{cell}}$ & Interpretation \\
+\midrule
+1 & $1/2$ & $50\%$   & one-dimensional constrained medium \\
+2 & $1/3$ & $33.3\%$ & two-dimensional constrained medium \\
+3 & $1/4$ & $25\%$   & three-dimensional physical space \\
+4 & $1/5$ & $20\%$   & four-dimensional hypothetical medium \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Relation to Existing Literature}
+
+The present note sits at the intersection of three broad lines of thought.
+
+First, incompressible flow is classically formulated through a velocity field
+subject to a divergence-free constraint, with pressure enforcing this constraint
+at the level of the equations of motion \cite{Batchelor,LandauLifshitz}. In
+that standard setting, the pressure field is not usually interpreted as
+defining an excluded-volume fraction.
+
+Second, constrained variational formulations of incompressible flow and ideal
+fluid motion have a substantial literature. In particular, incompressibility
+can be imposed through Lagrange multipliers in variational descriptions, and
+modern treatments also connect such constrained descriptions with Dirac-type
+methods and geometric formulations of incompressible flow
+\cite{MorrisonAndreussiPegoraro2020,Brenier1989,ArnoldKhesin}. The off-shell
+field count used here belongs to that general framework.
+
+Third, the present note introduces an explicit mesoscopic closure principle for
+the saturated regime. What is nonstandard here is not the use of a multiplier
+itself, but the decision to model the stationary saturated state as the
+minimizer of a load-imbalance functional over the extended \(D+1\) sectors,
+followed by a constitutive identification of the incompressibility-sector load
+with pressure-volume work on an excluded core.
+
+Accordingly, the novelty claimed here is limited and specific: not a new
+derivation of incompressibility, but a conditional argument linking the
+off-shell \(D+1\) constrained field structure to a dimension-fixed exclusion
+fraction through an explicit mesoscopic closure model.
+
+\section{Discussion}
+
+\subsection{What is established directly}
+
+The following structural point is established directly:
+\begin{itemize}
+    \item the minimal extended constrained formulation contains exactly \(D+1\)
+    independent off-shell variational field variables.
+\end{itemize}
+
+\subsection{What follows conditionally}
+
+Given the mesoscopic neutrality functional and the saturation identifications,
+the exclusion floor
+\[
+\Pi=\frac{1}{D+1}
+\]
+then follows algebraically.
+
+\subsection{What is assumed}
+
+The following points are introduced as closure ingredients:
+\begin{itemize}
+    \item the stationary saturated state is modeled as the minimizer of a
+    positive-definite load-imbalance functional across the extended \(D+1\)
+    sectors;
+    \item the incompressibility-sector load is identified with the
+    pressure-volume work required to sustain the excluded core;
+    \item the total mechanical load of the cell is identified with the
+    saturation pressure acting over the full control-cell volume.
+\end{itemize}
+
+\subsection{Interpretation}
+
+Within this framework, incompressibility is treated not merely as a kinematic
+restriction but as a structurally load-bearing sector in the saturated regime.
+The stationary closure enforces mesoscopic neutrality across the extended
+system, and the volumetric saturation identification converts that neutral load
+share into a dimension-fixed excluded-volume fraction.
+
+\subsection{Limitations}
+
+Several limitations are important. First, the neutrality functional is not
+derived from microscopic dynamics, kinetic theory, or ergodic arguments.
+Second, the saturation identifications are constitutive assumptions rather than
+consequences of the variational equations alone. Third, the present note does
+not yet supply an independent numerical or experimental validation showing the
+emergence of \(\Pi=1/(D+1)\) in a concrete saturated medium. The paper should
+therefore be read as a mesoscopic closure proposal rather than as a complete
+first-principles theory of saturated incompressible media.
+
+\section{Conclusion}
+
+We summarize the main points.
+
+\begin{enumerate}[label=\arabic*.]
+    \item The minimal extended constrained incompressible formulation contains
+    exactly \(D+1\) independent off-shell variational field variables: \(D\)
+    kinematic components and one scalar incompressibility sector.
+
+    \item A stationary saturated state may be modeled as the minimizer of a
+    quadratic mesoscopic load-imbalance functional across these \(D+1\)
+    sectors.
+
+    \item The unique minimizer of that functional assigns the same load to each
+    sector, so that the incompressibility sector carries the fraction
+    \[
+    \frac{1}{D+1}
+    \]
+    of the total saturation load.
+
+    \item If the incompressibility-sector load is identified with the
+    pressure-volume work required to maintain an excluded core at saturation,
+    and the total cell load with the saturation pressure acting over the full
+    control-cell volume, then the excluded-volume fraction is fixed as
+    \[
+    \Pi=\frac{1}{D+1}.
+    \]
+
+    \item In \(D=3\), this gives the explicit value
+    \[
+    \Pi=\frac14.
+    \]
+\end{enumerate}
+
+The result is therefore not a theorem of unconstrained continuum mechanics
+alone, but a mesoscopic closure consequence of the extended constrained
+variational structure together with explicit saturation identifications.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArnoldKhesin}
+V.~I.~Arnold and B.~A.~Khesin,
+\emph{Topological Methods in Hydrodynamics},
+Applied Mathematical Sciences, Vol.~125,
+Springer, New York, 1998.
+
+\bibitem{Batchelor}
+G.~K.~Batchelor,
+\emph{An Introduction to Fluid Dynamics},
+Cambridge University Press, Cambridge, 1967.
+
+\bibitem{Brenier1989}
+Y.~Brenier,
+``The least action principle and the related concept of generalized flows for incompressible perfect fluids,''
+\emph{Journal of the American Mathematical Society} \textbf{2} (1989), no.~2, 225--255.
+
+\bibitem{LandauLifshitz}
+L.~D.~Landau and E.~M.~Lifshitz,
+\emph{Fluid Mechanics},
+2nd ed., Course of Theoretical Physics, Vol.~6,
+Pergamon Press, Oxford, 1987.
+
+\bibitem{MorrisonAndreussiPegoraro2020}
+P.~J.~Morrison, T.~Andreussi, and F.~Pegoraro,
+``Lagrangian and Dirac constraints for the ideal incompressible fluid and magnetohydrodynamics,''
+\emph{Journal of Plasma Physics} \textbf{86} (2020), 835860301.
+
+\end{thebibliography}
+
+\end{document}

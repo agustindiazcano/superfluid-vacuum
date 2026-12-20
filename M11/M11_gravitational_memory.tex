@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{A Hydrodynamic Reinterpretation of Gravitational Memory:}\\
+\textbf{Displacement Drift, Residual Vorticity, and BMS-like Symmetry in a Saturated Medium}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.3 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Recent work on asymptotically flat gravity has emphasized gravitational memory
+effects and their relation to Bondi--Metzner--Sachs (BMS) symmetries and soft
+theorems. In the standard geometric description, displacement memory is a
+permanent relative shift of inertial detectors after a burst of gravitational
+radiation, while spin memory is a relative time delay associated with
+radiative angular-momentum flux.
+
+The purpose of the present note is not to deny the standard asymptotic
+description, but to propose a complementary effective reinterpretation within a
+saturated-medium framework. In this setting, the background is modeled as a
+physical incompressible medium supporting both scalar pressure transport and a
+transverse rotational sector. We argue that displacement memory can be read as
+a permanent Lagrangian drift induced by a nonlinear pulse, while spin memory
+can be modeled effectively by a residual vortical wake whose integrated
+circulation produces a Sagnac-like phase delay.
+
+We also discuss a formal correspondence between BMS-like infinite-dimensional
+structures and fluid relabeling symmetries, drawing on known results relating
+near-horizon BMS algebras to compressible Euler symmetry realizations. The
+result is deliberately modest: this paper does not prove that gravitational
+memory \emph{is} fluid memory in a strict theorem-to-theorem sense. Rather, it
+shows that a saturated-medium interpretation provides a mechanically
+transparent effective picture for displacement drift, rotational memory, and
+BMS-like symmetry structures, while remaining compatible with the known
+mathematical framework of asymptotic gravity.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+In General Relativity (GR), a passing gravitational wave deforms a ring of
+freely falling test masses. It was initially tempting to think that, after the
+wave train has passed, the system would return exactly to its initial
+configuration. However, the gravitational-memory effect shows that this is not
+generally the case. In the linear and nonlinear analyses of gravitational-wave
+bursts, the final relative displacement can differ permanently from the
+initial one \cite{ZeldovichPolnarev1974,Thorne1992,Favata2010}.
+
+More recently, spin memory was identified as a complementary asymptotic effect
+associated with radiative angular-momentum flux, producing a relative delay for
+counter-propagating beams \cite{PasterskiStromingerZhiboedov2016}. These
+memory observables have become closely linked to BMS symmetries and soft
+graviton theorems in the modern asymptotic formulation of gravity.
+
+The present note proposes an effective hydrodynamic reinterpretation of these
+structures within a saturated-medium framework. The main claims are limited:
+
+\begin{enumerate}[label=\arabic*.]
+    \item displacement memory can be modeled effectively as a nonlinear
+    Lagrangian drift induced by a finite pulse in the medium;
+    \item spin memory can be modeled effectively by a residual vortical wake
+    whose circulation produces a relative phase or time delay;
+    \item BMS-like infinite-dimensional symmetry structures admit a natural
+    comparison with fluid relabeling symmetries, in line with known formal
+    results \cite{Penna2017}.
+\end{enumerate}
+
+This is not presented as a replacement theorem for the standard Bondi or null
+infinity formalism. The goal is to provide a mechanical picture that may
+clarify why memory-like observables are not surprising in a medium-based
+interpretation of the vacuum.
+
+\section{Displacement Memory as Nonlinear Lagrangian Drift}
+\label{sec:displacement}
+
+\subsection{Standard memory and an effective medium reading}
+
+In the standard asymptotic picture, displacement memory is a permanent change
+in detector separation after the passage of radiation. At null infinity, this
+is encoded in the time-integrated waveform strain and sourced by energy flux
+through the system \cite{Thorne1992,Favata2010}.
+
+In a medium interpretation, a transient finite-energy pulse may leave behind a
+nonzero material displacement of fluid parcels even after the oscillatory part
+of the signal has passed. This is familiar from nonlinear wave transport,
+Stokes drift, and related streaming phenomena \cite{BremerBreivik2018}.
+
+\subsection{Lagrangian displacement}
+
+Let \(\mathbf{X}(t)\) denote the trajectory of a material parcel in the medium.
+Its motion is governed by
+\begin{equation}
+    \frac{d\mathbf{X}}{dt} = \mathbf{v}(\mathbf{X}(t),t),
+\end{equation}
+where \(\mathbf{v}\) is the Eulerian velocity field. The net material
+displacement is
+\begin{equation}
+    \Delta \mathbf{X}
+    :=
+    \lim_{t\to +\infty}\mathbf{X}(t)
+    -
+    \lim_{t\to -\infty}\mathbf{X}(t)
+    =
+    \int_{-\infty}^{+\infty}\mathbf{v}(\mathbf{X}(t),t)\,dt.
+    \label{eq:lagrangian_displacement}
+\end{equation}
+
+\begin{remark}
+Equation \eqref{eq:lagrangian_displacement} is a kinematic identity for the
+Lagrangian parcel trajectory. Its relevance to memory depends on whether the
+pulse induces a nonvanishing mean drift after the oscillatory component is
+removed.
+\end{remark}
+
+\subsection{Weakly nonlinear expansion}
+
+To isolate the drift, consider a weakly nonlinear expansion
+\begin{equation}
+    \mathbf{v}
+    =
+    \varepsilon \mathbf{v}_1
+    +
+    \varepsilon^2 \mathbf{v}_2
+    +
+    O(\varepsilon^3),
+\end{equation}
+with \(\varepsilon\ll 1\). In a typical pulse problem, the leading oscillatory
+component averages to zero:
+\begin{equation}
+    \left\langle \mathbf{v}_1 \right\rangle = 0,
+\end{equation}
+whereas the second-order mean flow need not vanish:
+\begin{equation}
+    \left\langle \mathbf{v}_2 \right\rangle \neq 0.
+\end{equation}
+The net drift then takes the form
+\begin{equation}
+    \Delta \mathbf{X}
+    \sim
+    \varepsilon^2
+    \int_{-\infty}^{+\infty}
+    \left\langle \mathbf{v}_2 \right\rangle dt,
+    \label{eq:drift_second_order}
+\end{equation}
+up to higher-order corrections.
+
+\begin{proposition}[Effective displacement-memory correspondence]
+Under a weakly nonlinear pulse expansion with nonvanishing second-order mean
+drift, the medium exhibits a permanent Lagrangian displacement
+\(\Delta\mathbf{X}\neq 0\). This provides an effective hydrodynamic analogue of
+displacement memory.
+\end{proposition}
+
+\begin{remark}
+The proposition states a correspondence at the level of effective transport,
+not an exact theorem identifying Bondi memory with classical Stokes drift in
+all regimes.
+\end{remark}
+
+\section{Spin Memory as Residual Vortical Wake}
+\label{sec:spin}
+
+\subsection{Standard spin memory}
+
+In the standard asymptotic framework, spin memory is a relative delay between
+counter-propagating beams induced by radiative angular-momentum flux
+\cite{PasterskiStromingerZhiboedov2016}. The observable is not a pointwise
+rotation field but an integrated memory effect associated with the magnetic
+parity sector.
+
+\subsection{Effective vortical interpretation}
+
+In a medium-based picture, a localized pulse carrying angular momentum may
+leave behind a residual rotational wake. The natural local variable is the
+vorticity
+\begin{equation}
+    \boldsymbol{\omega}
+    :=
+    \nabla\times \mathbf{v}.
+\end{equation}
+For an incompressible fluid with effective kinematic viscosity \(\nu_m\), the
+vorticity equation reads
+\begin{equation}
+    \frac{\partial \boldsymbol{\omega}}{\partial t}
+    +
+    (\mathbf{v}\cdot\nabla)\boldsymbol{\omega}
+    =
+    (\boldsymbol{\omega}\cdot\nabla)\mathbf{v}
+    +
+    \nu_m \nabla^2 \boldsymbol{\omega},
+    \qquad
+    \nabla\cdot\mathbf{v}=0.
+    \label{eq:vorticity_eq}
+\end{equation}
+
+A residual vortical component may be defined by
+\begin{equation}
+    \Delta \boldsymbol{\omega}_{\mathrm{res}}
+    :=
+    \boldsymbol{\omega}(+\infty)-\boldsymbol{\omega}(-\infty)
+    =
+    \int_{-\infty}^{+\infty}
+    \frac{\partial \boldsymbol{\omega}}{\partial t}\,dt.
+    \label{eq:omega_res}
+\end{equation}
+
+\begin{hypothesis}[Hydrodynamic spin-memory correspondence]
+A spin-memory-like observable in the saturated medium is controlled not by the
+pointwise value of \(\boldsymbol{\omega}\) alone, but by an integrated residual
+circulation. For a loop \(\mathcal C\) bounding a surface \(\Sigma\), define
+\begin{equation}
+    \Delta \tau_{\mathrm{spin}}
+    \propto
+    \oint_{\mathcal C}\mathbf{v}_{\mathrm{res}}\cdot d\mathbf{l}
+    =
+    \int_{\Sigma}\Delta \boldsymbol{\omega}_{\mathrm{res}}\cdot d\mathbf{S}.
+    \label{eq:spin_observable}
+\end{equation}
+\end{hypothesis}
+
+\begin{remark}
+Equation \eqref{eq:spin_observable} is intended as an effective Sagnac-like
+observable associated with a residual vortical wake. The exact matching to the
+asymptotic spin-memory formula of \cite{PasterskiStromingerZhiboedov2016} is
+not derived here and remains open.
+\end{remark}
+
+\begin{proposition}[Residual-vorticity interpretation]
+If a localized radiative pulse leaves a nonzero integrated residual circulation
+as in \eqref{eq:spin_observable}, then the medium exhibits a rotational memory
+effect that naturally parallels spin memory in asymptotic gravity.
+\end{proposition}
+
+\section{BMS-like Structure and Fluid Relabeling Symmetry}
+\label{sec:bms}
+
+BMS symmetry is the asymptotic symmetry structure of asymptotically flat
+gravity. In the near-horizon setting, Penna showed that the same group
+\(\mathrm{Diff}(S^2)\ltimes C^\infty(S^2)\) appears in fluid dynamics as a
+symmetry realization of the compressible Euler equations and that the membrane
+fluid charges reproduce the near-horizon BMS algebra \cite{Penna2017}.
+
+This motivates, but does not by itself prove, a broader comparison between
+asymptotic gravitational symmetry and fluid relabeling symmetry.
+
+\begin{definition}[Fluid relabeling symmetry]
+In a continuum description, the Lagrangian labels assigned to fluid parcels are
+unphysical. If the action depends only on Eulerian observables such as
+velocity, density, and pressure, then relabelings of parcel labels define an
+infinite-dimensional symmetry of the fluid description.
+\end{definition}
+
+\begin{remark}
+The present paper does not claim a strict theorem that BMS supertranslations at
+null infinity are identical in all respects to fluid relabeling symmetries.
+Rather, it adopts the more cautious statement that the same kind of
+infinite-dimensional group structure can arise naturally in fluid
+realizations, and that this provides a plausible medium-based interpretation of
+BMS-like memory bookkeeping.
+\end{remark}
+
+\begin{proposition}[BMS-like symmetry in a medium interpretation]
+Within a saturated-medium picture whose dynamical observables are Eulerian
+fields, infinite-dimensional relabeling symmetry provides a natural classical
+candidate for the origin of BMS-like bookkeeping structures associated with
+memory observables.
+\end{proposition}
+
+\section{Interpretive Scope}
+\label{sec:scope}
+
+The present note proposes a hydrodynamic reinterpretation, not a replacement of
+the standard asymptotic formalism. Its claims should therefore be read with the
+following scope conditions:
+
+\begin{enumerate}[label=\arabic*.]
+    \item displacement memory is interpreted as an effective nonlinear drift of
+    the medium, not proven identical to GR memory in a theorem-to-theorem
+    sense;
+
+    \item spin memory is interpreted as an effective residual circulation or
+    vortical wake, not proven identical to the standard asymptotic observable
+    in all detail;
+
+    \item the BMS--fluid comparison is used at the level of formal group
+    structure and dynamical analogy, not as a fully general identification of
+    null-infinity symmetry with Euler symmetry.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper proposed an effective hydrodynamic reinterpretation of gravitational
+memory within a saturated-medium framework.
+
+\begin{enumerate}[label=\arabic*.]
+    \item Displacement memory can be modeled as a permanent Lagrangian drift
+    induced by a nonlinear finite pulse, with the net shift controlled by the
+    time integral of the parcel velocity along its trajectory.
+
+    \item Spin memory can be modeled effectively as a residual vortical wake,
+    with the corresponding observable associated with integrated residual
+    circulation rather than a pointwise angular variable.
+
+    \item BMS-like infinite-dimensional structures admit a natural comparison
+    with fluid relabeling symmetries, consistent with known results on
+    fluid realizations of near-horizon BMS algebras.
+\end{enumerate}
+
+The resulting picture is mechanically intuitive: a transient pulse in a medium
+may leave behind a residual displacement, a residual rotational wake, and a
+nontrivial infinite-dimensional symmetry bookkeeping structure. Whether this
+medium-based reinterpretation can be sharpened into a more exact bridge with
+the full asymptotic formalism remains a question for future work.
+
+\begin{thebibliography}{99}
+
+\bibitem{ZeldovichPolnarev1974}
+Y.~B.~Zel'dovich and A.~G.~Polnarev,
+``Radiation of gravitational waves by a cluster of superdense stars,''
+\emph{Soviet Astronomy} \textbf{18} (1974), 17--23.
+
+\bibitem{Christodoulou1991}
+D.~Christodoulou,
+``Nonlinear nature of gravitation and gravitational-wave experiments,''
+\emph{Physical Review Letters} \textbf{67} (1991), 1486--1489.
+
+\bibitem{Thorne1992}
+K.~S.~Thorne,
+``Gravitational-wave bursts with memory: The Christodoulou effect,''
+\emph{Physical Review D} \textbf{45} (1992), 520--524.
+
+\bibitem{Favata2010}
+M.~Favata,
+``The gravitational-wave memory effect,''
+\emph{Classical and Quantum Gravity} \textbf{27} (2010), 084036.
+
+\bibitem{PasterskiStromingerZhiboedov2016}
+S.~Pasterski, A.~Strominger, and A.~Zhiboedov,
+``New gravitational memories,''
+\emph{Journal of High Energy Physics} \textbf{12} (2016), 053.
+
+\bibitem{Penna2017}
+R.~F.~Penna,
+``Near-horizon BMS symmetries as fluid symmetries,''
+\emph{Journal of High Energy Physics} \textbf{10} (2017), 049.
+
+\bibitem{BremerBreivik2018}
+T.~S.~van den Bremer and \O.~Breivik,
+``Stokes drift,''
+\emph{Philosophical Transactions of the Royal Society A}
+\textbf{376} (2018), 20170104.
+
+\bibitem{DiazCanoM9}
+Agustin Diaz-Cano,
+\emph{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium:
+A Conditional Recovery of the Vacuum Maxwell Equations},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

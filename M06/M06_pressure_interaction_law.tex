@@ -1,0 +1,719 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{A Pressure-Driven Interaction Law in a Regularized Incompressible Medium:}\\
+\textbf{Contact-Limit Consistency and a Constitutive Unification of Two Regimes}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.4 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We develop a constitutive interaction block within a regularized
+incompressible-medium framework. The present note focuses on a corrected
+pressure-driven interaction law and on the consistency relation connecting its
+macroscopic and contact-limit regimes.
+
+We distinguish between the dimensionless structural incompressibility ratio
+\[
+\widehat{\Pi}=\frac{1}{4}
+\]
+and the corresponding physical saturation scale
+\[
+\Pi=\Pi_0\,\widehat{\Pi},
+\qquad [\Pi]=[\text{length}^2].
+\]
+
+The unified interaction law is written as
+\begin{equation}
+\mathbf{F}_{UG}
+=
+-\nabla P_m\,V_d\,\chi(r),
+\qquad
+\chi(r):=\frac{\Pi}{r^2+\Pi},
+\label{eq:UG}
+\end{equation}
+where \(P_m\) is the effective medium pressure, \(V_d\) is the displaced medium
+volume, and \(\chi(r)\) is a dimensionless radial coupling kernel. The law is
+obtained from the Euler equation of the companion incompressible Lagrangian via
+a generalized Archimedes mechanism, supplemented by a constitutive closure for
+the effective coupling volume.
+
+In the contact regime, a geometric boundary-layer closure
+\(V_d=S\,\Pi^{1/2}\) and the integrated radial Euler balance inside a rigid
+rotating saturated core yield the Bernoulli-type pressure scale
+\[
+\Delta P_{\mathrm{loc}}=\frac{1}{2}\rho_m\omega^2\Pi.
+\]
+The transition from the macroscopic to the microscopic law is then established
+through a pressure-continuity boundary condition at \(r=\Pi^{1/2}\), which
+identifies the external and internal pressure increments across the core and
+gives the microscopic compression law
+\begin{equation}
+F_{\mathrm{micro}}
+=
+-S\!\left(\frac{1}{2}\rho_m\omega^2\Pi\right).
+\label{eq:Fmicro}
+\end{equation}
+
+In the saturated recurrent closure, a dimensionless spin phase rate
+\(\omega_{\mathrm{spin}}\) (rad/cycle) is related to the physical angular
+frequency by
+\[
+\omega_{\mathrm{phys}}=\frac{\omega_{\mathrm{spin}}}{T_{\mathrm{ref}}},
+\]
+with \(T_{\mathrm{ref}}\) the toroidal recurrence period. Combining this with
+the pressure-continuity condition yields
+\[
+T_{\mathrm{ref}}^2
+=
+\frac{\rho_m\,\omega_{\mathrm{spin}}^2\,\Pi^{1/2}}{2\,|\nabla P_m|},
+\]
+so that \(T_{\mathrm{ref}}\) is determined by the medium state rather than
+introduced freely. Under these conditions, the saturated microscopic law and
+the contact limit of the unified law coincide exactly
+(Proposition~\ref{prop:unification}).
+
+The two regimes are therefore not introduced as separate ontological forces, but
+as two constitutive descriptions of the same pressure-driven substrate,
+connected by an exact algebraic identity at contact.
+\end{abstract}
+
+\section{Notation and dimensional convention}
+
+We use the following notation throughout:
+\begin{align*}
+P_m          &: \text{pressure field of the effective medium},\\
+\nabla P_m   &: \text{pressure gradient},\\
+V_d          &: \text{displaced medium volume},\\
+V_{\mathrm{eff}}(r) &: \text{effective coupling volume at distance }r,\\
+r            &: \text{radial distance},\\
+\widehat{\Pi}&: \text{dimensionless incompressibility ratio},\\
+\Pi          &: \text{physical saturation scale, }[\Pi]=[\text{length}^2],\\
+S            &: \text{effective local contact surface},\\
+\rho_m       &: \text{medium density},\\
+\omega       &: \text{local spin or vorticity scale, }[\omega]=[\mathrm{s}^{-1}],\\
+\omega_{\mathrm{spin}} &: \text{dimensionless spin phase rate (rad/cycle)},\\
+T_{\mathrm{ref}} &: \text{toroidal recurrence period, }[T_{\mathrm{ref}}]=[\mathrm{s}],\\
+\omega_{\mathrm{phys}} &:= \omega_{\mathrm{spin}}/T_{\mathrm{ref}},\quad[\omega_{\mathrm{phys}}]=[\mathrm{s}^{-1}],\\
+\chi(r)      &:= \Pi/(r^2+\Pi),\quad\text{dimensionless radial kernel},\\
+\nu          &: \text{effective viscosity},\\
+\Psi_{\mathrm{vac}} &: \text{vacuum pressure scale}.
+\end{align*}
+
+\begin{remark}[Dimensional convention]
+Since \( [\Pi]=[\text{length}^2] \) and \( [r^2]=[\text{length}^2] \), the
+kernel \(\chi(r)=\Pi/(r^2+\Pi)\) is dimensionless. The separation between the
+dimensionless structural ratio \(\widehat{\Pi}=1/4\) and its physical
+counterpart \(\Pi=\Pi_0\widehat{\Pi}\) is maintained throughout; \(\Pi_0\) is a
+model-dependent squared-length scale fixed by external calibration.
+\end{remark}
+
+\begin{remark}[Frequency convention]
+Here \(\omega_{\mathrm{spin}}\) denotes a dimensionless phase rate (radians
+per toroidal recurrence cycle) supplied by a companion vortex-kinematics
+closure~\cite{DiazCano2026d}. It is not a physical angular frequency in
+\( [\mathrm{s}^{-1}] \). The physical angular frequency associated with a
+specific vortex is
+\[
+\omega_{\mathrm{phys}}=\frac{\omega_{\mathrm{spin}}}{T_{\mathrm{ref}}},
+\]
+where \(T_{\mathrm{ref}}\) is the physical toroidal recurrence period of that
+vortex. This distinction is maintained throughout; in particular,
+\(\omega_{\mathrm{spin}}\) is never inserted directly into expressions requiring
+\( [\mathrm{s}^{-1}] \).
+\end{remark}
+
+\section{Position within the broader program}
+
+This note forms part of a broader program on regularized incompressible-medium
+models. Its scope is narrower than that of a full theory of gravitation or
+matter. The present contribution addresses only a corrected interaction block:
+a pressure-driven force law, its contact-limit reduction, and the exact
+consistency relation between the two regimes.
+
+The proposal belongs broadly to the family of analogue, emergent, and
+superfluid-vacuum approaches in which relativistic or gravitational behavior may
+arise effectively from an underlying medium
+\cite{BarceloLiberatiVisser2005,Volovik1990,Volovik2008,Zloshchastiev2023}.
+The specific claim advanced here is more limited: the interaction law is
+formulated as a pressure-driven, finite-compression, displaced-volume response
+regularized by an incompressibility floor.
+
+\section{Derivation of the unified interaction law from the companion Lagrangian}
+\label{sec:derivation}
+
+\subsection{The incompressible Lagrangian of the companion paper}
+
+The companion paper~\cite{DiazCano2026b} introduces the effective Lagrangian
+\[
+\mathcal{L}_{\mathrm{ext}}
+=
+\frac{1}{2}\rho_m|\vec{\nu}|^2 - P(\nabla\cdot\vec{\nu}),
+\]
+where \(\vec{\nu}\) is the medium velocity field and \(P\) is the pressure
+acting as a Lagrange multiplier for the incompressibility constraint. The
+Euler--Lagrange equations are
+\[
+\frac{\delta\mathcal{L}}{\delta P}=0
+\;\Rightarrow\;
+\nabla\cdot\vec{\nu}=0,
+\qquad
+\frac{\delta\mathcal{L}}{\delta\vec{\nu}}=0
+\;\Rightarrow\;
+\rho_m\,\partial_t\vec{\nu}=-\nabla P_m.
+\]
+
+\subsection{Generalized Archimedes force}
+
+In the stationary regime, the net force on a localized structure of displaced
+volume \(V_d\) embedded in the medium is obtained by integrating the pressure
+gradient over the occupied volume:
+\[
+\mathbf{F}_{\mathrm{arch}}
+=
+\int_{V_d}(-\nabla P_m)\,dV.
+\]
+
+Under the following slowly varying field assumption,
+
+\begin{hypothesis}[Slowly varying field]\label{hyp:slowfield}
+The pressure gradient \(\nabla P_m\) varies slowly over \(V_d\), in the sense
+that \( |\nabla^2 P_m|\cdot\Pi^{1/2}\ll|\nabla P_m| \), so that
+\(\nabla P_m\) may be treated as approximately uniform over the structure.
+\end{hypothesis}
+
+\noindent the integral reduces to
+\[
+\mathbf{F}_{\mathrm{arch}}\approx -\nabla P_m\,V_d.
+\]
+This is the generalized Archimedes force: a body in a fluid with a pressure
+gradient experiences a net force equal, to leading order, to minus the
+gradient times the displaced volume.
+
+\subsection{Effective coupling volume and radial kernel}
+
+The excluded-volume regularization of the companion incompressibility
+closure~\cite{DiazCano2026a,DiazCano2026b} implies that the coupling between a
+localized structure and the medium is attenuated at finite distance. We
+therefore introduce the constitutive closure
+
+\begin{definition}[Effective coupling volume]
+\[
+V_{\mathrm{eff}}(r):=V_d\,\chi(r)
+=
+V_d\,\frac{\Pi}{r^2+\Pi}.
+\]
+\end{definition}
+
+\begin{remark}[Limits of \(V_{\mathrm{eff}}\)]
+At contact (\(r=0\)), \(V_{\mathrm{eff}}(0)=V_d\), corresponding to full
+coupling. At large distances (\(r\gg\Pi^{1/2}\)),
+\[
+V_{\mathrm{eff}}(r)\approx V_d\,\frac{\Pi}{r^2},
+\]
+corresponding to inverse-square attenuation of the effective coupling.
+\end{remark}
+
+\begin{remark}[Status of the coupling volume]
+The identification of \(\chi(r)\) as an effective coupling fraction is a
+constitutive closure. It is not derived here from a scattering expansion or
+from a field-theory propagator. Its role is to encode finite-distance
+attenuation in a way consistent with the volumetric exclusion principle
+of~\cite{DiazCano2026a} and the regularized screening framework
+of~\cite{DiazCano2026c}.
+\end{remark}
+
+\subsection{Emergence of the unified law}
+
+Replacing \(V_d\) by \(V_{\mathrm{eff}}(r)\) in the Archimedes force under the
+following rigid-structure hypothesis:
+
+\begin{hypothesis}[Rigid structure]\label{hyp:rigid}
+The displaced volume \(V_d\) does not deform in response to the medium
+pressure; deformation corrections are of higher order in \(\Pi/r^2\).
+\end{hypothesis}
+
+\begin{proposition}[Emergence of \(\mathbf{F}_{UG}\)]
+\label{prop:FUG}
+Under Hypotheses~\ref{hyp:slowfield}--\ref{hyp:rigid}, the interaction force on a
+displaced volume \(V_d\) embedded in the incompressible medium described by
+\(\mathcal{L}_{\mathrm{ext}}\) is
+\[
+\mathbf{F}_{UG}
+=
+-\nabla P_m\,V_d\,\chi(r),
+\qquad
+\chi(r)=\frac{\Pi}{r^2+\Pi}.
+\]
+\end{proposition}
+
+\begin{remark}[Relation to the variational principle]
+Proposition~\ref{prop:FUG} is not a derivation of \(\mathbf{F}_{UG}\) from the
+variational principle of \(\mathcal{L}_{\mathrm{ext}}\) alone. Rather, it shows
+that \(\mathbf{F}_{UG}\) emerges from the Euler equation of
+\(\mathcal{L}_{\mathrm{ext}}\) via a generalized Archimedes mechanism,
+supplemented by the constitutive closure \(V_{\mathrm{eff}}\).
+A fully variational treatment incorporating explicit structure degrees of
+freedom remains open.
+\end{remark}
+
+\section{Macroscopic regime}
+
+In the macroscopic regime, the scalar radial form of \(\mathbf{F}_{UG}\) is
+\[
+F_g(r)
+\sim
+V_d\,\chi(r)\left|\frac{dP_m}{dr}\right|
+=
+V_d\,\frac{\Pi}{r^2+\Pi}\left|\frac{dP_m}{dr}\right|.
+\]
+
+The two limiting behaviors are:
+\[
+r^2\gg\Pi
+\;\Rightarrow\;
+\chi(r)\approx\frac{\Pi}{r^2},
+\]
+corresponding to inverse-square attenuation, and
+\[
+r\to 0
+\;\Rightarrow\;
+\chi(r)\to 1,
+\]
+corresponding to finite, non-divergent contact coupling.
+
+\begin{remark}[Effective universality]
+If both the driving force and the effective inertial response scale
+proportionally with displaced volume, then composition-independent free fall
+may emerge effectively. A full derivation of equivalence-principle universality
+is not supplied here and remains open.
+\end{remark}
+
+\section{Contact-limit reduction and the pressure-continuity boundary condition}
+\label{sec:contact}
+
+\subsection{Contact-layer geometric closure}
+
+In the contact limit \(r\to 0\), the unified law reduces to
+\[
+\mathbf{F}_{UG}^{(0)}=-\nabla P_m\,V_d.
+\]
+Introducing the geometric closure
+\[
+V_d=S\,\Pi^{1/2},
+\]
+interpreted as a boundary layer of thickness \(\Pi^{1/2}\) over an effective
+contact surface \(S\), one obtains
+\begin{equation}
+\mathbf{F}_{UG}^{(0)}
+=
+-\nabla P_m\,S\,\Pi^{1/2}.
+\label{eq:Fcontact}
+\end{equation}
+
+\begin{remark}[Status of the geometric closure]
+The relation \(V_d=S\,\Pi^{1/2}\) is a constitutive geometric closure for the
+contact regime. It is not claimed as a universal result of continuum mechanics.
+\end{remark}
+
+\subsection{Radial Euler balance inside the saturated core}
+
+For an inviscid rotating core with rigid-body velocity profile
+\(v(r)=\omega r\), \(0\le r\le\Pi^{1/2}\), the radial Euler equation
+\[
+\frac{dP}{dr}
+=
+\rho_m\frac{v^2}{r}
+=
+\rho_m\omega^2 r
+\]
+integrates to
+\begin{equation}
+\Delta P_{\mathrm{loc}}
+:=
+P_{\mathrm{int}}(\Pi^{1/2})-P_{\mathrm{int}}(0)
+=
+\int_0^{\Pi^{1/2}}\rho_m\omega^2 r\,dr
+=
+\frac{1}{2}\rho_m\omega^2\Pi.
+\label{eq:DeltaP}
+\end{equation}
+
+\subsection{Pressure-continuity boundary condition}
+
+To connect \eqref{eq:Fcontact} and \eqref{eq:DeltaP}, we invoke pressure
+continuity at the core boundary \(r=\Pi^{1/2}\).
+
+\begin{hypothesis}[Pressure continuity at the core boundary]\label{hyp:pcont}
+At the core boundary \(r=\Pi^{1/2}\), the external and internal pressures are
+continuous:
+\[
+P_{\mathrm{ext}}(\Pi^{1/2})=P_{\mathrm{int}}(\Pi^{1/2}).
+\]
+Furthermore, the core is in stationary equilibrium at its center, so
+\[
+P_{\mathrm{ext}}(0)=P_{\mathrm{int}}(0).
+\]
+Under Hypothesis~\ref{hyp:slowfield}, the external pressure varies linearly over
+the core radius:
+\[
+P_{\mathrm{ext}}(\Pi^{1/2})-P_{\mathrm{ext}}(0)
+\approx
+|\nabla P_m|\,\Pi^{1/2}.
+\]
+\end{hypothesis}
+
+\begin{proposition}[Pressure-continuity coupling condition]
+\label{prop:coupling}
+Under Hypothesis~\ref{hyp:pcont}, equating the external and internal pressure
+increments across the core gives
+\begin{equation}
+|\nabla P_m|\,\Pi^{1/2}
+=
+\Delta P_{\mathrm{loc}}
+=
+\frac{1}{2}\rho_m\omega^2\Pi.
+\label{eq:coupling}
+\end{equation}
+Consequently, the vorticity scale \(\omega\) is determined by the medium state:
+\begin{equation}
+\omega^2
+=
+\frac{2|\nabla P_m|}{\rho_m\,\Pi^{1/2}}.
+\label{eq:omegadet}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Subtract the two boundary conditions at \(r=0\) and \(r=\Pi^{1/2}\):
+\[
+P_{\mathrm{ext}}(\Pi^{1/2})-P_{\mathrm{ext}}(0)
+=
+P_{\mathrm{int}}(\Pi^{1/2})-P_{\mathrm{int}}(0).
+\]
+The left-hand side equals \( |\nabla P_m|\,\Pi^{1/2} \) by
+Hypothesis~\ref{hyp:pcont}; the right-hand side equals
+\(\Delta P_{\mathrm{loc}}\) by \eqref{eq:DeltaP}. Equating the two expressions
+gives \eqref{eq:coupling}, and solving for \(\omega^2\) gives
+\eqref{eq:omegadet}.
+\end{proof}
+
+\subsection{Recovery of the microscopic compression law}
+
+Substituting
+\[
+\Delta P_{\mathrm{loc}}=|\nabla P_m|\,\Pi^{1/2}
+\]
+from Proposition~\ref{prop:coupling} into the contact force \eqref{eq:Fcontact}
+gives
+\[
+F_{\mathrm{micro}}
+=
+-S\,\Delta P_{\mathrm{loc}}
+=
+-S\!\left(\frac{1}{2}\rho_m\omega^2\Pi\right),
+\]
+which recovers \eqref{eq:Fmicro}. The substitution is therefore not by analogy,
+but by the pressure-continuity boundary condition.
+
+\section{Spin scale and recurrence period}
+\label{sec:spinfix}
+
+\subsection{Dimensionless spin phase rate}
+
+Let \(\omega_{\mathrm{spin}}>0\) denote a dimensionless recurrence phase rate
+(radians per toroidal cycle), independent of the macroscopic force coupling.
+This is a dimensionless quantity and not a physical angular frequency.
+
+\subsection{Physical recurrence period}
+
+The physical angular frequency of a specific vortex is
+\[
+\omega_{\mathrm{phys}}=\frac{\omega_{\mathrm{spin}}}{T_{\mathrm{ref}}},
+\]
+where \(T_{\mathrm{ref}}\) is the physical duration of one toroidal recurrence
+cycle.
+
+\begin{proposition}[Determination of \(T_{\mathrm{ref}}\)]
+\label{prop:Tref}
+Under the pressure-continuity coupling condition \eqref{eq:coupling} with
+\(\omega=\omega_{\mathrm{phys}}=\omega_{\mathrm{spin}}/T_{\mathrm{ref}}\),
+\begin{equation}
+T_{\mathrm{ref}}^2
+=
+\frac{\rho_m\,\omega_{\mathrm{spin}}^2\,\Pi^{1/2}}{2|\nabla P_m|}.
+\label{eq:Tref}
+\end{equation}
+Hence \(T_{\mathrm{ref}}\) is determined by the medium state
+\((\rho_m,|\nabla P_m|,\Pi)\) together with the geometric quantity
+\(\omega_{\mathrm{spin}}\).
+\end{proposition}
+
+\begin{proof}
+Substitute \(\omega=\omega_{\mathrm{spin}}/T_{\mathrm{ref}}\) into
+\eqref{eq:omegadet}:
+\[
+\frac{\omega_{\mathrm{spin}}^2}{T_{\mathrm{ref}}^2}
+=
+\frac{2|\nabla P_m|}{\rho_m\,\Pi^{1/2}}.
+\]
+Solving for \(T_{\mathrm{ref}}^2\) gives \eqref{eq:Tref}.
+\end{proof}
+
+\subsection{Saturated microscopic law}
+
+With \(\omega=\omega_{\mathrm{phys}}=\omega_{\mathrm{spin}}/T_{\mathrm{ref}}\)
+and \(T_{\mathrm{ref}}\) given by \eqref{eq:Tref}, the microscopic force becomes
+\begin{equation}
+F_{\mathrm{micro}}^{(\mathrm{sat})}
+=
+-S\!\left(
+\frac{1}{2}\rho_m\frac{\omega_{\mathrm{spin}}^2}{T_{\mathrm{ref}}^2}\Pi
+\right).
+\label{eq:Fmicrosat}
+\end{equation}
+
+\section{Unification proposition}
+\label{sec:unification}
+
+\begin{proposition}[Exact unification at contact]
+\label{prop:unification}
+Under the pressure-continuity boundary condition
+(Hypothesis~\ref{hyp:pcont}) and the recurrence-period normalization
+(Proposition~\ref{prop:Tref}), the saturated microscopic law and the contact
+limit of the unified law coincide identically:
+\begin{equation}
+F_{\mathrm{micro}}^{(\mathrm{sat})}
+=
+F_{UG}^{(0)}
+=
+-S\,|\nabla P_m|\,\Pi^{1/2}.
+\label{eq:unification}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Starting from \eqref{eq:Fmicrosat}, substitute \(T_{\mathrm{ref}}^2\) from
+\eqref{eq:Tref}:
+\[
+F_{\mathrm{micro}}^{(\mathrm{sat})}
+=
+-S\cdot
+\frac{1}{2}\rho_m\,\Pi\cdot\frac{\omega_{\mathrm{spin}}^2}{T_{\mathrm{ref}}^2}
+=
+-S\cdot
+\frac{1}{2}\rho_m\,\Pi\cdot
+\frac{2|\nabla P_m|}{\rho_m\,\Pi^{1/2}}
+=
+-S\,|\nabla P_m|\,\Pi^{1/2}.
+\]
+The right-hand side is identically \(F_{UG}^{(0)}\) from \eqref{eq:Fcontact}.
+\end{proof}
+
+\begin{remark}[Significance of the identity]
+Proposition~\ref{prop:unification} shows that the macroscopic and microscopic
+regimes are not merely assigned the same physical interpretation; they are
+mathematically identical at contact under the stated closures. The identity
+holds independently of the specific numerical value of \(\omega_{\mathrm{spin}}\).
+\end{remark}
+
+\section{Interpretive scope}
+
+Taken together, the relations above support the following restricted mechanical
+reading of the model:
+\begin{itemize}
+  \item the interaction law is pressure-driven,
+  \item localized structures couple through displaced volume,
+  \item the incompressibility floor regularizes the contact regime,
+  \item the macroscopic and microscopic formulas are two constitutive regimes
+        of the same substrate description.
+\end{itemize}
+
+The quantities \(\nu\) and \(\Psi_{\mathrm{vac}}\) do not enter explicitly into
+the static interaction block developed here. Their role belongs to broader
+dynamical extensions of the framework: \(\nu\) would control dissipative
+transport and relaxation, while \(\Psi_{\mathrm{vac}}\) denotes a background
+vacuum-pressure scale relative to which local gradients and saturation states
+may be measured.
+
+\section{Consistency with companion papers}
+
+The present corrected interaction block is intended to remain consistent with the
+companion papers as follows:
+\begin{itemize}
+  \item \textbf{M1}~\cite{DiazCano2026a}: the dimensionless structural ratio
+        \(\widehat{\Pi}=1/4\) is geometrically admissible in \(\mathbb{R}^3\);
+
+  \item \textbf{M2}~\cite{DiazCano2026b}: the structural closure
+        \(\widehat{\Pi}=1/(D+1)\) is the source of the three-dimensional value
+        \(\widehat{\Pi}=1/4\); the Lagrangian \(\mathcal{L}_{\mathrm{ext}}\) is
+        the starting point for the Archimedes derivation of
+        Section~\ref{sec:derivation};
+
+  \item \textbf{M3}~\cite{DiazCano2026c}: the regularized radial attenuation
+        enters here through the constitutive kernel
+        \(\chi(r)=\Pi/(r^2+\Pi)\), which should be distinguished from the
+        screened propagator itself;
+
+  \item \textbf{M4}~\cite{DiazCano2026d}: provides a separate vortex-kinematics
+        ansatz for the dimensionless recurrence phase rate
+        \(\omega_{\mathrm{spin}}\), which cancels out of the contact-limit
+        identity \eqref{eq:unification};
+
+  \item \textbf{M5}~\cite{DiazCano2026e}: the dynamical branch of the program
+        uses the same volumetric exclusion scale \(\widehat{\Pi}=1/4\).
+\end{itemize}
+
+\section{Limitations}
+
+The present text does not claim:
+\begin{itemize}
+  \item a complete first-principles derivation of the equivalence principle,
+  \item a tensorial derivation of the Einstein field equations,
+  \item a derivation of Maxwell's equations from the medium equations,
+  \item a complete particle-mass derivation from microscopic topology,
+  \item a UV-complete theory of quantum gravity,
+  \item or a fully variational derivation of \(\mathbf{F}_{UG}\) from
+        \(\mathcal{L}_{\mathrm{ext}}\) without constitutive closures.
+\end{itemize}
+
+Its scope is narrower: to formulate a dimensionally consistent pressure-driven
+interaction law, to show how it emerges from the companion Lagrangian via a
+generalized Archimedes mechanism, to derive the contact-limit reduction through
+a pressure-continuity boundary condition, and to establish the exact
+unification identity \eqref{eq:unification}.
+
+\section{Conclusion}
+
+\begin{enumerate}[label=\arabic*.]
+  \item The structural ratio \(\widehat{\Pi}=1/4\) is dimensionless, whereas the
+        physical saturation scale is \(\Pi=\Pi_0\widehat{\Pi}\) with
+        \([\Pi]=[\text{length}^2]\).
+
+  \item The interaction law
+        \[
+        \mathbf{F}_{UG}
+        =
+        -\nabla P_m\,V_d\,\chi(r)
+        \]
+        emerges from the generalized Archimedes principle applied to the
+        incompressible medium of \(\mathcal{L}_{\mathrm{ext}}\), supplemented
+        by the constitutive closure for \(V_{\mathrm{eff}}(r)\)
+        (Proposition~\ref{prop:FUG}).
+
+  \item In the contact regime, the geometric closure \(V_d=S\,\Pi^{1/2}\) and
+        the Bernoulli-type pressure scale
+        \(\Delta P_{\mathrm{loc}}=\tfrac{1}{2}\rho_m\omega^2\Pi\) are connected
+        by the pressure-continuity boundary condition at \(r=\Pi^{1/2}\)
+        (Proposition~\ref{prop:coupling}), which determines \(\omega\) in terms
+        of \(|\nabla P_m|\), \(\rho_m\), and \(\Pi\).
+
+  \item Any dimensionless spin phase rate \(\omega_{\mathrm{spin}}\) enters
+        only through the physical frequency
+        \(\omega_{\mathrm{phys}}=\omega_{\mathrm{spin}}/T_{\mathrm{ref}}\),
+        with \(T_{\mathrm{ref}}\) determined by \eqref{eq:Tref}
+        (Proposition~\ref{prop:Tref}).
+
+  \item Under these conditions, the saturated microscopic law and the contact
+        limit of the unified law coincide identically:
+        \[
+        F_{\mathrm{micro}}^{(\mathrm{sat})}
+        =
+        F_{UG}^{(0)}
+        =
+        -S\,|\nabla P_m|\,\Pi^{1/2}.
+        \]
+        The unification is an algebraic consistency identity under the stated
+        closures (Proposition~\ref{prop:unification}).
+
+  \item The macroscopic and contact-limit laws are therefore two constitutive
+        regimes of the same pressure-driven substrate description.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{DiazCano2026a}
+Agustin Diaz-Cano,
+\emph{A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$:
+On the Admissibility of $\Pi=1/4$ under the Kepler Void Fraction},
+preprint, 2026.
+
+\bibitem{DiazCano2026b}
+Agustin Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media:
+A Conditional Variational Closure in $D+1$ Sectors},
+preprint, 2026.
+
+\bibitem{DiazCano2026c}
+Agustin Diaz-Cano,
+\emph{Dimensional Screening in an Effective Incompressible Medium:
+A Conditional Identification of the Yukawa Length $\lambda=\ell_0\sqrt{D+1}$},
+preprint, 2026.
+
+\bibitem{DiazCano2026d}
+Agustin Diaz-Cano,
+\emph{A Diophantine Non-Resonance Ansatz for Vortex Rings:
+A Conditional Golden Phase Partition on $T^2$},
+preprint, 2026.
+
+\bibitem{DiazCano2026e}
+Agustin Diaz-Cano,
+\emph{An Exploratory Hollow-Core Spectral Problem for Vortex Stability:
+A Hydrodynamic Program for Swirl Selection and Probe-Dependent Effective Radii},
+preprint, 2026.
+
+\bibitem{BarceloLiberatiVisser2005}
+C.~Barcel\'o, S.~Liberati, and M.~Visser,
+``Analogue Gravity,''
+\emph{Living Reviews in Relativity} \textbf{8} (2005), 12.
+
+\bibitem{Volovik1990}
+G.~E.~Volovik,
+``Superfluid $^3$He-B and gravity,''
+\emph{Physica B} \textbf{162} (1990), 222--230.
+
+\bibitem{Volovik2008}
+G.~E.~Volovik,
+``Emergent physics: Fermi point scenario,''
+\emph{Philosophical Transactions of the Royal Society A} \textbf{366} (2008), 2935--2951.
+
+\bibitem{Zloshchastiev2023}
+K.~G.~Zloshchastiev,
+``Derivation of emergent spacetime metric, gravitational potential and
+speed of light in superfluid vacuum theory,''
+\emph{Universe} \textbf{9} (2023), 234.
+
+\end{thebibliography}
+
+\end{document}

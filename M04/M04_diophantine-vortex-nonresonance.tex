@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{A Diophantine Non-Resonance Ansatz for Recurrent Vortex-Ring Phase Flows on $T^2$:}\\
+\textbf{A Conditional Extremal Phase Partition}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.1 --- March 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small DOI: \href{https://doi.org/10.5281/zenodo.19022324}{10.5281/zenodo.19022324}
+\end{center}
+
+\begin{abstract}
+We consider a particle-like vortex ring in a three-dimensional incompressible
+continuous medium and ask how a localized recurrent excitation might be modeled
+so as to reduce low-order self-commensurability. The claim of the paper is
+intentionally limited. We do not derive vortex stability from first-principles
+Euler or Navier--Stokes analysis, nor do we prove a KAM theorem for an actual
+vortex-ring Hamiltonian. Instead, we formulate an effective non-resonance
+ansatz in which recurrent phase flows with stronger resistance to low-order
+rational approximation are treated as preferred arithmetic candidates under the
+adopted modeling assumptions.
+
+At the level of effective phase kinematics, we model a recurrent vortex-ring
+excitation on the torus $T^2$, with two angular sectors corresponding to
+toroidal transport and core rotation. Writing $\Phi_T$ for the toroidal phase
+advance and $\Phi_C$ for the core-rotation phase advance, we define the winding
+number
+\[
+\nu=\frac{\Phi_T}{\Phi_C}.
+\]
+To sharpen the non-resonance heuristic, we introduce a Diophantine
+non-resonance selection ansatz: among admissible recurrent phase partitions,
+those with stronger resistance to low-order rational approximation are regarded
+as preferred non-resonant candidates. Using Hurwitz's theorem, continued
+fractions, and the extremal role of the Diophantine class represented by
+\[
+\phi=\frac{1+\sqrt5}{2},
+\]
+we identify that class as the distinguished arithmetic candidate under this
+ansatz.
+
+Coupled with the cycle normalization
+\[
+\Phi_T+\Phi_C=2\pi,
+\]
+and choosing the representative value $\nu=\phi$, we obtain the conditional
+extremal phase partition
+\[
+\Phi_T=\frac{2\pi}{\phi},
+\qquad
+\Phi_C=\frac{2\pi}{\phi^2}.
+\]
+Under the normalization convention that the intrinsic core variable is the
+core-rotation phase advance per toroidal cycle, the associated dimensionless
+core phase increment is
+\[
+\omega_{\mathrm{core}}=\frac{2\pi}{\phi^2}.
+\]
+
+The arithmetic input is rigorous, but the bridge from Diophantine extremality
+to actual vortex-ring dynamics remains an effective-medium ansatz rather than a
+theorem of vortex dynamics.
+\end{abstract}
+
+\section{Introduction}
+
+In hydrodynamic and topological analog models, particle-like entities may be
+represented as extended localized excitations of a medium, such as vortex
+filaments or vortex rings \cite{Saffman,ShariffLeonard1992}. In that setting,
+it is natural to ask whether an intrinsic internal rotation scale can emerge
+from geometric or dynamical constraints rather than being imposed independently.
+
+The present paper studies this question for an effective vortex-ring model in
+an incompressible continuous medium. The guiding idea is modest: a persistent
+localized vortex excitation may be expected to avoid strong self-resonant
+recurrence. A recurrent internal pattern circulating on a closed core curve
+repeatedly re-encounters its own phase history. If that recurrence is governed
+by a simple rational partition of the full cycle, one may expect stronger
+commensurability effects and greater susceptibility to phase locking. The
+internal dynamics of vortex rings and related vortex structures are well known
+to be nontrivial \cite{Saffman,ShariffLeonard1992,
+BlancoRodriguezLeDizes2015,TsaiWidnall1976}.
+
+The present note does not claim that a physical medium dynamically converges to
+a specific irrational winding number. Instead, it formulates a conditional
+selection ansatz: if reduced low-order commensurability is modeled as favoring
+recurrent phase partitions with maximal resistance to low-order rational
+approximation, then the Diophantine class represented by $\phi$ becomes a
+natural arithmetic candidate.
+
+\subsection{Why consider \texorpdfstring{$\phi$}{phi} at all?}
+
+The use of
+\[
+\phi=\frac{1+\sqrt5}{2}
+\]
+It is motivated by the arithmetic side of non-resonance.
+
+First, the class represented by $\phi$ is the canonical extremal example in
+Diophantine approximation: it is the standard badly approximable irrational
+associated with the sharp Hurwitz constant and with the continued-fraction
+expansion having all partial quotients equal to one
+\cite{Hurwitz1891,HardyWright,CusickFlahive}. In KAM-type settings and in the
+study of invariant circles, Diophantine rotation numbers are the standard class
+used to quantify resistance to low-order resonances \cite{deLaLlaveKAM}.
+
+Second, recurrent leapfrogging vortex models provide a relevant comparison
+problem in inviscid vortex dynamics. In such models, a sharp critical value
+\[
+\alpha=\phi^{-2}
+\]
+appears at the transition between stable and unstable recurrence
+\cite{TophojAref2013,BehringGoodman2019,GoodmanBehring2023}. These results do
+not prove the present vortex-ring ansatz. They do, however, show that the class
+represented by $\phi$ is not an arbitrary arithmetic import into recurrent
+vortex modeling.
+
+The logic of the paper is therefore separated into two layers.
+
+\begin{enumerate}[label=\arabic*.]
+    \item A \emph{physical-effective layer}: recurrent vortex-ring phase flows
+    are modeled on $T^2$, and a Diophantine non-resonance ansatz is proposed
+    as a selection hypothesis.
+
+    \item A \emph{mathematical-arithmetic layer}: under that ansatz, the
+    extremal Diophantine class represented by $\phi$ is the distinguished
+    arithmetic candidate by standard results in Diophantine approximation.
+\end{enumerate}
+
+Once the winding number is represented by $\phi$ and the cycle normalization
+\[
+\Phi_T+\Phi_C=2\pi
+\]
+is imposed, the phase partition follows algebraically:
+\[
+\Phi_T=\frac{2\pi}{\phi},
+\qquad
+\Phi_C=\frac{2\pi}{\phi^2}.
+\]
+Under the normalization convention adopted below, this yields the dimensionless
+core phase increment
+\[
+\omega_{\mathrm{core}}=\frac{2\pi}{\phi^2}.
+\]
+
+\subsection*{Outline}
+
+Section 2 formulates the effective phase-flow picture on $T^2$. Section 3
+introduces the Diophantine non-resonance selection ansatz. Section 4 recalls
+the necessary arithmetic background from Hurwitz theory and continued fractions.
+Section 5 derives the conditional extremal phase partition. Section 6 identifies
+the dimensionless core phase increment. Section 7 relates the result to the
+companion medium framework. Section 8 discusses scope and limitations.
+
+\section{Effective Vortex-Ring Kinematics on \texorpdfstring{$T^2$}{T\textasciicircum 2}}
+
+\subsection{Phase flow on the torus}
+
+At the level of effective phase kinematics, a recurrent vortex ring may be
+modeled on a 2-torus $T^2$, with two angular directions corresponding to
+toroidal transport and core rotation. We therefore describe one recurrence
+cycle by two phase advances:
+\begin{itemize}
+    \item $\Phi_T$: the longitudinal (toroidal) phase advance,
+    \item $\Phi_C$: the transverse (poloidal/core-rotation) phase advance.
+\end{itemize}
+
+\begin{definition}[Winding number]
+The winding number (or rotation number) of the recurrent excitation is
+\[
+\nu=\frac{\Phi_T}{\Phi_C}.
+\]
+\end{definition}
+
+This kinematic model is not derived from a full vortex-filament Hamiltonian. Its
+role is narrower: it provides an effective phase-space description in which the
+question of resonant versus non-resonant recurrence can be stated explicitly.
+
+\subsection{Rational recurrence and commensurability}
+
+If the winding number is rational, $\nu=p/q$ with $p,q\in\mathbb{Z}^+$, then the
+phase trajectory closes exactly after finitely many returns. Such exact
+commensurability is the simplest setting for resonant recurrence. In nonlinear
+media, one may expect rational or near-rational winding numbers to be more
+susceptible to repeated coherent reinforcement and phase locking than strongly
+Diophantine ones.
+
+\begin{remark}[Status of the resonance argument]
+The present paper does not prove a vortex-ring stability theorem under Euler or
+Navier--Stokes evolution. The resonance argument is heuristic and
+effective-medium in character. Its role is to motivate a Diophantine selection
+framework for non-resonant recurrent phase partitions.
+\end{remark}
+
+\section{A Diophantine Non-Resonance Selection Ansatz}
+
+Requiring only that $\nu\notin\mathbb{Q}$ is too weak for physical selection.
+Over finite but long times, irrationals that are unusually well approximated by
+small-denominator rationals can still behave as effectively resonant.
+
+\begin{hypothesis}[Diophantine Non-Resonance Selection Ansatz]
+\label{hyp:selection}
+In a nonlinear saturated medium, recurrent phase flows subject to self-induced
+structural perturbations may be modeled as favoring winding numbers with
+stronger resistance to low-order rational approximation. Within this
+effective-medium ansatz, the preferred non-resonant candidates are those whose
+Diophantine lower bounds against rational approximation are extremal.
+\end{hypothesis}
+
+\begin{remark}[Why this ansatz is not purely ad hoc]
+The ansatz is not proved here from vortex dynamics. However, it is consistent
+with two established strands of literature: first, the standard role of
+Diophantine rotation numbers in the persistence of quasi-periodic structures in
+KAM-type settings \cite{deLaLlaveKAM}; second, the appearance of the critical
+value $\phi^{-2}$ in the stability threshold of recurrent leapfrogging vortex
+models \cite{TophojAref2013,BehringGoodman2019,GoodmanBehring2023}. These facts
+do not imply that a vortex ring must select $\phi$, but they make the present
+non-resonance ansatz physically non-arbitrary.
+\end{remark}
+
+\begin{remark}[What the mathematics below does and does not prove]
+The number-theoretic results below do not prove
+Hypothesis~\ref{hyp:selection}. They only characterize which winding numbers are
+arithmetically distinguished if such a physical selection ansatz is adopted.
+\end{remark}
+
+\section{Hurwitz Theory and the Extremal Role of the Diophantine Class Represented by \texorpdfstring{$\phi$}{phi}}
+
+\subsection{Hurwitz's theorem}
+
+We quantify the resistance of $\nu$ to rational approximation through
+inequalities of the form
+\[
+\left|\nu-\frac{p}{q}\right|.
+\]
+A number is badly approximable if such errors cannot be made too small relative
+to $1/q^2$.
+
+\begin{theorem}[Hurwitz's theorem]
+\label{thm:hurwitz}
+For every irrational number $\nu$, there exist infinitely many rational numbers
+$p/q$ in lowest terms such that
+\begin{equation}
+\left|\nu-\frac{p}{q}\right|<\frac{1}{\sqrt5\,q^2}.
+\label{eq:hurwitz}
+\end{equation}
+The constant $\sqrt5$ is optimal as a universal constant.
+\end{theorem}
+
+\begin{remark}[Extremality of the class represented by \texorpdfstring{$\phi$}{phi}]
+Hurwitz's theorem alone does not say that only one real number is extremal. The
+sharp constant $\sqrt5$ is associated with the first extremal class in the
+Lagrange/Markov spectrum, represented by $\phi$ and its
+$GL(2,\mathbb Z)$-equivalent forms \cite{HardyWright,Hurwitz1891,
+CusickFlahive}. Thus, the correct statement is not that $\phi$ is the only
+extremal number in a literal sense, but that the Diophantine class represented
+by $\phi$ is the distinguished first extremal class.
+\end{remark}
+
+\subsection{Continued fractions and badly approximable numbers}
+
+Let
+\[
+\nu=[a_0;a_1,a_2,a_3,\dots]
+\]
+be the simple continued-fraction expansion of $\nu$. The convergents
+$p_k/q_k$ govern the quality of rational approximation. Bounded partial
+quotients correspond to badly approximable numbers, while large partial
+quotients allow unusually close rational approximations.
+
+The representative value
+\[
+\phi=[1;1,1,1,\dots]
+\]
+is the canonical case with all partial quotients equal to one. It satisfies
+\[
+\phi=1+\frac{1}{\phi},
+\qquad
+\phi^2-\phi-1=0,
+\]
+hence
+\[
+\phi=\frac{1+\sqrt5}{2}.
+\]
+
+\begin{theorem}[Extremal Diophantine class represented by \texorpdfstring{$\phi$}{phi}]
+\label{thm:phi}
+The value
+\[
+\phi=\frac{1+\sqrt5}{2}
+\]
+is the standard representative of the first extremal badly approximable class
+for which the Hurwitz constant $\sqrt5$ is sharp. Equivalently, numbers
+$GL(2,\mathbb Z)$-equivalent to $\phi$ realize the first distinguished extremal
+class in the Lagrange spectrum \cite{HardyWright,CusickFlahive}.
+\end{theorem}
+
+\begin{corollary}[Conditional arithmetic selection]
+Under Hypothesis~\ref{hyp:selection}, the Diophantine class represented by
+$\phi$ becomes the distinguished candidate for non-resonant winding on $T^2$.
+\end{corollary}
+
+\section{Conditional Extremal Phase Partition}
+
+We now combine the arithmetic selection principle with the geometric definition
+of the fundamental vortex cycle.
+
+\begin{definition}[Fundamental cycle normalization]
+\label{def:cycle}
+The fundamental localized excitation is normalized by the relation
+\[
+\Phi_T+\Phi_C=2\pi.
+\]
+\end{definition}
+
+\begin{proposition}[Conditional extremal phase partition]
+\label{prop:partition}
+Let a recurrent vortex excitation satisfy the normalization of
+Definition~\ref{def:cycle}. If its winding number belongs to the extremal
+Diophantine class represented by the choice
+\[
+\nu=\frac{\Phi_T}{\Phi_C}=\phi,
+\]
+then the phase partition is uniquely determined as
+\[
+\Phi_T=\frac{2\pi}{\phi},
+\qquad
+\Phi_C=\frac{2\pi}{\phi^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+From $\nu=\phi$ one has $\Phi_T=\phi\,\Phi_C$. Substituting into
+\[
+\Phi_T+\Phi_C=2\pi
+\]
+gives
+\[
+\phi\,\Phi_C+\Phi_C=2\pi
+\quad\Longrightarrow\quad
+(\phi+1)\Phi_C=2\pi.
+\]
+Using the identity $\phi+1=\phi^2$, we obtain
+\[
+\Phi_C=\frac{2\pi}{\phi^2},
+\qquad
+\Phi_T=\phi\,\Phi_C=\frac{2\pi}{\phi}.
+\]
+\end{proof}
+
+\begin{remark}[Logical status]
+What is proved here is conditional. The algebraic partition follows once three
+ingredients are fixed:
+\begin{enumerate}[label=(\roman*)]
+    \item the effective phase-flow description on $T^2$,
+    \item the Diophantine non-resonance selection ansatz,
+    \item the representative choice $\nu=\phi$ within the extremal class.
+\end{enumerate}
+The arithmetic input is rigorous; the physical selection ansatz remains a model
+hypothesis.
+\end{remark}
+
+\section{Conditional Identification of a Dimensionless Core Phase Increment}
+
+\subsection{Normalization convention}
+
+In the effective vortex-ring picture, the intrinsic local variable is identified
+with the rotation of the vortex core, not with the gross translation of the ring
+as a whole. The minor phase segment $\Phi_C$ therefore provides the natural
+candidate for that internal cycle variable.
+
+\begin{definition}[Dimensionless core phase increment]
+\label{def:core}
+The \emph{dimensionless core phase increment} is defined as the phase advance
+of the core-rotation sector per fundamental toroidal recurrence cycle. Under
+this normalization,
+\[
+\omega_{\mathrm{core}}:=\Phi_C.
+\]
+Equivalently, for each complete toroidal revolution, the core completes
+\[
+\frac{\Phi_C}{2\pi}
+\]
+of a full local rotation.
+\end{definition}
+
+\begin{corollary}[Conditional core phase increment]
+Under the hypotheses of Proposition~\ref{prop:partition} and the normalization
+of Definition~\ref{def:core},
+\[
+\omega_{\mathrm{core}}=\frac{2\pi}{\phi^2}.
+\]
+\end{corollary}
+
+\begin{remark}[Interpretive status]
+The quantity $\omega_{\mathrm{core}}$ defined here is dimensionless. It is a
+phase advance per toroidal cycle, not a physical frequency in Hz or
+$\mathrm{s}^{-1}$. A conversion to a dimensional frequency would require a
+separate dynamical timescale, which is not introduced in the present note.
+\end{remark}
+
+\section{Relation to the Companion Medium Framework}
+
+The present paper is compatible with the broader companion program, in which
+three effective-medium parameters arise from three independent closures:
+\[
+\Pi=\frac{1}{D+1},
+\qquad
+\lambda=\ell_0\sqrt{D+1},
+\qquad
+\omega_{\mathrm{core}}=\frac{2\pi}{\phi^2}.
+\]
+These correspond respectively to:
+\begin{itemize}
+    \item a volumetric saturation closure,
+    \item a Helmholtz screening closure,
+    \item a Diophantine non-resonance closure.
+\end{itemize}
+No unified derivation of all three is claimed here.
+
+\begin{remark}[Independence of the three parameters]
+The present paper does not depend on the detailed proofs of the companion
+papers. It assumes only the general physical setting of a continuous
+incompressible medium admitting localized recurrent vortex excitations
+\cite{DiazCano2026a,DiazCano2026b}. The parameter
+$\omega_{\mathrm{core}}=2\pi/\phi^2$ is introduced here through an independent
+non-resonance ansatz and is not algebraically derived from $\Pi$ or $\lambda$.
+\end{remark}
+
+\section{Discussion}
+
+\subsection{What is established}
+
+The arithmetic statements in Sections 4 and 5 are rigorous:
+Hurwitz's theorem, the extremal role of the Diophantine class represented by
+$\phi$, and the phase partition that follows once the winding number is
+represented by $\phi$ and the cycle normalization is imposed.
+
+\subsection{What remains conditional}
+
+The physical content remains conditional at one critical point:
+Hypothesis~\ref{hyp:selection}. The paper does not derive from a specific fluid
+Hamiltonian that the medium dynamically selects the extremal Diophantine class.
+It shows only that, if such a Diophantine non-resonance ansatz is adopted, the
+phase partition associated with the representative value $\phi$ follows as a
+distinguished arithmetic choice.
+
+\subsection{What is not claimed}
+
+\begin{itemize}
+    \item No rigorous vortex-ring KAM theorem is proved.
+    \item No Euler or Navier--Stokes stability theorem is proved.
+    \item No global attractor theorem for the medium is proved.
+    \item The result is not an unconditional dynamical theorem of vortex rings.
+\end{itemize}
+
+\subsection{Why the ansatz is still non-arbitrary}
+
+Although the present paper does not prove physical selection of $\phi$, the
+ansatz is not introduced in a vacuum. It is anchored, first, in the standard
+Diophantine/KAM viewpoint that extremal badly approximable winding numbers are
+the most robust against low-order resonance; and second, in recurrent leapfrogging
+vortex models where the critical value $\phi^{-2}$ already appears as a sharp
+stability threshold \cite{TophojAref2013,BehringGoodman2019,GoodmanBehring2023}.
+The present proposal should therefore be read as an effective extension of a
+recognized non-resonance logic rather than as a numerological postulate.
+
+\begin{remark}[Scope of the ansatz]
+The present note should be read as an arithmetic closure proposal for an
+effective recurrent phase model, not as a derivation of vortex-ring dynamics
+from the governing fluid equations.
+\end{remark}
+
+\subsection{Possible future strengthening}
+
+A stronger version of the theory would require at least one of the following:
+\begin{itemize}
+    \item a concrete dynamical model of the vortex ring with equations of motion;
+    \item a spectral or variational derivation of the preferred winding class;
+    \item a perturbative stability analysis showing reduced resonant locking for
+    strongly Diophantine winding;
+    \item a unified principle linking $\Pi$, $\lambda$, and
+    $\omega_{\mathrm{core}}$.
+\end{itemize}
+
+\section{Conclusion}
+
+By modeling a recurrent vortex excitation as a phase flow on $T^2$, we recast
+the non-resonance problem in Diophantine terms. The main conclusion is
+conditional but mathematically sharper than a purely geometric ansatz:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Rational or near-rational winding numbers are natural candidates for
+    resonant commensurability.
+
+    \item If reduced low-order commensurability is modeled as favoring extremal
+    resistance to rational approximation, then the distinguished arithmetic
+    candidate is the extremal Diophantine class represented by $\phi$.
+
+    \item Upon imposing the cycle normalization
+    \[
+    \Phi_T+\Phi_C=2\pi,
+    \]
+    and choosing the representative value $\nu=\phi$, one obtains
+    \[
+    \Phi_T=\frac{2\pi}{\phi},
+    \qquad
+    \Phi_C=\frac{2\pi}{\phi^2}.
+    \]
+
+    \item Under the normalization of Definition~\ref{def:core}, this yields the
+    dimensionless core phase increment
+    \[
+    \omega_{\mathrm{core}}=\frac{2\pi}{\phi^2}.
+    \]
+
+    \item The arithmetic part of the argument is rigorous, whereas the bridge
+    from Diophantine extremality to actual vortex-ring dynamics remains an
+    effective-medium ansatz.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BehringGoodman2019}
+B.~M.~Behring and R.~H.~Goodman,
+``Stability of leapfrogging vortex pairs: A semi-analytic approach,''
+arXiv:1908.08618 [nlin.CD], 2019.
+
+\bibitem{BlancoRodriguezLeDizes2015}
+F.~J.~Blanco-Rodríguez and S.~Le Dizès,
+``Internal structure of vortex rings and helical vortices,''
+\emph{Journal of Fluid Mechanics} \textbf{783} (2015), 203--225.
+
+\bibitem{CusickFlahive}
+T.~W.~Cusick and M.~E.~Flahive,
+\emph{The Markoff and Lagrange Spectra},
+Mathematical Surveys and Monographs, Vol.~30,
+American Mathematical Society, Providence, RI, 1989.
+
+\bibitem{deLaLlaveKAM}
+R.~de la Llave,
+``A tutorial on KAM theory,''
+in \emph{Smooth Ergodic Theory and Its Applications},
+Proceedings of Symposia in Pure Mathematics, Vol.~69,
+American Mathematical Society, Providence, RI, 2001, pp.~175--292.
+
+\bibitem{DiazCano2026a}
+A.~Diaz-Cano and L.~Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.19010375}{doi:10.5281/zenodo.19010375}.
+
+\bibitem{DiazCano2026b}
+A.~Diaz-Cano and L.~Diaz-Cano,
+\emph{Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$},
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.19010916}{doi:10.5281/zenodo.19010916}.
+
+\bibitem{GoodmanBehring2023}
+R.~H.~Goodman and B.~M.~Behring,
+``Transition to instability of the leapfrogging vortex quartet,''
+\emph{Applied Mathematics and Computation} \textbf{448} (2023), 127609.
+
+\bibitem{HardyWright}
+G.~H.~Hardy and E.~M.~Wright,
+\emph{An Introduction to the Theory of Numbers},
+6th ed., Oxford University Press, Oxford, 2008.
+
+\bibitem{Hurwitz1891}
+A.~Hurwitz,
+``Ueber die angenäherte Darstellung der Irrationalzahlen durch rationale Brüche,''
+\emph{Mathematische Annalen} \textbf{39} (1891), 279--284.
+
+\bibitem{Saffman}
+P.~G.~Saffman,
+\emph{Vortex Dynamics},
+Cambridge University Press, Cambridge, 1992.
+
+\bibitem{ShariffLeonard1992}
+K.~Shariff and A.~Leonard,
+``Vortex rings,''
+\emph{Annual Review of Fluid Mechanics} \textbf{24} (1992), 235--279.
+
+\bibitem{TophojAref2013}
+L.~Toph\o j and H.~Aref,
+``Instability of vortex pair leapfrogging,''
+\emph{Physics of Fluids} \textbf{25} (2013), 014107.
+
+\bibitem{TsaiWidnall1976}
+C.-Y.~Tsai and S.~E.~Widnall,
+``The stability of short waves on a straight vortex filament in a weak externally imposed strain field,''
+\emph{Journal of Fluid Mechanics} \textbf{73} (1976), 721--733.
+
+\end{thebibliography}
+
+\end{document}

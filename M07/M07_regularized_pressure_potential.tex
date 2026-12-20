@@ -1,0 +1,777 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{A Regularized Pressure Potential in a Superfluid-Medium Interaction Model:}\\
+\textbf{Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.4 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A central requirement for any generalized interaction framework is the recovery
+of Newtonian gravity in the macroscopic, low-velocity limit. This paper shows
+that the classical gravitation law and the effective gravitational constant
+\(G\) arise from a regularized pressure-transport structure in the present
+superfluid-medium program, once the source pressure field is modeled by a
+finite-core potential compatible with the incompressibility floor \(\Pi\).
+
+We first define inertial mass as the volume of medium displaced by a localized
+structural excitation. We then model the pressure field of a massive source
+using a Plummer-regularized potential, whose gradient avoids the \(1/r^4\)
+pathology present in naive formulations that multiply an independent
+contact kernel by an independent inverse-square source gradient. The resulting
+force law recovers
+\[
+F=\frac{G M_1 m_2}{r^2}
+\]
+in the far field, while remaining finite and vanishing at \(r=0\) in the near
+field. In this sense, \(G\) appears as a composite effective parameter of the
+medium rather than as a primitive constant of empty space.
+
+We also establish a partition-of-unity decomposition of the interaction kernel,
+which reconciles the contact-regime formulation of companion paper M6 with the
+gravitational-regime formulation presented here. Finally, we perform a first
+empirical calibration of the physical incompressibility scale \(\Pi_0\) by
+anchoring the theoretical screening length to the proton charge radius. This
+converts the framework from a purely relational model into a metrically
+calibrated one.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+The Volumetric Superfluid Vacuum (VSV) program describes interactions as
+pressure-transport effects in a saturated incompressible medium. The geometric
+constants of the program --- the incompressibility fraction
+\(\widehat{\Pi}=1/(D+1)\) and the screening length \(\lambda=\sqrt{D+1}\) ---
+are fixed by the conditional closures in companion papers M1--M3
+\cite{DiazCanoM1,DiazCanoM2,DiazCanoM3}.
+
+In three spatial dimensions, these reduce to
+\[
+\widehat{\Pi}=\frac14,\qquad
+\lambda=2.
+\]
+The constitutive interaction law established in M6 is
+\begin{equation}
+    \mathbf{F}_{UG} = -\nabla P_m \, V_d \, \chi(r),
+    \label{eq:M6_law}
+\end{equation}
+where \(\chi(r)=\Pi/(r^2+\Pi)\) is the contact kernel, \(V_d\) is the displaced
+volume of the test body, and \(P_m\) is the pressure field of the medium.
+
+The companion paper M6 further established the exact identity
+\(F_{\mathrm{micro}}^{(\mathrm{sat})}=F_{UG}^{(0)}\), connecting the
+microscopic and contact-limit interaction regimes at the saturation boundary.
+However, M6 left open three issues that are addressed here:
+
+\begin{enumerate}[leftmargin=*, label=\textbf{G\arabic*.}]
+    \item[G1.] The physical scale \(\Pi_0\), converting the dimensionless
+    \(\widehat{\Pi}\) to SI units, was unspecified.
+
+    \item[G2.] The pressure gradient \(\nabla P_m(r)\) was not specified as an
+    explicit function of position for a localized source of mass \(M_1\).
+
+    \item[G3.] The classical law
+    \[
+    F=\frac{G M_1 m_2}{r^2}
+    \]
+    had not yet been recovered explicitly within the framework, nor had the
+    effective constant \(G\) been identified in medium terms.
+\end{enumerate}
+
+This paper resolves these issues and also addresses two structural questions:
+\begin{itemize}
+    \item the \(1/r^4\) pathology arising in naive formulations of the source
+    gradient, and
+    \item the relation between the contact-kernel formulation of M6 and the
+    gravitational-regime formulation presented here.
+\end{itemize}
+
+\begin{remark}[Notation]
+Throughout this paper, \(\Pi\) denotes the dimensional incompressibility floor
+\[
+\Pi=\Pi_0\cdot\widehat{\Pi}=\frac{\Pi_0}{4},
+\]
+where \(\Pi_0>0\) has units of \([\mathrm{m}^2]\). Unless otherwise stated,
+force symbols refer to magnitudes.
+\end{remark}
+
+\section{The \(1/r^4\) Pathology and its Resolution}
+\label{sec:pathology}
+
+Before deriving the corrected formulation, it is useful to isolate a structural
+problem that would otherwise spoil the Newtonian limit.
+
+\subsection{The pathology}
+
+A naive construction might combine the contact kernel
+\[
+\chi(r)=\frac{\Pi}{r^2+\Pi}
+\]
+from M6 with an independent source field
+\[
+|\nabla P_m|=\frac{\mathcal{K}M_1}{r^2},
+\]
+modeling the source as a classical point sink with inverse-square field. This
+would give
+\begin{equation}
+    F_{\mathrm{naive}}
+    =
+    \frac{\mathcal{K}M_1}{r^2}\cdot \frac{m_2}{\rho_m}\cdot \frac{\Pi}{r^2+\Pi}.
+    \label{eq:naive}
+\end{equation}
+
+In the far field \(r\gg \sqrt{\Pi}\),
+\[
+\frac{\Pi}{r^2+\Pi}\approx \frac{\Pi}{r^2},
+\]
+so
+\[
+F_{\mathrm{naive}}
+\approx
+\frac{\mathcal{K}\Pi}{\rho_m}\cdot \frac{M_1m_2}{r^4}.
+\]
+This produces a \(1/r^4\) force law, contrary to observation.
+
+The origin of the pathology is double counting: both \(\nabla P_m(r)\) and
+\(\chi(r)\) carry independent radial attenuation, so their product inherits two
+powers of \(1/r^2\).
+
+\subsection{Resolution: regularization belongs to the source potential}
+
+The resolution is to incorporate the incompressibility scale \(\Pi\) into the
+source potential itself, rather than to multiply an already attenuated source
+field by an independent far-field kernel. In other words, the contact kernel
+\(\chi(r)\) correctly describes near-field coupling of the test body to the
+medium, but it should not be imposed a second time in the far-field source
+profile.
+
+The interaction law in the gravitational regime therefore takes the form
+\begin{equation}
+    \mathbf{F}_{UG} = -\nabla P_m \, V_d,
+    \label{eq:F_grav}
+\end{equation}
+where the regularization is embedded intrinsically in \(P_m(r)\), as developed
+in Section~\ref{sec:plummer}. The contact kernel \(\chi(r)\) of M6
+\eqref{eq:M6_law} governs the near-field coupling regime and is reconciled with
+\eqref{eq:F_grav} through the partition-of-unity decomposition of
+Section~\ref{sec:partition}.
+
+\section{Volumetric Definition of Inertial Mass}
+\label{sec:mass}
+
+\begin{definition}[Displaced volume and inertial mass]
+\label{def:mass}
+Let the background density of the saturated medium be \(\rho_m>0\), with units
+\([\mathrm{kg\,m^{-3}}]\). For a localized structural excitation of inertial
+mass \(m_2\), define the effective displaced volume by
+\begin{equation}
+    V_d = \frac{m_2}{\rho_m}.
+    \label{eq:Vd}
+\end{equation}
+In this interpretation, inertial mass is not an independent primitive charge,
+but the measure of medium displaced by the excitation.
+\end{definition}
+
+\begin{remark}[Generalized Archimedes interpretation]
+This is the extension of the Archimedes principle to the present saturated
+medium picture. A body of mass \(m_2\) immersed in the medium displaces exactly
+\(V_d=m_2/\rho_m\), and the resulting pressure-gradient response provides the
+mechanical origin of the gravitational interaction used here.
+\end{remark}
+
+\section{The Regularized Plummer Source Potential}
+\label{sec:plummer}
+
+\subsection{Motivation}
+
+A massive source \(M_1\) embedded in the saturated medium acts as a stationary
+structural sink. In classical Newtonian theory, a point mass generates a
+singular potential \(-GM_1/r\) with an infinite gradient at \(r=0\). In the
+present framework, the incompressibility floor \(\Pi\) imposes a finite-core
+structure: the source cannot be compressed below the saturation scale
+\(\sqrt{\Pi}\).
+
+\subsection{Definition of the regularized potential}
+
+\begin{definition}[Plummer-regularized pressure potential]
+\label{def:plummer}
+Let \(\Psi_{\mathrm{vac}}\) denote the asymptotic vacuum pressure at
+\(r\to\infty\), and let \(\mathcal{K}>0\) be the medium pressure-coupling
+constant. The effective pressure field generated by a source of mass \(M_1\) is
+defined by
+\begin{equation}
+    P_m(r)=\Psi_{\mathrm{vac}}-\frac{\mathcal{K}\,M_1}{\sqrt{r^2+\Pi}}.
+    \label{eq:Pm}
+\end{equation}
+\end{definition}
+
+\begin{remark}[Plummer profile]
+The regularized potential \(-M/\sqrt{r^2+\Pi}\) is the Plummer profile
+\cite{Plummer1911}, originally introduced for finite-core mass distributions in
+astrophysics. Its use here is physically motivated by the incompressibility
+floor \(\Pi\), which plays the role of a finite core scale.
+\end{remark}
+
+\begin{remark}[Dimensional consistency of \(\mathcal{K}\)]
+\label{rem:Kdim}
+For \(P_m(r)\) to have units of pressure \([\mathrm{Pa}]\), one requires
+\[
+\left[\mathcal{K}\,M_1/\sqrt{r^2+\Pi}\right]=[\mathrm{Pa}],
+\]
+which implies
+\[
+[\mathcal{K}]=[\mathrm{s}^{-2}].
+\]
+Thus \(\mathcal{K}\) has the dimensions of a squared angular frequency, which is
+consistent with its interpretation as an effective stiffness scale of the
+medium.
+\end{remark}
+
+\subsection{The pressure gradient}
+
+Differentiating \eqref{eq:Pm} gives
+\begin{equation}
+    \nabla P_m(r)
+    =
+    \frac{dP_m}{dr}\,\hat{r}
+    =
+    \frac{\mathcal{K}M_1\,r}{(r^2+\Pi)^{3/2}}\,\hat{r}.
+    \label{eq:gradP}
+\end{equation}
+
+The sign is outward, consistent with a pressure depression at the origin.
+
+\begin{remark}[Far-zone recovery]
+For \(r\gg\sqrt{\Pi}\),
+\[
+(r^2+\Pi)^{3/2}\approx r^3,
+\]
+so
+\[
+|\nabla P_m|\approx \frac{\mathcal{K}M_1}{r^2}.
+\]
+Thus the familiar inverse-square source field is recovered asymptotically.
+\end{remark}
+
+\section{Recovery of the Newtonian Limit and the Emergent \(G\)}
+\label{sec:newton}
+
+\subsection{The full force law}
+
+Substituting Definition~\ref{def:mass} and the gradient \eqref{eq:gradP} into
+the gravitational-regime interaction law \eqref{eq:F_grav} gives
+\begin{equation}
+    F(r)
+    =
+    \frac{\mathcal{K}M_1\,r}{(r^2+\Pi)^{3/2}}
+    \cdot
+    \frac{m_2}{\rho_m}.
+    \label{eq:Ffull}
+\end{equation}
+
+This is the regularized force law within the present framework. It is finite
+for all \(r\ge 0\), attractive in magnitude, and smooth.
+
+\subsection{Far-field limit: recovery of Newton}
+
+\begin{theorem}[Emergent Newtonian gravity]
+\label{thm:newton}
+In the far-field regime \(r\gg\sqrt{\Pi}\), the interaction law
+\eqref{eq:Ffull} reduces to Newton's gravitation law. The effective
+gravitational constant is
+\begin{equation}
+    G=\frac{\mathcal{K}}{\rho_m}.
+    \label{eq:G_emergent}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(r\gg\sqrt{\Pi}\),
+\[
+(r^2+\Pi)^{3/2}
+=
+r^3\left(1+\frac{\Pi}{r^2}\right)^{3/2}
+\approx r^3.
+\]
+Substituting into \eqref{eq:Ffull} gives
+\[
+F(r)
+\approx
+\frac{\mathcal{K}M_1\,r}{r^3}\cdot \frac{m_2}{\rho_m}
+=
+\left(\frac{\mathcal{K}}{\rho_m}\right)\frac{M_1m_2}{r^2}.
+\]
+Identifying this with \(F=GM_1m_2/r^2\) gives \eqref{eq:G_emergent}.
+\end{proof}
+
+\begin{remark}[Status of \(G\)]
+In the present framework, \(G\) is not introduced as a primitive constant of
+empty space. Instead, it appears as an effective macroscopic parameter built
+from:
+\begin{itemize}
+    \item \(\mathcal{K}\): medium pressure-coupling stiffness,
+    \item \(\rho_m\): baseline density of the substrate.
+\end{itemize}
+This is an interpretive shift rather than a complete fundamental derivation of
+gravitation.
+\end{remark}
+
+\begin{remark}[Canonical form]
+The identification \eqref{eq:G_emergent} is dimensionally exact:
+\[
+[\mathcal{K}]=[\mathrm{s}^{-2}],
+\qquad
+[\rho_m]=[\mathrm{kg\,m^{-3}}],
+\]
+so
+\[
+[G]=[\mathrm{m^3\,kg^{-1}\,s^{-2}}].
+\]
+\end{remark}
+
+\subsection{Near-field limit: elimination of singularities}
+
+\begin{proposition}[Finite core and vanishing force at the origin]
+\label{prop:zero}
+In the near-field regime \(r\ll\sqrt{\Pi}\), the force vanishes at the origin:
+\[
+F(0)=0.
+\]
+Moreover, the force grows linearly with \(r\).
+\end{proposition}
+
+\begin{proof}
+For \(r\ll\sqrt{\Pi}\),
+\[
+(r^2+\Pi)^{3/2}\approx \Pi^{3/2}.
+\]
+Substituting into \eqref{eq:Ffull} gives
+\[
+F(r)\approx
+\frac{\mathcal{K}M_1}{\rho_m\,\Pi^{3/2}}\,m_2\,r
+=
+\frac{GM_1m_2}{\Pi^{3/2}}\,r.
+\]
+Taking \(r\to 0\) yields \(F(0)=0\).
+\end{proof}
+
+\begin{remark}[Interpretation]
+The incompressibility floor \(\Pi\) regularizes the source core and replaces the
+\(1/r^2\) divergence by a linear near-core law. In this sense, the force
+transitions from Newtonian behavior in the far field to harmonic-core behavior
+at scales \(r\lesssim \sqrt{\Pi}\).
+\end{remark}
+
+\section{Partition of Unity and Reconciliation with M6}
+\label{sec:partition}
+
+The companion paper M6 expresses the contact-limit interaction law as
+\(\mathbf{F}_{UG}=-\nabla P_m V_d\chi(r)\), whereas the present
+gravitational-regime formulation uses
+\(\mathbf{F}_{UG}=-\nabla P_m V_d\). These are not competing laws, but two
+regime descriptions of the same structure.
+
+\begin{definition}[Regime kernels]
+Define
+\begin{equation}
+    \chi(r)=\frac{\Pi}{r^2+\Pi},
+    \qquad
+    f(r)=\frac{r^2}{r^2+\Pi}.
+    \label{eq:kernels}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Partition of unity]
+\label{prop:partition}
+The kernels \(\chi\) and \(f\) satisfy
+\begin{equation}
+    \chi(r)+f(r)=1
+    \qquad\text{for all } r\ge 0.
+    \label{eq:partition}
+\end{equation}
+Their asymptotic behaviors are
+\begin{align}
+    r \to 0: \quad & \chi(r)\to 1,\quad f(r)\to 0,\label{eq:near}\\
+    r \to \infty: \quad & \chi(r)\to 0,\quad f(r)\to 1.\label{eq:far}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Directly,
+\[
+\chi(r)+f(r)=\frac{\Pi}{r^2+\Pi}+\frac{r^2}{r^2+\Pi}=1.
+\]
+The asymptotic limits follow immediately.
+\end{proof}
+
+\begin{remark}[Interpretation]
+The kernel \(\chi(r)\) describes the contact fraction of the displaced volume
+that couples through near-field core modes. The complementary kernel \(f(r)\)
+describes the far-field transport fraction. The complete force may therefore be
+written schematically as
+\begin{equation}
+    F_{UG}(r)
+    =
+    |\nabla P_m|\,V_d\,[\chi(r)+f(r)]
+    =
+    |\nabla P_m|\,V_d.
+    \label{eq:unified_full}
+\end{equation}
+In this sense, the M6 contact formulation and the present far-field
+formulation are complementary regime descriptions.
+\end{remark}
+
+\begin{remark}[Transition scale]
+\label{rem:transition}
+The transition occurs near \(r\sim\sqrt{\Pi}\), where
+\[
+\chi(\sqrt{\Pi})=f(\sqrt{\Pi})=\frac12.
+\]
+With the calibration of Section~\ref{sec:calibration},
+\[
+\sqrt{\Pi}\approx 2.10\times 10^{-16}\,\mathrm{m},
+\]
+which lies below the proton charge radius scale.
+\end{remark}
+
+\section{Empirical Calibration of the Incompressibility Floor}
+\label{sec:calibration}
+
+\subsection{The calibration problem}
+
+The geometric part of the framework fixes the dimensionless quantities
+\(\widehat{\Pi}=1/4\) and \(\lambda=2\). The dimensional scale \(\Pi_0\),
+which converts these to SI units via \(\Pi=\Pi_0\widehat{\Pi}\), cannot be
+fixed by dimensional analysis alone and requires empirical anchoring.
+
+\subsection{Calibration hypothesis}
+
+\begin{hypothesis}[Proton-anchored calibration]
+\label{hyp:calibration}
+The physical incompressibility scale \(\Pi_0\) is fixed by identifying the
+physical screening length
+\[
+\lambda_{\mathrm{phys}}=\lambda\sqrt{\Pi_0}=2\sqrt{\Pi_0}
+\]
+with the empirical proton charge radius:
+\begin{equation}
+    2\sqrt{\Pi_0}
+    =
+    r_p
+    =
+    0.8414\times 10^{-15}\,\mathrm{m},
+    \label{eq:calib}
+\end{equation}
+where \(r_p\) is the CODATA 2018 proton charge radius \cite{CODATA2018}.
+\end{hypothesis}
+
+\begin{remark}[Status of the calibration]
+This is an empirical anchoring step, not a first-principles derivation. Its
+purpose is to convert the dimensionless model into a metrically calibrated one.
+A dynamical derivation of \(r_p\) from the internal vortex structure is deferred
+to future work.
+\end{remark}
+
+\subsection{Numerical result}
+
+From Hypothesis~\ref{hyp:calibration},
+\begin{align}
+    \sqrt{\Pi_0} &= \frac{r_p}{2} = 4.207 \times 10^{-16}\,\mathrm{m},\\[4pt]
+    \Pi_0 &= \left(\frac{r_p}{2}\right)^2 \approx 1.770 \times 10^{-31}\,\mathrm{m}^2,\\[4pt]
+    \Pi &= \Pi_0\cdot\widehat{\Pi} = \frac{\Pi_0}{4} \approx 4.425 \times 10^{-32}\,\mathrm{m}^2,\\[4pt]
+    \sqrt{\Pi} &\approx 2.104 \times 10^{-16}\,\mathrm{m}.
+\end{align}
+
+\begin{remark}[Geometric consistency]
+The relation
+\[
+r_p=2\sqrt{\Pi_0}=4\sqrt{\Pi}
+\]
+places the incompressible core scale below the proton charge-radius scale, as
+required for a finite-core interpretation.
+\end{remark}
+
+\subsection{Calibrated numerical table}
+
+\begin{table}[h!]
+\centering
+\caption{Calibrated dimensional parameters of the framework.}
+\label{tab:calibration}
+\begin{tabular}{llll}
+\toprule
+Parameter & Symbol & Value & Source \\
+\midrule
+Proton charge radius (CODATA 2018) & $r_p$ & $8.414 \times 10^{-16}$ m & \cite{CODATA2018} \\
+Physical screening length & $\lambda_{\mathrm{phys}} = 2\sqrt{\Pi_0}$ & $8.414 \times 10^{-16}$ m & Hyp.~\ref{hyp:calibration} \\
+Incompressibility floor scale & $\sqrt{\Pi_0}$ & $4.207 \times 10^{-16}$ m & Derived \\
+Dimensional $\Pi_0$ & $\Pi_0$ & $1.770 \times 10^{-31}$ m$^2$ & Derived \\
+Dimensional $\Pi = \Pi_0/4$ & $\Pi$ & $4.425 \times 10^{-32}$ m$^2$ & Derived \\
+Core scale & $\sqrt{\Pi}$ & $2.104 \times 10^{-16}$ m & Derived \\
+Newtonian $G$ & $G = \mathcal{K}/\rho_m$ & $6.674 \times 10^{-11}$ m$^3$kg$^{-1}$s$^{-2}$ & \cite{CODATA2018}, Eq.~\eqref{eq:G_emergent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Residual free parameters}
+
+After calibration, the framework still contains two residual dimensional
+parameters: the medium coupling constant \(\mathcal{K}\) and the baseline medium
+density \(\rho_m\). At the level of this paper, only the ratio
+\(\mathcal{K}/\rho_m=G\) is fixed observationally. Fixing both quantities
+individually would require an additional independent observable.
+
+\section{The Regularized Force Profile: Summary}
+\label{sec:profile}
+
+Combining the previous results gives the complete regularized force law
+\begin{equation}
+\boxed{
+    F(r)
+    =
+    G\,\frac{M_1m_2\,r}{(r^2+\Pi)^{3/2}},
+}
+\label{eq:Ffinal}
+\end{equation}
+where \(G=\mathcal{K}/\rho_m\) and \(\Pi=\Pi_0/4\).
+
+\begin{corollary}[Asymptotic regimes]
+\label{cor:regimes}
+The force \eqref{eq:Ffinal} has the following limiting behaviors:
+\begin{align}
+    r \gg \sqrt{\Pi}: \quad &
+    F(r)\to \frac{GM_1m_2}{r^2},
+    \label{eq:FNewton}\\[4pt]
+    r \ll \sqrt{\Pi}: \quad &
+    F(r)\to \frac{GM_1m_2}{\Pi^{3/2}}\,r,
+    \label{eq:Fcore}
+\end{align}
+and it attains its maximum at
+\[
+r_*=\sqrt{\frac{\Pi}{2}}.
+\]
+At this point,
+\begin{equation}
+F(r_*)
+=
+\frac{2}{3\sqrt{3}}\,
+\frac{GM_1m_2}{\Pi}.
+\label{eq:Fpeak}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The two asymptotic limits follow directly from Theorem~\ref{thm:newton} and
+Proposition~\ref{prop:zero}. For the maximum, define
+\[
+f(r)=\frac{r}{(r^2+\Pi)^{3/2}}.
+\]
+Then
+\[
+f'(r)
+=
+(r^2+\Pi)^{-5/2}\bigl(\Pi-2r^2\bigr).
+\]
+Hence \(f'(r)=0\) when
+\[
+\Pi-2r^2=0
+\quad\Rightarrow\quad
+r_*=\sqrt{\frac{\Pi}{2}}.
+\]
+Substituting \(r_*\) into \eqref{eq:Ffinal},
+\[
+F(r_*)
+=
+G M_1m_2\,
+\frac{\sqrt{\Pi/2}}{(3\Pi/2)^{3/2}}
+=
+\frac{2}{3\sqrt{3}}\,
+\frac{GM_1m_2}{\Pi}.
+\]
+\end{proof}
+
+\section{Consistency with Companion Papers}
+\label{sec:consistency}
+
+\begin{itemize}
+    \item \textbf{M1}~\cite{DiazCanoM1}: establishes the geometric admissibility
+    of \(\widehat{\Pi}=1/4\) in three dimensions.
+
+    \item \textbf{M2}~\cite{DiazCanoM2}: derives
+    \(\widehat{\Pi}=1/(D+1)=1/4\) for \(D=3\). The Archimedean definition
+    \(V_d=m/\rho_m\) used here is the macroscopic interaction counterpart of
+    that closure.
+
+    \item \textbf{M3}~\cite{DiazCanoM3}: establishes the regularized screening
+    length \(\lambda=\sqrt{D+1}\). The physical screening length
+    \(\lambda_{\mathrm{phys}}=2\sqrt{\Pi_0}\) is calibrated here.
+
+    \item \textbf{M4}~\cite{DiazCanoM4} and \textbf{M5}~\cite{DiazCanoM5}:
+    develop the separate internal vortex-kinematics and hollow-core stability
+    branch of the program using the exclusion scale \(\widehat{\Pi}=1/4\).
+
+    \item \textbf{M6}~\cite{DiazCanoM6}: provides the contact-limit interaction
+    block and the identity \(F_{\mathrm{micro}}^{(\mathrm{sat})}=F_{UG}^{(0)}\),
+    which is reconciled with the present gravitational-regime formulation via
+    Proposition~\ref{prop:partition}.
+\end{itemize}
+
+\section{Limitations and Open Problems}
+\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=*, label=\textbf{L\arabic*.}]
+    \item A first-principles derivation of \(r_p\) from the internal vortex
+    structure is still open; the present calibration is empirical.
+
+    \item The parameters \(\mathcal{K}\) and \(\rho_m\) are not yet fixed
+    individually, only through the ratio \(\mathcal{K}/\rho_m\).
+
+    \item The force profile \eqref{eq:Ffinal} is developed in the
+    non-relativistic, low-velocity regime. Post-Newtonian corrections remain
+    for future work.
+
+    \item A derivation of electromagnetic or wave-sector equations from the
+    medium dynamics is not attempted here.
+
+    \item The present paper does not supply a tensorial derivation of Einstein's
+    equations or a complete alternative theory of gravitation.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper establishes four main results within the present framework:
+
+\begin{enumerate}
+    \item The \(1/r^4\) pathology of naive double-counted formulations is
+    removed by placing the regularization scale \(\Pi\) directly in the source
+    potential.
+
+    \item Newton's force law is recovered exactly in the far field, with
+    \[
+    G=\frac{\mathcal{K}}{\rho_m}
+    \]
+    arising as an effective composite parameter of the medium.
+
+    \item The near-field singularity is removed: the force vanishes at the
+    origin and behaves linearly near \(r=0\).
+
+    \item The dimensional scale \(\Pi_0\) is empirically calibrated through the
+    proton charge radius, converting the framework into a metrically calibrated
+    model.
+\end{enumerate}
+
+The partition-of-unity decomposition
+\[
+\chi(r)+f(r)=1
+\]
+reconciles the contact-regime description of M6 with the gravitational-regime
+description developed here. The resulting force profile
+\[
+F(r)=G\,\frac{M_1m_2\,r}{(r^2+\Pi)^{3/2}}
+\]
+therefore provides a single regularized interaction law with Newtonian recovery
+at large distance and finite-core behavior at small distance.
+
+\begin{thebibliography}{99}
+
+\bibitem{DiazCanoM1}
+Agustin Diaz-Cano,
+\emph{A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$:
+On the Admissibility of $\Pi=1/4$ under the Kepler Void Fraction},
+preprint, 2026.
+
+\bibitem{DiazCanoM2}
+Agustin Diaz-Cano,
+\emph{An Exclusion Floor in Incompressible Media:
+A Conditional Variational Closure in $D+1$ Sectors},
+preprint, 2026.
+
+\bibitem{DiazCanoM3}
+Agustin Diaz-Cano,
+\emph{Dimensional Screening in an Effective Incompressible Medium:
+A Conditional Identification of the Yukawa Length $\lambda=\ell_0\sqrt{D+1}$},
+preprint, 2026.
+
+\bibitem{DiazCanoM4}
+Agustin Diaz-Cano,
+\emph{A Diophantine Non-Resonance Ansatz for Vortex Rings:
+A Conditional Golden Phase Partition on $T^2$},
+preprint, 2026.
+
+\bibitem{DiazCanoM5}
+Agustin Diaz-Cano,
+\emph{An Exploratory Hollow-Core Spectral Problem for Vortex Stability:
+A Hydrodynamic Program for Swirl Selection and Probe-Dependent Effective Radii},
+preprint, 2026.
+
+\bibitem{DiazCanoM6}
+Agustin Diaz-Cano,
+\emph{A Pressure-Driven Interaction Law in a Regularized Incompressible Medium:
+Contact-Limit Consistency and a Constitutive Unification of Two Regimes},
+preprint, 2026.
+
+\bibitem{Plummer1911}
+H.~C. Plummer,
+``On the problem of distribution in globular star clusters,''
+\emph{Monthly Notices of the Royal Astronomical Society} \textbf{71} (1911), 460--470.
+
+\bibitem{CODATA2018}
+E.~Tiesinga, P.~J. Mohr, D.~B. Newell, and B.~N. Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\emph{Reviews of Modern Physics} \textbf{93} (2021), 025010.
+
+\bibitem{Dirac1937}
+P.~A.~M. Dirac,
+``The cosmological constants,''
+\emph{Nature} \textbf{139} (1937), 323.
+
+\bibitem{Barrow1993}
+J.~D. Barrow and J.~Magueijo,
+``Varying-$G$ cosmologies with matter creation,''
+\emph{Classical and Quantum Gravity} \textbf{16} (1999), 1435--1454.
+
+\bibitem{Barcelo2005}
+C.~Barceló, S.~Liberati, and M.~Visser,
+``Analogue Gravity,''
+\emph{Living Reviews in Relativity} \textbf{8} (2005), 12.
+
+\end{thebibliography}
+
+\end{document}
