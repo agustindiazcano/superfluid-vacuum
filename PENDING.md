@@ -37,7 +37,7 @@ Leyenda:
   - [x] Verificada cola asintotica estrictamente Yukawa ($k_{\mathrm{eff}} = 1.0000$, coincidiendo con `M02`); gravedad $1/r$ requiere modo hidrodinamico/acustico sin brecha de masa ($m_g = 0$).
 - [x] **Enfrentar los 3 filtros cosmologicos duros en `M12` (pivote decidido a FLRW acustico)** -> ver [`plans/EXEC_04_COSMOLOGY_HARD_TESTS.md`](plans/EXEC_04_COSMOLOGY_HARD_TESTS.md) y `M12/test_cosmology_hard_filters.py`:
   - [ ] Dilatacion temporal SNIa: el `200.6 sigma` sale de dos valores de resumen escritos en el codigo; verificar con DES-SN5YR (White et al. 2024) incluyendo el error sistematico (KNOWN_ISSUES 1.2d, E3).
-  - [ ] Espectro cuerpo negro CMB FIRAS y dualidad de Etherington: hoy es un veredicto impreso, sin leer el espectro; reemplazar por un ajuste al monopolo de FIRAS (KNOWN_ISSUES 1.2d, E2).
+  - [x] Espectro de cuerpo negro de FIRAS: ajuste al monopolo publicado (`M12/firas_fit.py`, 43 puntos): $\chi^2 = 45/41$, $T = 2{,}7250$ K, luz cansada con $z < 3{,}3\times10^{-5}$ (KNOWN_ISSUES 1.2d, E2).
   - [x] Ajuste conjunto `Pantheon+ (STAT+SYS, 1590 SNIa) + DESI DR1 BAO (12 puntos)`: `VSV-beta` pierde por $\Delta\mathrm{AIC} = +1724.82$ (*tired light*) y $+176.55$ (metrico) frente a Flat $\Lambda$CDM / FLRW acustico.
 
 ---

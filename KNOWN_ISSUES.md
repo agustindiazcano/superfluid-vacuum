@@ -40,13 +40,13 @@ Regla: un resultado empirico solo cuenta si el script lee los datos publicados d
 
 | # | Resultado afectado | Problema | Estado |
 | --- | --- | --- | --- |
-| E1 | Cumulos CLASH: factor $2.73$, RMS $0.436$ dex (`M14/cluster_benchmark_clash.py`) | 8 filas escritas a mano como "bins representativos" de Tian et al. 2020, sin archivo ni tabla citable | **Pendiente de reverificacion** con las 84 mediciones publicadas |
-| E2 | Filtro CMB/FIRAS y Etherington (`M12/test_cosmology_hard_filters.py`) | Imprime "FALSIFIED"/"PASS" sin leer el espectro | **Pendiente de reverificacion** (el argumento teorico y `M12_StaticNoGo.lean` siguen valiendo; falta la comparacion con datos) |
+| E1 | Cumulos CLASH: factor $2.73$, RMS $0.436$ dex (`M14/cluster_benchmark_clash.py`) | 8 filas escritas a mano como "bins representativos" de Tian et al. 2020, sin archivo ni tabla citable | **Pendiente de reverificacion.** El script ya lee `M14/data/clash_tian2020.csv` (columna `source` obligatoria) y no corre sin el; falta cargar las 84 mediciones publicadas |
+| E2 | Filtro CMB/FIRAS y Etherington (`M12/test_cosmology_hard_filters.py`) | Imprime "FALSIFIED"/"PASS" sin leer el espectro | **Resuelto:** `M12/firas_fit.py` ajusta el espectro publicado (`M12/data/firas_monopole_spec_v1.txt`, LAMBDA): cuerpo negro $\chi^2 = 45/41$, $T = 2{,}7250$ K, $\mu = (-0{,}9 \pm 3{,}4)\times10^{-5}$, $y = (0{,}1 \pm 3{,}6)\times10^{-6}$; luz cansada con $\varepsilon = (1+z)^3$ limitada a $z < 3{,}3\times10^{-5}$ (solo error estadistico, sin calibracion absoluta) |
 | E3 | Dilatacion temporal SNIa: "$200.6\sigma$" | No analiza curvas de luz: divide dos numeros de resumen escritos en el codigo ($1.003/0.005$). Solo usa el error estadistico y el valor de Blondin et al. 2008 no esta verificado | **A verificar** con los papers (DES-SN5YR, White et al. 2024; Blondin et al. 2008). La exclusion de la luz cansada no depende de este numero |
 | E4 | Ventana $g_{cut} \le 5.6\times10^{-7}$ m/s$^2$ (DE421) | El criterio de aprobacion usa tolerancias sin fuente (Saturno 0,1 km, Neptuno 10 km sobre la diferencia con EIH), no la incertidumbre real de las efemerides | **A verificar** (tarea 2.1 de EXEC_08) |
 | E5 | Senal de Sedna/ETNOs ("3.767 km en 20 anos") | Integra desde el perihelio con solo $(a, e)$, sin efemeride real ni reajuste de orbita | **Escenario, no prediccion observable** (tarea 2.1) |
 | E6 | DF2/DF4: "$3.73\sigma$ sin EFE, $0.9\sigma$ con EFE" | $g_{ext}$ supuesto a partir de una masa y una distancia aproximadas del huesped | **Condicional** al $g_{ext}$ supuesto (tarea 2.2) |
-| E7 | Chequeo de Cassini en `M14/sparc_benchmark.py` | Imprime "(PASSED)" sin comparar con la cota | Se corrige en el codigo |
+| E7 | Chequeo de Cassini en `M14/sparc_benchmark.py` | Imprimia "(PASSED)" sin comparar con la cota | **Resuelto:** compara con $10^{-14}$ m/s$^2$ |
 | OK | DESI DR1 BAO (12 valores en el codigo) | Escritos a mano pero con tabla citada (DESI 2024, Tabla 1) | Aceptable; pasar a un archivo de datos |
 | OK | Pantheon+, SPARC, DE421, COSMOS-Web, JADES | Se leen de archivos publicados | Trazables |
 

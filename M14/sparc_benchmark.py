@@ -268,7 +268,9 @@ def main():
 
     g_saturn = 6.57e-5
     dg_hyb = 0.5 * (np.sqrt(g_saturn**2 + 4*g_saturn*gs_hyb) - g_saturn) * np.exp(-g_saturn / g_cut_fixed)
-    print(f"\n  Cassini check (Saturn, 9.5 AU): VSV fluid+cutoff Delta_g = {dg_hyb:.2e} m/s^2 (PASSED)\n")
+    cassini_bound = 1.0e-14  # anomalous radial acceleration bound at Saturn (Hees et al. 2014)
+    verdict = "within" if dg_hyb < cassini_bound else "EXCEEDS"
+    print(f"\n  Cassini check (Saturn, 9.5 AU): Delta_g = {dg_hyb:.2e} m/s^2, {verdict} the {cassini_bound:.0e} m/s^2 bound\n")
 
     print("=== B. FAIR PER-GALAXY M/L COMPARISON (Upsilon_disk in [0.3, 0.8]) ===")
     vm_ml, gm_ml, km = fit_with_per_galaxy_ml(df, v_mond_rar, (a0_mond,), "MOND")

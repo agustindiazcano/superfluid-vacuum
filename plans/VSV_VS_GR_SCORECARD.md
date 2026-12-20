@@ -12,7 +12,7 @@
 | 6 | Rotation curves (SPARC) | EMPATA with MOND (same interpolating function); beats ΛCDM-AM in ΔBIC | 1 global (`g_sat`) | `M14/` | SPARC |
 | 7 | Gaia wide binaries and EFE dwarfs | PENDIENTE (inherits MOND's verdict) | 0 more | `experiments/galaxies/` (to be written) | El-Badry 2021, DF2/DF4 |
 | 8 | Galaxy clusters | PENDIENTE (the factor 2.73 came from 8 hand-entered rows; redo with the 84 published CLASH measurements) | — | `M14/cluster_benchmark_clash.py` (to be rewritten) | CLASH, Bullet Cluster |
-| 9 | Cosmological background | EMPATA (acoustic FLRW = FLRW; FIRAS check still a printed verdict, to be replaced by a fit) | same as ΛCDM | `M12/test_cosmology_hard_filters.py` | Pantheon+, DESI BAO |
+| 9 | Cosmological background | EMPATA (acoustic FLRW = FLRW; FIRAS monopole fitted from the published spectrum, `M12/firas_fit.py`) | same as ΛCDM | `M12/test_cosmology_hard_filters.py` | Pantheon+, DESI BAO |
 | 10 | CMB perturbations, fσ8 | BLOQUEADO (no clustering component) | — | — | Planck, KiDS, DES |
 | 11 | Gravitational waves | PIERDE (spin-2 no-go, valid for fluids and elastic solids) | — | `formal/VSVFormal/M00_Spin2NoGo.lean` | GW170817, Hulse–Taylor, GW170814 |
 | 12 | Strong field (shadows, echoes) | BLOQUEADO (identical shadow if the core lies inside r_s) | — | `M00/M00_spin2_and_strong_field.md` | EHT, GWOSC |

@@ -7,12 +7,16 @@ specified in plans/EXEC_04_COSMOLOGY_HARD_TESTS.md:
   2. COBE/FIRAS CMB blackbody spectrum & Etherington distance duality D_L = (1+z)^2 D_A
   3. Joint Pantheon+ (STAT+SYS full covariance) + DESI DR1 BAO (2024, arXiv:2404.03002)
 
-Outputs quantitative chi2 / AIC / BIC comparison and explicit ACCEPT vs PIVOT verdict
-(static tired-light vs expanding acoustic FLRW metric).
+Filter 1 quotes a published summary value (not refitted). Filters 2 and 3 are computed
+from data files in M12/ (FIRAS monopole; Pantheon+ with covariance); DESI DR1 BAO values
+are copied from Table 1 of arXiv:2404.03002.
 """
 
 import csv
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pandas as pd
 from scipy import integrate, linalg
@@ -127,19 +131,25 @@ def chi2_desi_bao(dist_fn, params, rd):
 def main():
     print("=== EXEC_04: M12 HARD COSMOLOGICAL FILTERS ===\n")
 
-    # 1. SNIa Time Dilation
-    b_obs_blondin, sig_blondin = 1.00, 0.01
-    b_obs_des, sig_des = 1.003, 0.005
+    # 1. SNIa time dilation. NOT a fit to light curves: these are published summary
+    # values copied from the papers (KNOWN_ISSUES 1.2d, E3). The tension uses only the
+    # quoted error; verify both numbers against the papers before citing a significance.
+    b_obs_des, sig_des = 1.003, 0.005  # DES-SN5YR (White et al. 2024), as quoted; to verify
     z_static_des = abs(0.0 - b_obs_des) / sig_des
     z_flrw_des = abs(1.0 - b_obs_des) / sig_des
-    print("1. SNIa Light-Curve Time Dilation (Blondin+08: b=1.00+/-0.01; DES-SN5YR+24: b=1.003+/-0.005):")
-    print(f"   - Static tired-light (b = 0.0):  {z_static_des:6.1f} sigma tension -> FALSIFIED")
-    print(f"   - Acoustic FLRW metric (b = 1.0): {z_flrw_des:5.2f} sigma         -> PASS\n")
+    print("1. SNIa time dilation (published summary value b = 1.003 +/- 0.005, not refitted here):")
+    print(f"   - static tired light (b = 0): {z_static_des:6.1f} sigma (quoted error only)")
+    print(f"   - FLRW (b = 1):               {z_flrw_des:6.2f} sigma\n")
 
-    # 2. COBE/FIRAS CMB Blackbody & Etherington Distance Duality
-    print("2. COBE/FIRAS CMB Blackbody (|mu_CMB| < 9e-5) & Etherington D_L = (1+z)^2 D_A:")
-    print("   - Static tired-light: breaks n_gamma ~ T^3 by (1+z)^3 and Etherington by (1+z)^(3/2) -> FALSIFIED")
-    print("   - Acoustic FLRW metric: preserves Bose-Einstein n(nu) & exact Etherington duality    -> PASS\n")
+    # 2. COBE/FIRAS monopole spectrum, fitted from the published data file.
+    from firas_fit import fit_all
+    fr = fit_all()
+    print(f"2. COBE/FIRAS monopole ({fr['n_points']} points, Fixsen et al. 1996, M12/data/):")
+    print(f"   - blackbody: T = {fr['T_bb_K']:.5f} K, chi2/dof = {fr['chi2_bb']:.1f}/{fr['dof_bb']}")
+    print(f"   - grey body eps*B(T): eps - 1 = {fr['eps'] - 1:+.2e} +/- {fr['eps_err']:.1e} (statistical only)")
+    print(f"   - mu = {fr['mu']:+.1e} +/- {fr['mu_err']:.1e},  y = {fr['y']:+.1e} +/- {fr['y_err']:.1e}")
+    print(f"   - static tired light from redshift z gives eps = (1+z)^3: z < {fr['z_max_2sigma']:.1e} (2 sigma),")
+    print("     so the CMB cannot be redshifted light in a static, number-conserving universe.\n")
 
     # 3. Joint Pantheon+ (STAT+SYS) + DESI DR1 BAO
     print("3. Joint Pantheon+ (STAT+SYS full covariance) + DESI DR1 BAO (12 BAO data points):")
@@ -228,12 +238,10 @@ def main():
             row["dBIC"] = f"{r['BIC'] - bic_ref:+.2f}"
             w.writerow(row)
 
+    r_tl = results[2]
     print(
-        "\nEXEC_04 VERDICT:\n"
-        "  Static tired-light VSV-beta is decisively falsified by all 3 filters\n"
-        "  (SNIa time dilation >100 sigma, CMB FIRAS / Etherington, and Pantheon+ + DESI BAO).\n"
-        "  M12 MUST pivot to an expanding acoustic FLRW metric (superfluid Hubble flow),\n"
-        "  matching the Route B acoustic-metric unification already established in M08/M10."
+        f"\nSummary (computed): Pantheon+ + DESI BAO gives dAIC = {r_tl['AIC'] - aic_ref:+.1f} for static tired light "
+        f"vs flat FLRW; FIRAS limits a tired-light redshift of the CMB to z < {fr['z_max_2sigma']:.1e}."
     )
     print(f"Saved results to {out_csv}")
 

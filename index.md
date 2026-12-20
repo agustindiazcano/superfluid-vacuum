@@ -58,7 +58,7 @@
 ## M12
 **Title**: Cosmological Hard Filters (numerical; manuscript pending)
 
-**Content**: `M12/test_cosmology_hard_filters.py` confronts the static tired-light branch with SNIa time dilation (published summary value; significance under re-verification), the CMB blackbody/Etherington duality (theoretical argument only, no FIRAS data comparison yet; Lean `M12_StaticNoGo.lean`) and Pantheon+ STAT+SYS + DESI DR1 BAO (Delta AIC = +1724.82 versus flat LCDM). Verdict: pivot to an acoustic FLRW flow; a Hubble flow v = H r gives flat FLRW exactly (M00 v0.2).
+**Content**: `M12/test_cosmology_hard_filters.py` confronts the static tired-light branch with SNIa time dilation (published summary value; significance under re-verification), a fit of the published FIRAS monopole spectrum (`M12/firas_fit.py`; tired-light CMB redshift $z < 3.3\times10^{-5}$) plus the Etherington argument ( Lean `M12_StaticNoGo.lean`) and Pantheon+ STAT+SYS + DESI DR1 BAO (Delta AIC = +1724.82 versus flat LCDM). Verdict: pivot to an acoustic FLRW flow; a Hubble flow v = H r gives flat FLRW exactly (M00 v0.2).
 
 ## M13
 **Title**: Emergent Quantization Without Axiomatic Constitutive Profiles: Unifying the Dynamic-Vacuum Acoustic Model with the Volumetric Superfluid Vacuum (VSV)
