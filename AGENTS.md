@@ -110,7 +110,7 @@ superfluid-vacuum/
 | **M10** | [`M10/M10_acoustic_metric_lensing.tex`](M10/M10_acoustic_metric_lensing.tex) | *An Effective Acoustic Metric in a Saturated Superfluid Medium: Conditional Recovery of Light Deflection and Frame-Dragging Kinematics* | v0.4, condicional (flujos como hipotesis) |
 | **M11** | [`M11/M11_gravitational_memory.tex`](M11/M11_gravitational_memory.tex) | *A Hydrodynamic Reinterpretation of Gravitational Memory: Displacement Drift, Residual Vorticity, and BMS-like Symmetry in a Saturated Medium* | v0.2, reinterpretacion efectiva |
 | **M12** | [`M12/LIGHT2.py`](M12/LIGHT2.py) | *Cosmological Redshift & Pantheon+ Empirical Fit (STAT+SYS)* | Solo codigo/plots, manuscrito pendiente |
-| **M13** | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) | *Emergent Quantization Without Axiomatic Constitutive Profiles: Unifying the Dynamic-Vacuum Acoustic Model with the Volumetric Superfluid Vacuum (VSV)* | EoS explicita, errores de signo y dimensionales abiertos |
+| **M13** | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) | *Emergent Quantization Without Axiomatic Constitutive Profiles: Unifying the Dynamic-Vacuum Acoustic Model with the Volumetric Superfluid Vacuum (VSV)* | EoS explicita, signo ($0\le\beta<3/13$) y dimensiones ($w_Q$) corregidos |
 
 ---
 

@@ -306,13 +306,32 @@ The correct first-order result is \(\Delta\theta=\pi\alpha\), not
 \label{hyp:energy}
 We assume that the asymptotic vacuum pressure satisfies
 \begin{equation}
-    \Psi_{\mathrm{vac}}=\rho_0 c^2.
+    \Psi_{\mathrm{vac}}=\rho_0 c^2,
     \label{eq:Psi_vac}
 \end{equation}
-This relation is used here as a constitutive identification linking the
-background pressure scale to the effective propagation scale \(c\). It is not
-derived from the present paper's equations.
+where \(c = \sqrt{\mu_m/\rho_0}\) denotes the transverse shear wave speed of
+companion paper M9 (not the longitudinal barotropic sound speed). This relation
+is a constitutive identification linking the background pressure scale to the
+transverse propagation speed \(c\).
 \end{hypothesis}
+
+\begin{remark}[Longitudinal vs.\ transverse wave speed]
+\label{rem:soundspeed}
+For the polytropic equation of state \(P_m = \kappa \rho_m^\gamma\), the
+longitudinal barotropic sound speed is
+\[
+c_L^2 = \left.\frac{dP_m}{d\rho_m}\right|_{\rho_0}
+= \gamma \frac{\Psi_{\mathrm{vac}}}{\rho_0}
+= \gamma c^2.
+\]
+Identifying \(c_L = c\) would force \(\gamma = 1\), inconsistent with the
+Mercury matching value \(\gamma = 1/6\) derived below. Therefore, within this
+conditional closure, \(c\) must be interpreted strictly as the transverse shear
+speed of M9, while the polytropic sector carries a slower longitudinal speed
+\(c_L = c/\sqrt{6} \approx 0.408\,c\). Reconciling this compressible
+longitudinal mode with the macroscopic incompressibility constraint of M9
+remains an open problem.
+\end{remark}
 
 Using \eqref{eq:G_emergent}, we rewrite
 \[

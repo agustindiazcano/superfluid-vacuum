@@ -32,7 +32,8 @@
 \newtheorem{remark}[theorem]{Remark}
 
 % Custom commands
-\newcommand{\Pf}{\Pi}
+\newcommand{\Pf}{\widehat{\Pi}}
+\newcommand{\Pfc}{\Pi_c}
 \newcommand{\rsat}{\rho_{\mathrm{sat}}}
 \newcommand{\rfl}{\rho_{\mathrm{floor}}}
 \newcommand{\reff}{\rho_{\mathrm{eff}}}
@@ -63,22 +64,23 @@ with the Volumetric Superfluid Vacuum (VSV)}}
 
 \begin{abstract}
 The acoustic model of White et al.\ (2026) demonstrates that hydrogenic quantization can emerge
-from quadratic temporal dispersion in a dynamic vacuum, provided an \emph{ad hoc} constitutive
-profile for the inverse sound speed ($1/\cs^2 \propto 1/r$) is assumed. In this work we show that
-this profile does not need to be postulated. Modelling the vacuum as a superfluid substrate with a
-volumetric incompressibility floor $\Pf = 1/4$---the Volumetric Superfluid Vacuum (VSV)
-framework---the proton emerges as a hollow-core soliton. The regularised Plummer pressure potential
-of this structural defect \emph{analytically derives} the exact constitutive profile in the far
-field, eliminating the circular reasoning of White et al. Furthermore, we derive the non-linear
-acoustic coupling parameter $\Gamma$ (the vacuum Gr\"uneisen parameter) directly from the VSV
-equation of state, removing the last free parameter in the mapping. The result is a self-consistent,
-first-principles construction in which: (i) the Coulomb profile is a far-field theorem of elastic
-deformation energy; (ii) the $\reff \sim 1/r^4$ density law of White is a derived consequence, not
-a postulate; and (iii) the White model is recovered as the asymptotic limit $r \gg \sqrt{\Pf}$ of
-VSV. The physical basis for the superfluid vacuum analogy is grounded in experimental observations
-of He-4 and Bose--Einstein condensates, where topological defects generate effective acoustic
-metrics that mimic gravitational curvature---making the VSV ontology the most parsimonious
-extension consistent with known laboratory physics.
+from quadratic temporal dispersion in a dynamic vacuum, provided a constitutive profile for the
+inverse sound speed ($1/\cs^2 = A + C/r$) is assumed. In this work we formulate a conditional
+superfluid-medium realization within the Volumetric Superfluid Vacuum (VSV) framework, using a
+dimensionless incompressibility floor $\Pf = 1/4$ and a dimensional core scale $\Pfc = \Pi_0\Pf$
+($[\Pfc] = [\mathrm{length}^2]$). Given a Plummer-regularised pressure depression around a
+localized defect, we compute the linearised inverse sound speed and the non-linear acoustic
+coupling parameter $\Gamma_0$ directly from the VSV exclusion equation of state. We derive an
+explicit bound-state admissibility condition on the hard-core strength parameter,
+$0 \le \beta < (1-\Pf)/(3+\Pf) = 3/13$, required for $\Gamma_0 > 0$ (attractive Coulomb well,
+$C > 0$); for $\beta > 3/13$, the coupling flips sign and yields a repulsive profile without bound
+states. Furthermore, we show that the $1/r^4$ effective density profile arises specifically from
+the Madelung quantum-pressure (gradient) energy density $w_Q = \xi_h^2 |\nabla P_m|^2 / (2\rho_m \czero^2)$
+with healing length $\xi_h = \hbar/(2m\czero)$, which is dimensionally consistent ($\mathrm{J/m^3}$)
+and regular at $r=0$, while the bulk compressive energy density scales as $1/r^2$. The White
+et al.\ constitutive profiles are thus recovered conditionally in the asymptotic limit
+$r \gg \sqrt{\Pfc}$, shifting the $1/r$ input from the sound-speed ansatz to the static defect
+pressure potential.
 \end{abstract}
 
 \tableofcontents
@@ -204,38 +206,46 @@ $\Ucal'''(\rho) = -24\mu/(\rho-\rfl)^5$ and evaluating at $\rho = \rsat$ yields
 Eq.~\eqref{eq:Gamma0} after algebraic reduction using the definition of $\beta$.
 \end{proof}
 
-\begin{corollary}[Hard-Core Limit]
-In the limit $\beta \gg 1$, where the hard-core repulsion dominates the vacuum rigidity:
+\begin{corollary}[Bound-State Admissibility Condition]
+\label{cor:admissibility}
+Because a localized pressure depression has $\Delta P(r) < 0$, an attractive Coulombic well
+($C > 0$, corresponding to reduced sound speed near the defect) requires $\Gamma_0 > 0$. From
+Eq.~\eqref{eq:Gamma0}, this holds if and only if
 \begin{equation}
-  \Gamma_0 \xrightarrow{\beta\gg 1} -\frac{3+\Pf}{\rsat(1-\Pf)}.
+  0 \le \beta < \frac{1 - \Pf}{3 + \Pf}.
+  \label{eq:beta_bound}
 \end{equation}
-Inserting $\Pf = 1/4$:
+For the three-dimensional floor $\Pf = 1/4$, the admissible regime is
 \begin{equation}
-  \Gamma_0 \approx -\frac{13}{3\rsat}.
-  \label{eq:Gamma_limit}
+  0 \le \beta < \frac{3}{13} \approx 0.2308.
+  \label{eq:beta_bound_3d}
 \end{equation}
+Conversely, in the hard-core-dominated regime $\beta > 3/13$, one obtains $\Gamma_0 < 0$
+(approaching $\Gamma_0 \to -13/(3\rsat)$ as $\beta \to \infty$), which yields $C < 0$ (a repulsive
+$1/r$ barrier with no hydrogenic bound states).
 \end{corollary}
 
-This shows $\Gamma$ is \emph{not} a free parameter: it is a geometric consequence of the
-three-dimensional incompressibility floor $\Pf = 1/(D+1)$ with $D=3$.
+This condition restricts the equation of state to the harmonic-dominated regime
+$0 \le \beta < 3/13$ if the VSV substrate is to support attractive Coulombic acoustic modes.
 
 %=============================================================
-\section{Derivation of the Constitutive Profile (Eliminating the Ansatz)}
+\section{Conditional Recovery of the Constitutive Profile}
 %=============================================================
 
 \subsection{The Regularised Plummer Pressure Potential}
 
-In the VSV framework a mass concentration is not a point singularity but a structural defect
-(hollow-core soliton) that depresses the local vacuum pressure. The pressure field is the
-regularised Plummer potential~\cite{VSV_M12}:
+In the VSV framework, a localized mass defect is modeled by a finite-core pressure depression
+following the Plummer potential~\cite{VSV_M7}:
 \begin{equation}
-  P_m(r) = \Pvac - \frac{\Kcal M}{\sqrt{r^2 + \Pf}},
+  P_m(r) = \Pvac - \frac{\Kcal M}{\sqrt{r^2 + \Pfc}},
   \label{eq:Plummer}
 \end{equation}
-where $\Kcal$ is the vacuum stiffness, $M$ is the defect mass, and the core is regularised by
-$\sqrt{\Pf}$ rather than collapsing to zero. The perturbation is
+where $\Kcal$ ($[\Kcal] = [\mathrm{s}^{-2}]$) is the vacuum pressure-coupling stiffness, $M$ is
+the defect mass, and $\Pfc = \Pi_0 \Pf$ ($[\Pfc] = [\mathrm{length}^2]$) is the dimensional
+squared core scale (distinct from the dimensionless floor $\Pf = 1/4$). The pressure perturbation
+is
 \begin{equation}
-  \Delta P(r) = P_m(r) - \Pvac = -\frac{\Kcal M}{\sqrt{r^2 + \Pf}}.
+  \Delta P(r) = P_m(r) - \Pvac = -\frac{\Kcal M}{\sqrt{r^2 + \Pfc}} < 0.
 \end{equation}
 
 \subsection{First-Order Expansion of the Sound Speed}
@@ -243,133 +253,160 @@ $\sqrt{\Pf}$ rather than collapsing to zero. The perturbation is
 Expanding $\cs^2$ about the unperturbed vacuum to first order in $\Delta P$:
 \begin{equation}
   \cs^2(r) \approx \czero^2 + \Gamma_0\,\Delta P(r)
-           = \czero^2 - \frac{\Gamma_0\,\Kcal M}{\sqrt{r^2 + \Pf}}.
+           = \czero^2 - \frac{\Gamma_0\,\Kcal M}{\sqrt{r^2 + \Pfc}}.
   \label{eq:cs2_perturbed}
 \end{equation}
 
 \subsection{The Inverse Sound Speed Profile}
 
-Inverting Eq.~\eqref{eq:cs2_perturbed} and applying the binomial approximation
-(valid since $|\Gamma_0\,\Kcal M / \czero^2| \ll \sqrt{r^2+\Pf}$ at atomic scales):
-
+Inverting Eq.~\eqref{eq:cs2_perturbed} and applying the first-order binomial approximation
+(valid for $|\Gamma_0\,\Kcal M / \czero^2| \ll \sqrt{r^2+\Pfc}$):
 \begin{equation}
-  \frac{1}{\cs^2(r)} \approx \frac{1}{\czero^2} + \frac{\Gamma_0\,\Kcal M}{\czero^4\sqrt{r^2+\Pf}}.
+  \frac{1}{\cs^2(r)} \approx \frac{1}{\czero^2} + \frac{\Gamma_0\,\Kcal M}{\czero^4\sqrt{r^2+\Pfc}}.
   \label{eq:inv_cs2_regularized}
 \end{equation}
 
-\begin{theorem}[Far-Field Coulomb Profile]
+\begin{proposition}[Far-Field Coulomb Profile]
 \label{thm:coulomb}
-In the far-field regime $r \gg \sqrt{\Pf}$, Eq.~\eqref{eq:inv_cs2_regularized} reduces to
+In the far-field regime $r \gg \sqrt{\Pfc}$ and within the admissible regime
+$0 \le \beta < (1-\Pf)/(3+\Pf)$ (Corollary~\ref{cor:admissibility}), Eq.~\eqref{eq:inv_cs2_regularized}
+reduces to
 \begin{equation}
   \frac{1}{\cs^2(r)} \approx A + \frac{C}{r},
   \label{eq:coulomb_profile}
 \end{equation}
-with the physically derived constants
+with positive constants
 \begin{equation}
-  A = \frac{1}{\czero^2}, \qquad C = \frac{\Gamma_0\,\Kcal M}{\czero^4}.
+  A = \frac{1}{\czero^2} > 0, \qquad C = \frac{\Gamma_0\,\Kcal M}{\czero^4} > 0.
   \label{eq:AC_derived}
 \end{equation}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-For $r \gg \sqrt{\Pf}$: $\sqrt{r^2+\Pf} \approx r\sqrt{1+\Pf/r^2} \approx r$.
-Substitution into Eq.~\eqref{eq:inv_cs2_regularized} yields Eq.~\eqref{eq:coulomb_profile}.
+For $r \gg \sqrt{\Pfc}$, $\sqrt{r^2+\Pfc} = r\sqrt{1+\Pfc/r^2} \approx r$. Substitution into
+Eq.~\eqref{eq:inv_cs2_regularized} yields Eq.~\eqref{eq:coulomb_profile}, and
+Corollary~\ref{cor:admissibility} guarantees $\Gamma_0 > 0$, hence $C > 0$.
 \end{proof}
 
-\begin{remark}
-Equation~\eqref{eq:coulomb_profile} is precisely the constitutive ansatz of White
-et al.~\cite{White2026}, but here it is a derived asymptotic theorem. The constant $C$ is no longer
-a free fitting parameter: it is expressed in terms of the vacuum stiffness $\Kcal$, the defect mass
-$M$, the background sound speed $\czero$, and the Gr\"uneisen parameter $\Gamma_0$---all properties
-of the VSV substrate.
+\begin{remark}[Epistemological status]
+Equation~\eqref{eq:coulomb_profile} matches the constitutive form of White et al.~\cite{White2026},
+with $C$ expressed in terms of $(\czero, \Kcal, \Gamma_0, M)$. Note that the $1/r$ radial
+dependence is not created from nothing: it is inherited from the Plummer pressure potential
+\eqref{eq:Plummer}, which represents the static Green's function of a localized mass sink in
+three dimensions.
 \end{remark}
 
 %=============================================================
-\section{Derivation of the $\reff \sim 1/r^4$ Density Profile}
+\section{Quantum-Pressure Gradient Energy and the $\reff \sim 1/r^4$ Profile}
 %=============================================================
 
-White et al.\ additionally postulate an effective density $\rho(r) = \gamma/r^4$ for the near-field
-vacuum perturbation. We now derive this from the elastic deformation energy of the Plummer soliton.
+White et al.\ additionally introduce an effective near-field density profile $\rho(r) = \gamma/r^4$.
+To obtain a dimensionally consistent $1/r^4$ energy density in a dispersive superfluid, one must
+distinguish between the bulk compressive energy density and the gradient (quantum-pressure) energy
+density.
 
-\subsection{Elastic Deformation Energy Density}
+\subsection{Madelung Quantum-Pressure Energy Density}
 
-The local elastic energy density stored in the VSV substrate due to the static pressure gradient
-$\nabla P_m$ is
+In a superfluid of boson mass $m$ and mass density $\rho_m = m n$, the bulk compressive elastic
+energy density for a pressure perturbation $\Delta P$ is
 \begin{equation}
-  w(r) = \frac{|\nabla P_m(r)|^2}{2\rho_m\czero^2}.
+  w_{\mathrm{comp}}(r) = \frac{(\Delta P(r))^2}{2\rho_m \czero^2}
+  = \frac{\Kcal^2 M^2}{2\rho_m \czero^2 (r^2 + \Pfc)},
+\end{equation}
+which has units of $[\mathrm{J/m^3}]$ and decays as $1/r^2$ in the far field.
+
+By contrast, the Madelung quantum-pressure (gradient) energy density associated with spatial
+density variations is~\cite{Madelung1927,Pitaevskii2016}
+\begin{equation}
+  w_Q(r) = \frac{\hbar^2}{2m^2}|\nabla\sqrt{\rho_m}|^2
+         = \frac{\hbar^2}{8m^2\rho_m}|\nabla\rho_m|^2.
+\end{equation}
+Using the linear barotropic relation $\nabla P_m = \czero^2 \nabla\rho_m$ and defining the
+superfluid healing length
+\begin{equation}
+  \xi_h := \frac{\hbar}{2 m \czero}, \qquad [\xi_h] = [\mathrm{m}],
+  \label{eq:healing_length}
+\end{equation}
+the gradient energy density takes the dimensionally exact form
+\begin{equation}
+  w_Q(r) = \frac{\xi_h^2}{2\rho_m\czero^2}\,|\nabla P_m(r)|^2,
+  \qquad [w_Q] = [\mathrm{J/m^3}].
   \label{eq:energy_density}
 \end{equation}
 
 The gradient of the Plummer potential~\eqref{eq:Plummer} is
 \begin{equation}
-  \nabla P_m(r) = \frac{\Kcal M\,r}{(r^2+\Pf)^{3/2}}\,\hat{\mathbf{r}},
+  \nabla P_m(r) = \frac{\Kcal M\,r}{(r^2+\Pfc)^{3/2}}\,\hat{\mathbf{r}},
 \end{equation}
 so
 \begin{equation}
-  w(r) = \frac{\Kcal^2 M^2}{2\rho_m\czero^2}\,\frac{r^2}{(r^2+\Pf)^3}.
+  w_Q(r) = \frac{\xi_h^2\,\Kcal^2 M^2}{2\rho_m\czero^2}\,\frac{r^2}{(r^2+\Pfc)^3}.
   \label{eq:w_explicit}
 \end{equation}
 
-\subsection{Acoustic Mass Equivalence}
+\subsection{Effective Acoustic Mass Density}
 
-By the acoustic mass--energy equivalence $m = E/\czero^2$, the effective mass density imparted
-by the deformation field is
+Using the acoustic mass--energy correspondence $\reff^{(Q)} = w_Q/\czero^2$, the effective mass
+density carried by the gradient sector is
 \begin{equation}
-  \reff(r) = \frac{w(r)}{\czero^2} = \frac{\Kcal^2 M^2}{2\rho_m\czero^4}\,
-             \frac{r^2}{(r^2+\Pf)^3}.
+  \reff^{(Q)}(r) = \frac{w_Q(r)}{\czero^2}
+                 = \frac{\xi_h^2\,\Kcal^2 M^2}{2\rho_m\czero^4}\,
+                   \frac{r^2}{(r^2+\Pfc)^3},
+  \qquad [\reff^{(Q)}] = [\mathrm{kg/m^3}].
   \label{eq:reff_full}
 \end{equation}
 
-\begin{theorem}[Far-Field Density Law]
+\begin{proposition}[Far-Field $1/r^4$ Gradient-Density Law]
 \label{thm:density}
-In the far-field regime $r \gg \sqrt{\Pf}$:
+In the far-field regime $r \gg \sqrt{\Pfc}$:
 \begin{equation}
-  \reff(r) \approx \frac{\gamma}{r^4}, \qquad
-  \gamma = \frac{\Kcal^2 M^2}{2\rho_m\czero^4}.
+  \reff^{(Q)}(r) \approx \frac{\gamma_Q}{r^4}, \qquad
+  \gamma_Q = \frac{\xi_h^2\,\Kcal^2 M^2}{2\rho_m\czero^4},
+  \qquad [\gamma_Q] = [\mathrm{kg\cdot m}].
   \label{eq:rho_r4}
 \end{equation}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-For $r \gg \sqrt{\Pf}$: $(r^2+\Pf)^3 \approx r^6$.
-Substituting into Eq.~\eqref{eq:reff_full}: $\reff \approx (\Kcal^2 M^2/2\rho_m\czero^4)/r^4$.
+For $r \gg \sqrt{\Pfc}$, $(r^2+\Pfc)^3 \approx r^6$. Substituting into Eq.~\eqref{eq:reff_full}
+gives Eq.~\eqref{eq:rho_r4}. Dimensional verification: $[\xi_h^2 \Kcal^2 M^2 / (\rho_m \czero^4)]
+= \mathrm{m^2\cdot s^{-4}\cdot kg^2 / (kg\cdot m^{-3}\cdot m^4\cdot s^{-4})} = \mathrm{kg\cdot m}$,
+hence $[\gamma_Q / r^4] = \mathrm{kg/m^3}$.
 \end{proof}
 
 \begin{remark}
-The postulate $\rho(r) = \gamma/r^4$ of White et al.\ is thus derived as the far-field theorem of
-the elastic energy stored in the vacuum perturbation generated by a Plummer soliton. Furthermore,
-the full expression~\eqref{eq:reff_full} is \emph{regular at the origin}: as $r\to 0$,
-$\reff \to 0$, consistent with the hollow-core topology of the VSV soliton. White et al.'s
-postulated profile diverges at $r=0$; the VSV derivation cures this singularity naturally.
+Equation~\eqref{eq:reff_full} is regular at the origin ($\reff^{(Q)}(0) = 0$) because the Plummer
+gradient vanishes at $r=0$. Note that the $1/r^4$ scaling belongs specifically to the
+quantum-pressure gradient energy $w_Q$, whereas the bulk compressive energy $w_{\mathrm{comp}}$
+scales as $1/r^2$.
 \end{remark}
 
 %=============================================================
 \section{Recovery of the White et al.\ Model as an Asymptotic Limit}
 %=============================================================
 
-With Theorems~\ref{thm:coulomb} and~\ref{thm:density} established, we can state the main result
-of this paper precisely.
+With Propositions~\ref{thm:coulomb} and~\ref{thm:density} established, we summarize the
+conditional mapping between VSV and White et al.~\cite{White2026}.
 
-\begin{theorem}[VSV $\supset$ White]
+\begin{proposition}[Asymptotic Recovery of White et al.]
 \label{thm:main}
-The dynamic-vacuum acoustic model of White et al.~\cite{White2026} is the asymptotic limit
-$r \gg \sqrt{\Pf}$ of the VSV framework. Specifically:
+In the asymptotic regime $r \gg \sqrt{\Pfc}$ and for $0 \le \beta < 3/13$:
 \begin{enumerate}
-  \item[(i)] The constitutive profile $1/\cs^2 = A + C/r$ is the far-field expansion of the
-    regularised VSV inverse sound speed (Theorem~\ref{thm:coulomb}).
-  \item[(ii)] The density profile $\rho = \gamma/r^4$ is the far-field expansion of the elastic
-    deformation energy density of the Plummer soliton (Theorem~\ref{thm:density}).
-  \item[(iii)] The constants $A$, $C$, and $\gamma$ are not free parameters but derived functions
-    of the VSV substrate properties $(\czero, \Kcal, \Gamma_0, \rho_m, M)$.
-  \item[(iv)] The hydrogenic isospectrality result of White et al.\ is preserved: the quadratic
-    dispersion $\omega = Dq^2$ maps the Coulomb operator to the Rydberg ladder with a single
-    reduced-mass calibration.
+  \item[(i)] The inverse sound-speed profile $1/\cs^2 = A + C/r$ with $C > 0$ follows from the
+    linearised VSV equation of state applied to the Plummer potential (Proposition~\ref{thm:coulomb}).
+  \item[(ii)] The $\rho \sim \gamma_Q/r^4$ profile follows from the Madelung quantum-pressure
+    energy density of the same Plummer gradient (Proposition~\ref{thm:density}).
+  \item[(iii)] The constants $A$, $C$, and $\gamma_Q$ are expressed in terms of the substrate
+    parameters $(\czero, \Kcal, \Gamma_0, \rho_m, \xi_h, M)$.
+  \item[(iv)] The hydrogenic isospectrality result of White et al.\ is preserved: quadratic
+    dispersion $\omega = Dq^2$ maps the attractive Coulombic operator ($C > 0$) to the Rydberg
+    ladder once calibrated to the reduced mass.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
-The VSV framework thus recovers the White et al.\ constitutive profiles in the
-asymptotic limit $r \gg \sqrt{\Pf}$, subject to the open sign and dimensional
-consistency checks noted in the repository audit.
+The VSV framework thus recovers the White et al.\ constitutive profiles in the asymptotic limit
+$r \gg \sqrt{\Pfc}$, conditional on the Plummer defect potential and the bound-state constraint
+$0 \le \beta < 3/13$.
 
 %=============================================================
 \section{Physical Basis: Superfluid Analogy and Experimental Grounding}
@@ -459,44 +496,38 @@ of this general hydrodynamics.
 \subsection{Limitations}
 
 \begin{enumerate}
-  \item[\textbf{L1.}] The ratio $\beta = \mu/\lambda\rsat^4(1-\Pf)^4$ is internal to VSV but has
-    not yet been independently measured. Until $\beta$ is fixed by a separate observable, the
-    magnitude of $\Gamma_0$ retains a residual dependence on the EoS parameters.
+  \item[\textbf{L1.}] The dimensionless hard-core ratio
+    $\beta = 6\mu / [\lambda\rsat^4(1-\Pf)^4]$ is constrained to $0 \le \beta < 3/13$ for
+    attractive bound states (Corollary~\ref{cor:admissibility}), but its exact value is not yet
+    fixed by an independent observable.
 
-  \item[\textbf{L2.}] The derivation is non-relativistic. Extension to the full Lorentz-covariant
-    regime requires coupling the Plummer metric to the VSV acoustic tensor, connecting to M12.
+  \item[\textbf{L2.}] The derivation is non-relativistic and adopts the Plummer defect potential
+    \eqref{eq:Plummer} as input. Reconciling this exclusion equation of state with the polytropic
+    closure of M8 and the incompressible transverse sector of M9 remains open.
 
   \item[\textbf{L3.}] Conjectures~\ref{conj:finestructure} and~\ref{conj:spin} are not yet
-    theorems: the Widnall--Tsai numerical computation remains open (see M5 Action Plan).
+    theorems: the Widnall--Tsai numerical computation remains open (see M5).
 \end{enumerate}
 
 %=============================================================
 \section{Conclusion}
 %=============================================================
 
-The dynamic-vacuum acoustic model of White et al.~(2026) identifies a physically correct intuition:
-the quantum vacuum behaves as a dispersive medium, and quantization emerges from its acoustic
-properties rather than being imposed axiomatically. However, the constitutive profile
-$1/\cs^2 = A + C/r$ is introduced without microscopic justification, rendering the construction
-circular.
-
-We have shown that this circularity is resolved by the VSV framework, in which:
+We have formulated a conditional superfluid-medium mapping for the dynamic-vacuum acoustic model
+of White et al.~(2026) within the VSV framework:
 \begin{itemize}
-  \item The vacuum is a superfluid substrate with incompressibility floor $\Pf = 1/(D+1)$,
-    grounded in the experimental analogy with superfluid He-4 and BEC.
-  \item The proton is a hollow-core Plummer soliton, not a point charge.
-  \item The Coulomb profile and the $1/r^4$ density law are far-field theorems of elastic
-    deformation, not postulates.
-  \item The Gr\"uneisen coupling $\Gamma$ is analytically derived, not fitted.
+  \item The exclusion equation of state with dimensionless floor $\Pf = 1/4$ fixes the acoustic
+    coupling $\Gamma_0$ in terms of the hard-core ratio $\beta$, yielding an explicit bound-state
+    admissibility window $0 \le \beta < 3/13$ for an attractive Coulomb well ($C > 0$).
+  \item With the dimensional core scale $\Pfc = \Pi_0\Pf$ in the Plummer potential, the far-field
+    limit $r \gg \sqrt{\Pfc}$ recovers $1/\cs^2 = A + C/r$ with $C > 0$.
+  \item The $1/r^4$ density profile is recovered dimensionally from the Madelung quantum-pressure
+    gradient energy density $w_Q = \xi_h^2 |\nabla P_m|^2 / (2\rho_m \czero^2)$ (while the bulk
+    compressive energy density scales as $1/r^2$), remaining finite at $r=0$.
 \end{itemize}
 
-The principle of parsimony dictates that if a model reproduces all results of a previous model
-\emph{and} derives the assumptions that the previous model left unexplained, the former is
-preferred. The VSV framework meets this criterion with respect to White et al.~(2026).
-
-The programme of connecting VSV to the full Standard Model spectrum, deriving the fine-structure
-constant geometrically, and coupling the acoustic metric to the relativistic VSV tensor remains
-open and constitutes the research agenda of the M-series manuscripts.
+Unifying this exclusion equation of state with the macroscopic gravitational and electromagnetic
+sectors of the M-series remains the main open technical task.
 
 %=============================================================
 \begin{thebibliography}{99}
@@ -538,14 +569,19 @@ L.~Pitaevskii and S.~Stringari,
 (Oxford University Press, Oxford, 2016).
 
 \bibitem{VSV_M1}
-B.~N.~Nacer and L.~B.~Diaz-Cano,
-``Volumetric Superfluid Vacuum: Foundational Framework (M1),''
-Zenodo (2024).
+A.~Diaz-Cano and L.~B.~Diaz-Cano,
+``An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors (M1),''
+preprint (2026).
+
+\bibitem{VSV_M7}
+A.~Diaz-Cano and L.~B.~Diaz-Cano,
+``A Regularized Pressure Potential in a Superfluid-Medium Interaction Model (M7),''
+preprint (2026).
 
 \bibitem{VSV_M12}
-B.~N.~Nacer and L.~B.~Diaz-Cano,
-``Cosmological Redshift and Metric Emergence in the VSV Framework (M12),''
-Zenodo (2025).
+A.~Diaz-Cano and L.~B.~Diaz-Cano,
+``Cosmological Redshift and Pantheon+ Empirical Fit in the VSV Framework (M12),''
+preprint (2026).
 
 \end{thebibliography}
 

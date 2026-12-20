@@ -14,21 +14,16 @@ Actualmente el sustrato cambia de ecuación de estado según el paper:
 
 **Qué falta:** derivar los tres regímenes (onda transversal sin modo longitudinal, estratificación débil post-newtoniana y perfil acústico $1/c_s^2$) como límites controlados de **una sola ecuación de estado / acción efectiva**.
 
-### 1.2 Contradicción termodinámica interna en M08 ($\gamma = 1/6$ vs. $c_s = c$)
-En M08 se combinan simultáneamente:
-1. $P_m = \kappa \rho_m^\gamma$ con $\gamma = 1/6 \approx 0.167$,
-2. $\Psi_{\mathrm{vac}} = \rho_0 c^2$ (Lema de escala de energía),
-3. $c_s = c$.
+### 1.2 Tension longitudinal vs. transversal en M08 ($\gamma = 1/6$)
+En M08 (`Remark 4.1`, corregido) se separo explicitamente la velocidad transversal $c = \sqrt{\mu_m/\rho_0}$ (de M09) de la velocidad longitudinal barotropica $c_L = \sqrt{\gamma \Psi_{\mathrm{vac}}/\rho_0} = c/\sqrt{6} \approx 0.408\,c$, eliminando la contradiccion algebraica $c_s = c \implies \gamma = 1$. Queda abierto reconciliar la existencia de este modo longitudinal compresible $c_L$ con la restriccion de incompresibilidad macroscopica de M09.
 
-En termodinámica de fluidos barotrópicos, $c_s^2 = dP_m/d\rho_m = \gamma P_m/\rho_m = \gamma c^2$. Para que $c_s = c$ se requiere $\gamma = 1$, no $\gamma = 1/6$. Hay que resolver si $c$ es exclusivamente la velocidad transversal ($\sqrt{\mu_m/\rho_m}$) desacoplada de la compresibilidad longitudinal, y en ese caso justificar por qué $\Psi_{\mathrm{vac}} = \rho_0 c^2$ en vez de $\rho_0 c_L^2$.
-
-### 1.3 Errores matemáticos abiertos en M13 (`M13/M13_emergent_quantization.tex`)
-- **Error dimensional en Ec. (15)–(18):** la densidad de energía elástica se escribe como $w(r) = |\nabla P_m(r)|^2/(2\rho_m c_0^2)$, que tiene unidades de $\mathrm{J/m^5}$ en vez de $\mathrm{J/m^3}$ (sobra $\mathrm{m}^{-2}$). En acústica, la densidad de energía elástica es $(\Delta P)^2/(2\rho_m c_0^2)$, lo que produce $1/r^2$ y no $1/r^4$.
-- **Error de signo en $\Gamma_0$ (Teorema 2.1 y Ec. 12):** en el límite *hard-core* ($\beta \gg 1$), $\Gamma_0 \approx -13/(3\rho_{\mathrm{sat}}) < 0$. Con $\Delta P < 0$ cerca del protón, esto da $C = \Gamma_0 \mathcal{K} M / c_0^4 < 0$, es decir un potencial de Coulomb **repulsivo** (sin estados ligados ni espectro del hidrógeno).
-- **Mezcla de unidades de $\Pi$:** en la misma sección $\Pi = 1/4$ se usa adimensional (Ec. 7) y con dimensiones de $\mathrm{m}^2$ ($\sqrt{r^2 + \Pi}$ en Ec. 10).
+### 1.3 Errores matematicos corregidos en M13 (`M13/M13_emergent_quantization.tex`)
+- **Corregido (dimensiones en Ec. 15-18):** se reemplazo $w = |\nabla P_m|^2/(2\rho_m c_0^2)$ ($\mathrm{J/m^5}$) por la densidad de energia de presion cuantica de Madelung $w_Q = \xi_h^2 |\nabla P_m|^2 / (2\rho_m c_0^2)$ con longitud de coherencia $\xi_h = \hbar/(2m c_0)$, dimensionally exacta ($\mathrm{J/m^3}$) y con $[\gamma_Q/r^4] = \mathrm{kg/m^3}$. Se distingue explicitamente de la energia compresiva bulk $w_{\mathrm{comp}} = (\Delta P)^2/(2\rho_m c_0^2) \propto 1/r^2$.
+- **Corregido (signo de $\Gamma_0$ en Corolario 2.1):** se reemplazo el limite *hard-core* ($\beta \gg 1$, que daba $\Gamma_0 < 0$ y un potencial repulsivo $C < 0$ sin estados ligados) por la condicion de admisibilidad de estados ligados $0 \le \beta < (1-\widehat{\Pi})/(3+\widehat{\Pi}) = 3/13 \approx 0.2308$, que garantiza $\Gamma_0 > 0$ y $C > 0$.
+- **Corregido (notacion $\widehat{\Pi}$ vs. $\Pi_c$ y bibliografia):** se separo $\widehat{\Pi} = 1/4$ (adimensional) de $\Pi_c = \Pi_0 \widehat{\Pi}$ ($[\mathrm{m}^2]$), se corrigio el factor $6$ faltante en $\beta$ en L1, y se reemplazo `B.~N.~Nacer` por `A.~Diaz-Cano` en la bibliografia.
 
 ### 1.4 Circularidad en resultados clave
-- **M06 (`M06/M06_pressure_interaction_law.tex`, Prop. 7.1):** la identidad exacta $F_{\mathrm{micro}}^{(\mathrm{sat})} = F_{UG}^{(0)}$ es tautológica porque $T_{\mathrm{ref}}^2$ se define despejándolo de la misma condición de continuidad de presión que luego se vuelve a sustituir (cancelando $\omega_{\mathrm{spin}}$).
+- **M06 (`M06/M06_pressure_interaction_law.tex`, Prop. 7.1):** `Remark 7.1` ahora aclara explicitamente que la identidad $F_{\mathrm{micro}}^{(\mathrm{sat})} = F_{UG}^{(0)}$ es una identidad algebraica de autoconsistencia (por despejar y sustituir $T_{\mathrm{ref}}^2$), no una derivacion dinamica independiente.
 - **M08 (`M08/M08_polytropic_perihelion.tex`):** $\gamma = 1/6$ ya fue rebajado correctamente a *identificación condicional* (ajuste a Mercurio) y limpiado de $\phi$, pero sigue sin derivación independiente desde M01/M02/M13.
 - **M10 (`M10/M10_acoustic_metric_lensing.tex`):** el campo de flujo rotacional $\mathbf{v}_{\mathrm{rot}} = \frac{2G}{c^2 r^3}(\mathbf{J}\times\mathbf{r})$ ya está etiquetado explícitamente como hipótesis en v0.4, pero derivar su coeficiente desde dinámica del medio sigue abierto.
 
