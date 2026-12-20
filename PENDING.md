@@ -27,9 +27,9 @@ Leyenda:
 
 ## 🟡 Importante / Desarrollo
 
-- [ ] **Ejecutar benchmark galactico contra catalogo real SPARC (candidato `M14`)** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
-  - [ ] Auditar los simuladores locales del usuario (Sistema Solar de fluidos y rotacion/masa galactica).
-  - [ ] Comparar VSV vs. MOND vs. $\Lambda$CDM (NFW) sobre 175 galaxias SPARC ($\chi^2/\mathrm{dof}$, AIC, BIC y dispersion RAR) sin romper el Sistema Solar.
+- [ ] **Completar benchmark galactico SPARC (`M14`) y comparar contra NFW** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
+  - [x] Importados 176 archivos reales de SPARC (`M14/SPARC_MassModels/`) y ejecutado `M14/sparc_benchmark.py` (3389 puntos radiales: VSV 1p logra `RMSE=22.81 km/s`, `RAR=0.1955 dex`, $\Delta\mathrm{BIC}=-199.4$ vs. MOND RAR 1p; BTFR pendiente $0.2598 \pm 0.0081$).
+  - [ ] Agregar comparacion directa contra halo NFW (2 parametros/galaxia) y resolver la cota de Cassini en el Sistema Solar (la funcion de interpolacion simple `g*(g-g_bar)=g_bar*g_sat` deja $\Delta g \approx g_{\mathrm{sat}} \sim 10^{-10}\,\mathrm{m/s^2}$ en Saturno; requiere transicion exponencial o apantallamiento mas rapido en $g \gg g_{\mathrm{sat}}$).
 - [ ] **Verificar cotas de invariancia de Lorentz y principio de equivalencia debil:**
   - [ ] Dispersión de fotones de alta energia (Fermi-LAT GRB) en el sector transversal de `M00`/`M09`.
   - [ ] Universalidad de caida libre (MICROSCOPE $< 10^{-15}$) para la definicion $V_d = m/\rho_m$ en `M07`.

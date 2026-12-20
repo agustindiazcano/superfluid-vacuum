@@ -33,6 +33,16 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
      - `plans/EXEC_04_COSMOLOGY_HARD_TESTS.md` (dilatacion temporal SNIa, CMB FIRAS, DESI BAO -> aceptar o pivotar `M12`).
    - Actualizado `PENDING.md` integrando todos los bloqueantes de nivel arXiv/PRD.
 
+6. **Auditoria de 6 repositorios locales e importacion de SPARC (`M14`):**
+   - Auditadas 6 carpetas externas (`phi-attractor`, `cosmic-fluid-mass-estimator` [vacio], `mass`, `voids`, `superfluid_theory`, `astrophysics-data-simulations`). Descartados scripts con *data leakage* (`sparc_mass15/17.py` que usaban `mass_log` dentro de la prediccion) y archivos pesados (8.99 GB FITS).
+   - Importado el catalogo real completo **SPARC** (176 archivos, 194 KB) a `M14/SPARC_MassModels/` y creado [`M14/sparc_benchmark.py`](M14/sparc_benchmark.py).
+   - Resultados reales sobre 175 galaxias (3389 puntos radiales, 1 parametro global, cero halos de materia oscura):
+     - Newton (bariones): `chi2/dof = 188.55`, `RMSE = 58.62 km/s`, `RAR = 0.3087 dex`.
+     - MOND RAR (1p, $a_0 = 1.213\times 10^{-10}\,\mathrm{m/s^2}$): `chi2/dof = 20.67`, `RMSE = 22.83 km/s`, `RAR = 0.1960 dex`, `BIC = 70033.5`.
+     - VSV saturacion (1p, $g_{\mathrm{sat}} = 1.173\times 10^{-10}\,\mathrm{m/s^2}$): `chi2/dof = 20.61`, `RMSE = 22.81 km/s`, `RAR = 0.1955 dex`, `BIC = 69834.1` ($\Delta\mathrm{BIC} = -199.4$ frente a MOND RAR).
+     - BTFR (`Table1.mrt`, 87 galaxias Q=1): pendiente `0.2598 +/- 0.0081`, `R = 0.9614`.
+     - Alerta fisica registrada: la ley simple $g(g-g_{\mathrm{bar}})=g_{\mathrm{bar}}g_{\mathrm{sat}}$ deja $\Delta g/g \approx 2\times 10^{-8}$ en 1 AU y $\Delta g \approx 10^{-10}\,\mathrm{m/s^2}$ en Saturno (tensa cotas de Cassini; requiere interpolacion de corte mas rapido en $g \gg g_{\mathrm{sat}}$).
+
 ---
 
 ## Proximo paso recomendado al retomar

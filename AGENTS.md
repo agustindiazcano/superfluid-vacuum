@@ -108,6 +108,9 @@ superfluid-vacuum/
 │   └── M12_pantheon_fit_v*.png         # Graficos de resultados (ultimo: v4)
 ├── M13/                                # M13: Cuantizacion emergente y EoS explicita
 │   └── M13_emergent_quantization.tex
+├── M14/                                # M14: Benchmark galactico SPARC (175 galaxias, 3389 puntos)
+│   ├── sparc_benchmark.py
+│   └── SPARC_MassModels/               # Catalogo real SPARC (Table1.mrt + 175 *_rotmod.dat)
 ├── verification/                       # Suite SymPy/SciPy/pytest (test_vsv_math.py)
 ├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_04)
 └── formal/                             # Pruebas formales en Lean 4 (VSVFormal, lake build)
@@ -144,6 +147,7 @@ superfluid-vacuum/
 | **M11** | [`M11/M11_gravitational_memory.tex`](M11/M11_gravitational_memory.tex) | *A Hydrodynamic Reinterpretation of Gravitational Memory: Displacement Drift, Residual Vorticity, and BMS-like Symmetry in a Saturated Medium* | v0.2, reinterpretacion efectiva |
 | **M12** | [`M12/LIGHT2.py`](M12/LIGHT2.py) | *Cosmological Redshift & Pantheon+ Empirical Fit (STAT+SYS)* | Solo codigo/plots, manuscrito pendiente |
 | **M13** | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) | *Emergent Quantization Without Axiomatic Constitutive Profiles: Unifying the Dynamic-Vacuum Acoustic Model with the Volumetric Superfluid Vacuum (VSV)* | EoS explicita, signo ($0\le\beta<3/13$) y dimensiones ($w_Q$) corregidos |
+| **M14** | [`M14/sparc_benchmark.py`](M14/sparc_benchmark.py) | *SPARC Galactic Rotation Curve Benchmark (175 galaxies, 3389 radial points)* | Codigo + datos reales SPARC, manuscrito pendiente |
 
 ---
 
