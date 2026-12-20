@@ -304,14 +304,33 @@ A\,I_\nu(ka)+B\,K_\nu(ka)-C\,K_m(ka)=0.
 
 \subsection{Kinematic-dynamic matching at the outer wall}
 
-As a first effective closure, we impose
+From the linearized Euler radial and azimuthal momentum equations in the
+annulus with base swirl \(V_0\), eliminating the azimuthal velocity
+perturbation \(u_\theta\) at \(r=a\) gives
+\[
+i\rho\,\Omega_a\,\Lambda_a\,u_r^{\mathrm{ann}}(a)
+=
+\frac{dP_{\mathrm{ann}}}{dr}(a)
+-
+\chi\,P_{\mathrm{ann}}(a),
+\]
+where the dimensionally consistent inverse-length coupling \(\chi\) and the
+dimensionless Rayleigh factor \(\Lambda_a\) are
+\begin{equation}
+\label{eq:chi_lambda}
+\chi := \frac{2mV_0}{a^2\Omega_a} \quad ([\chi]=[\mathrm{m}^{-1}]),
+\qquad
+\Lambda_a := 1 - \frac{2V_0^2}{a^2\Omega_a^2} \quad ([\Lambda_a]=1).
+\end{equation}
+Matching radial velocity continuity across the outer wall \(r=a\) against the
+irrotational exterior (under the same local Doppler scale) yields
 \begin{equation}
 \label{eq:bc3}
 \frac{dP_{\mathrm{ann}}}{dr}(a)
-+
-\frac{2V_0}{a\Omega_a}P_{\mathrm{ann}}(a)
+-
+\chi\,P_{\mathrm{ann}}(a)
 =
-\frac{dP_{\mathrm{ext}}}{dr}(a).
+\Lambda_a\,\frac{dP_{\mathrm{ext}}}{dr}(a).
 \end{equation}
 
 Using
@@ -322,18 +341,15 @@ Using
 \end{equation}
 equation \eqref{eq:bc3} becomes
 \begin{equation}
-A\Bigl[kI_\nu'(ka)+\chi I_\nu(ka)\Bigr]
+A\Bigl[kI_\nu'(ka)-\chi I_\nu(ka)\Bigr]
 +
-B\Bigl[kK_\nu'(ka)+\chi K_\nu(ka)\Bigr]
+B\Bigl[kK_\nu'(ka)-\chi K_\nu(ka)\Bigr]
 -
-C\,kK_m'(ka)
+C\,\Lambda_a\,kK_m'(ka)
 =
 0,
 \end{equation}
-where
-\begin{equation}
-\chi:=\frac{2V_0}{a\Omega_a}.
-\end{equation}
+where every term in the matching condition has dimensions of \([\mathrm{m}^{-1}]\).
 
 \section{The Matching Matrix and Dispersion Determinant}
 
@@ -355,9 +371,9 @@ M=
 \begin{pmatrix}
 I_\nu(k\kappa a) & K_\nu(k\kappa a) & 0 \\[4pt]
 I_\nu(ka) & K_\nu(ka) & -K_m(ka) \\[4pt]
-kI_\nu'(ka)+\chi I_\nu(ka) &
-kK_\nu'(ka)+\chi K_\nu(ka) &
--kK_m'(ka)
+kI_\nu'(ka)-\chi I_\nu(ka) &
+kK_\nu'(ka)-\chi K_\nu(ka) &
+-\Lambda_a\,kK_m'(ka)
 \end{pmatrix}.
 \end{equation}
 

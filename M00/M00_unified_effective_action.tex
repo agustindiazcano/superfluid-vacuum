@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\title{\textbf{An Effective Unified Action for the Saturated Superfluid Vacuum:}\\
+\textbf{Transverse Shear, Longitudinal Bogoliubov Dispersion, and Open Couplings}}
+
+\author{
+    Agustin Diaz-Cano \quad Lucas Benjamin Diaz-Cano \\[8pt]
+    \small $^1$National Technological University (UTN) \quad $^2$Independent Researcher \\[10pt]
+    \small ORCID (Agustin): \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X} \\
+    \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
+}
+
+\date{Version 0.1 --- March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Prior modular notes in the Volumetric Superfluid Vacuum (VSV) program employed
+separate constitutive closures for the transverse electromagnetic sector (M09),
+the polytropic post-Newtonian correction (M08), and the exclusion-potential
+acoustic quantization sector (M13). This note introduces a single macroscopic
+effective Lagrangian density $\mathcal{L}_{\mathrm{VSV}}$ combining
+MacCullagh-type rotational elasticity, the VSV exclusion potential
+$\mathcal{U}(\rho)$ with dimensionless floor $\widehat{\Pi} = 1/4$, and the
+Madelung quantum-pressure gradient term.
+
+By applying Helmholtz decomposition $\mathbf{u} = \mathbf{u}_\parallel + \mathbf{u}_\perp$
+to the linearized equations of motion about a uniform background $\rho_0$, we
+show that: (i) the transverse sector decouples automatically and satisfies the
+source-free vacuum Maxwell system with speed $c = \sqrt{\mu_m/\rho_0}$;
+(ii) the longitudinal sector obeys the Bogoliubov dispersion relation
+$\omega^2 = c_L^2 k^2 + (\hbar^2 / 4m^2)k^4$ with barotropic sound speed
+$c_L^2 = \rho_0 \mathcal{U}''(\rho_0)$ and bound-state Gr\"uneisen window
+$0 \le \beta < 3/13$; and (iii) the Madelung gradient term generates the
+dimensionally consistent $1/r^4$ effective density profile of M13.
+
+We also delimit explicitly what $\mathcal{L}_{\mathrm{VSV}}$ does not yet
+resolve: the geometric origin of $\widehat{\Pi}=1/4$ remains an external
+closure (M01, M03), and reconciling the longitudinal speed $c_L$ with both the
+M08 polytropic fit ($\gamma = 1/6$) and M09 macroscopic incompressibility
+remains an open problem.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+A recurring structural limitation of the early VSV M-series (M06--M13) is the
+use of distinct medium equations of state across different papers:
+strict incompressibility in M09, a polytropic closure $P_m = \kappa\rho_m^\gamma$
+with $\gamma = 1/6$ in M08, and an explicit hard-core exclusion potential
+$\mathcal{U}(\rho)$ in M13.
+
+The purpose of M00 is to place these linearized regimes inside a single
+effective continuum action so that shared parameters, exact decouplings, and
+remaining cross-sector tensions are visible in one place.
+
+\section{Effective Unified Lagrangian Density}
+
+We model the macroscopic state of the substrate by a continuous displacement
+field $\mathbf{u}(\mathbf{r},t)$ (with velocity $\mathbf{v} = \partial_t\mathbf{u}$)
+and a mass density field $\rho(\mathbf{r},t) = \rho_0 + \delta\rho(\mathbf{r},t)$
+obeying linearized continuity $\delta\rho = -\rho_0 (\nabla\cdot\mathbf{u})$.
+
+\begin{definition}[Unified VSV Effective Lagrangian]
+\label{def:L_unified}
+The effective Lagrangian density of the saturated superfluid substrate is
+\begin{equation}
+    \mathcal{L}_{\mathrm{VSV}}
+    =
+    \frac{1}{2}\rho|\partial_t \mathbf{u}|^2
+    - \frac{1}{2}\mu_m |\nabla \times \mathbf{u}|^2
+    - \mathcal{U}(\rho)
+    - \frac{\hbar^2}{8 m^2 \rho}|\nabla \rho|^2,
+    \label{eq:L_unified}
+\end{equation}
+where $\mu_m > 0$ is the MacCullagh rotational shear modulus, $m$ is the
+effective constituent boson mass, and $\mathcal{U}(\rho)$ is the VSV exclusion
+potential density of M13:
+\begin{equation}
+    \mathcal{U}(\rho)
+    =
+    \frac{\lambda}{2}(\rho - \rho_0)^2
+    + \frac{\mu}{(\rho - \widehat{\Pi}\rho_0)^2},
+    \qquad \widehat{\Pi} = \frac{1}{4}, \quad \lambda, \mu > 0.
+    \label{eq:U_excl}
+\end{equation}
+\end{definition}
+
+Expanding \eqref{eq:L_unified} to quadratic order in $\mathbf{u}$ and
+$\delta\rho = -\rho_0\nabla\cdot\mathbf{u}$ around the uniform equilibrium
+$\rho = \rho_0$ yields
+\begin{equation}
+    \mathcal{L}_{\mathrm{VSV}}^{(2)}
+    =
+    \frac{1}{2}\rho_0 |\partial_t \mathbf{u}|^2
+    - \frac{1}{2}\mu_m |\nabla \times \mathbf{u}|^2
+    - \frac{1}{2}\rho_0 c_L^2 (\nabla\cdot\mathbf{u})^2
+    - \frac{\hbar^2 \rho_0}{8 m^2} |\nabla(\nabla\cdot\mathbf{u})|^2,
+    \label{eq:L_quad}
+\end{equation}
+where the longitudinal barotropic sound speed squared is
+\begin{equation}
+    c_L^2 := \rho_0 \mathcal{U}''(\rho_0)
+           = \rho_0 \lambda (1 + \beta),
+    \qquad
+    \beta := \frac{6\mu}{\lambda \rho_0^4 (1 - \widehat{\Pi})^4}.
+    \label{eq:cL}
+\end{equation}
+
+\section{Helmholtz Decomposition and Sector Decoupling}
+
+By Helmholtz's theorem for decaying fields on $\mathbb{R}^3$, decompose
+$\mathbf{u} = \mathbf{u}_\parallel + \mathbf{u}_\perp$ with
+$\nabla \times \mathbf{u}_\parallel = 0$ and $\nabla \cdot \mathbf{u}_\perp = 0$.
+
+\begin{proposition}[Transverse Sector: Vacuum Maxwell System (M09)]
+\label{prop:transverse}
+Varying \eqref{eq:L_quad} with respect to $\mathbf{u}_\perp$ yields
+\begin{equation}
+    \rho_0 \partial_t^2 \mathbf{u}_\perp + \mu_m \nabla \times (\nabla \times \mathbf{u}_\perp) = 0.
+    \label{eq:transverse_eom}
+\end{equation}
+Taking the divergence of \eqref{eq:transverse_eom} gives
+$\partial_t^2(\nabla\cdot\mathbf{u}_\perp) = 0$ identically; thus the
+transverse condition $\nabla\cdot\mathbf{u}_\perp = 0$ is preserved dynamically
+without an auxiliary Lagrange multiplier. Identifying $\mathbf{A}=\xi\mathbf{u}_\perp$,
+$\mathbf{E}=-\partial_t\mathbf{A}$, and $\mathbf{B}=\nabla\times\mathbf{A}$
+recovers the source-free vacuum Maxwell equations with speed
+$c = \sqrt{\mu_m/\rho_0}$.
+\end{proposition}
+
+\begin{proposition}[Longitudinal Sector: Bogoliubov Dispersion (M13)]
+\label{prop:longitudinal}
+Varying \eqref{eq:L_quad} with respect to $\mathbf{u}_\parallel$ (with
+$\delta\rho = -\rho_0\nabla\cdot\mathbf{u}_\parallel$) gives the fourth-order
+dispersive wave equation
+\begin{equation}
+    \partial_t^2 (\delta\rho)
+    - c_L^2 \nabla^2 (\delta\rho)
+    + \frac{\hbar^2}{4 m^2} \nabla^4 (\delta\rho) = 0.
+    \label{eq:bogoliubov_pde}
+\end{equation}
+For plane waves $\delta\rho \propto e^{i(\mathbf{k}\cdot\mathbf{r}-\omega t)}$,
+this yields the Bogoliubov dispersion relation
+\begin{equation}
+    \omega^2 = c_L^2 k^2 + \frac{\hbar^2}{4 m^2} k^4.
+    \label{eq:bogoliubov_disp}
+\end{equation}
+\end{proposition}
+
+\begin{corollary}[Gr\"uneisen Sign Window and Gradient Energy (M13)]
+From \eqref{eq:U_excl}, the nonlinear acoustic coupling
+$\Gamma_0 = (c_L^{-2} \partial c_L^2/\partial\rho)_{\rho_0}$ satisfies
+$\Gamma_0 > 0$ (attractive Coulombic well for $\Delta P < 0$) if and only if
+$0 \le \beta < (1-\widehat{\Pi})/(3+\widehat{\Pi}) = 3/13$. Moreover, the last
+term in \eqref{eq:L_unified} directly provides the Madelung gradient energy
+density $w_Q = \frac{\xi_h^2}{2\rho_0 c_L^2}|\nabla P|^2$ ($\xi_h = \hbar/(2m c_L)$)
+used in M13.
+\end{corollary}
+
+\section{Relation to Gravity, Acoustic Metric, and Open Tensions}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Newtonian limit (M07) and contact regime (M06):} Coupling a
+    localized structural sink to the static longitudinal sector yields the
+    pressure gradient driving the Archimedes interaction $\mathbf{F} = -\nabla P V_d$
+    with $G = \mathcal{K}/\rho_0$. Deriving the finite-core Plummer profile
+    directly from the nonlinear Euler--Lagrange equation of \eqref{eq:U_excl}
+    remains open.
+    \item \textbf{Polytropic perihelion tension (M08):} In \eqref{eq:L_quad},
+    the transverse speed $c = \sqrt{\mu_m/\rho_0}$ and the longitudinal speed
+    $c_L = \sqrt{\rho_0\mathcal{U}''(\rho_0)}$ are independent parameters.
+    While this removes the contradiction $c_L = c \implies \gamma = 1$,
+    reconciling the M08 effective polytropic slope ($\gamma = 1/6$, $c_L = c/\sqrt{6}$)
+    with both the M13 window $0 \le \beta < 3/13$ and observational bounds on
+    longitudinal vacuum modes remains open.
+    \item \textbf{Optical acoustic metric (M10) and memory (M11):} Perturbing
+    the transverse sector on a nontrivial background flow $\mathbf{v}_0(\mathbf{r})$
+    generates the Painlev\'e--Gullstrand acoustic line element conditionally on
+    the background flow profiles.
+    \item \textbf{External closures:} The exclusion floor $\widehat{\Pi}=1/4$
+    (M01, M03), vortex stability (M05), and cosmological redshift tests (M12)
+    are not yet derived dynamically from \eqref{eq:L_unified}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{M01} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{An Exclusion Floor in Incompressible Media (M01)}, preprint, 2026.
+\bibitem{M08} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{A Polytropic Medium Correction to Emergent Newtonian Gravity (M08)}, preprint, 2026.
+\bibitem{M09} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium (M09)}, preprint, 2026.
+\bibitem{M13} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{Emergent Quantization Without Axiomatic Constitutive Profiles (M13)}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}
