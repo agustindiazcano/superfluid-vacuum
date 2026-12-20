@@ -30,6 +30,10 @@ Leyenda:
 - [ ] **Completar benchmark galactico SPARC (`M14`) y comparar contra NFW** -> ver [`plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md`](plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md):
   - [x] Importados 176 archivos reales de SPARC (`M14/SPARC_MassModels/`) y ejecutado `M14/sparc_benchmark.py` (3389 puntos radiales: VSV 1p logra `RMSE=22.81 km/s`, `RAR=0.1955 dex`, $\Delta\mathrm{BIC}=-199.4$ vs. MOND RAR 1p; BTFR pendiente $0.2598 \pm 0.0081$).
   - [ ] Agregar comparacion directa contra halo NFW (2 parametros/galaxia) y resolver la cota de Cassini en el Sistema Solar (la funcion de interpolacion simple `g*(g-g_bar)=g_bar*g_sat` deja $\Delta g \approx g_{\mathrm{sat}} \sim 10^{-10}\,\mathrm{m/s^2}$ en Saturno; requiere transicion exponencial o apantallamiento mas rapido en $g \gg g_{\mathrm{sat}}$).
+- [ ] **Ejecutar benchmarks del Sistema Solar (JAX/DE421) y masa galactica (JADES/COSMOSWeb)** -> ver [`plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`](plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md):
+  - [x] Creados `experiments/solar_system/solar_system_benchmark_jax.py` (0 parametros por planeta contra NASA JPL DE421) y `experiments/galactic_mass/cosmosweb_mass_benchmark.py` (sin *data leakage*, `*.fits`/`*.bsp` en `.gitignore`).
+  - [ ] Ejecutar el benchmark JAX del Sistema Solar sobre `de421.bsp` (10 anos), sumar geodesicas 1PN de `M10` (Ruta B) y guardar tabla de RMS en km.
+  - [ ] Correr el benchmark limpio sobre `COSMOSWeb_mastercatalog_v1.fits` y `hlsp_jades_...fits` locales y guardar CSV resumido.
 - [ ] **Verificar cotas de invariancia de Lorentz y principio de equivalencia debil:**
   - [ ] Dispersión de fotones de alta energia (Fermi-LAT GRB) en el sector transversal de `M00`/`M09`.
   - [ ] Universalidad de caida libre (MICROSCOPE $< 10^{-15}$) para la definicion $V_d = m/\rho_m$ en `M07`.
@@ -43,8 +47,8 @@ Leyenda:
 
 ## 🟢 Mejora / Higiene
 
-- [ ] **Recompilar PDFs desactualizados:** compilar PDFs actualizados de `M00`, `M05`-`M11` y `M13` tras las ediciones v0.4.
+- [x] **Sincronizados `VSV/vsv_foundations_short.tex` y `VSV/vsv_foundations_extended.tex` (v0.4):** eliminado $\phi$ de la ley macroscopica de fuerza, agregada cobertura de `M00`, `M12`-`M14`, `SymPy` y `Lean 4`, y marcado el DOI de Zenodo como `Reserved DOI`.
+- [ ] **Recompilar PDFs desactualizados:** compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M11` y `M13` tras las ediciones v0.4.
 - [ ] **Limpiar formato roto en `index.md` y corregir `extract_info.py`:** varios titulos en `index.md` tienen `\textbf{` sin cerrar por la regex del script.
-- [ ] **Sincronizar `VSV/vsv_foundations_short.tex` y `VSV/vsv_foundations_extended.tex`:** revisar menciones antiguas a $\phi$ en gravedad y confirmar resolucion del DOI de Zenodo (`10.5281/zenodo.19011253`).
-- [ ] **Limpiar guiones largos (`---`) en prosa de `.tex` antiguos (`M01`-`M09`, `M11`, `VSV`):** alinearlos gradualmente con la regla de estilo de [`AGENTS.md`](AGENTS.md).
+- [ ] **Limpiar guiones largos (`---`) restantes en prosa de `.tex` antiguos (`M01`-`M09`, `M11`):** alinearlos gradualmente con la regla de estilo de [`AGENTS.md`](AGENTS.md).
 - [ ] **Mover scripts sueltos de la raiz (`bottle.py`, `bottle2.py`, `test.py`) a `experiments/`:** ordenar la raiz del repositorio y actualizar las rutas en `AGENTS.md` y `README.md`.

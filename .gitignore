@@ -20,8 +20,10 @@ venv/
 # Lean 4 build artifacts
 formal/.lake/
 
-# Large media / local videos
+# Large media, catalogs, and ephemerides
 *.mp4
+*.fits
+*.bsp
 
 # OS / Editor
 .DS_Store

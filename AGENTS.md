@@ -45,7 +45,7 @@ Leer antes de editar o redactar cualquier documento:
 - [`README.md`](README.md): resumen publico del programa, estructura actual y limites.
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): reglas metodologicas obligatorias (18 reglas: parsimonia, falsabilidad, etiquetado de claims).
 - [`PLAN.md`](PLAN.md): hoja de ruta tecnica en 4 fases (correcciones, accion unificada M00, derivaciones numericas, validacion Lean 4 / SymPy).
-- [`plans/`](plans/): planes de ejecucion detallados para cerrar brechas de estandar arXiv/PRD (`EXEC_01` a `EXEC_04`).
+- [`plans/`](plans/): planes de ejecucion detallados para cerrar brechas de estandar arXiv/PRD (`EXEC_01` a `EXEC_05`).
 - [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de todo lo pendiente.
 - [`LAST_CONTEXT.md`](LAST_CONTEXT.md): resumen del ultimo estado y punto de partida para retomar sesiones.
 - [`index.md`](index.md): indice con resumenes/abstracts de `VSV` y la serie `M01`-`M13`.
@@ -112,7 +112,8 @@ superfluid-vacuum/
 │   ├── sparc_benchmark.py
 │   └── SPARC_MassModels/               # Catalogo real SPARC (Table1.mrt + 175 *_rotmod.dat)
 ├── verification/                       # Suite SymPy/SciPy/pytest (test_vsv_math.py)
-├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_04)
+├── experiments/                        # Benchmarks JAX Sistema Solar (DE421) y masa galactica (FITS)
+├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_05)
 └── formal/                             # Pruebas formales en Lean 4 (VSVFormal, lake build)
 ```
 
@@ -131,8 +132,8 @@ superfluid-vacuum/
 
 | Modulo | Archivo principal | Titulo | Estado |
 | :--- | :--- | :--- | :--- |
-| **VSV (short)** | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) | *Volumetric Superfluid Vacuum (VSV): A Lightweight Conceptual Prior-Art Record* | v0.3, prior-art conceptual |
-| **VSV (ext)** | [`VSV/vsv_foundations_extended.tex`](VSV/vsv_foundations_extended.tex) | *Volumetric Superfluid Vacuum (VSV): An Extended Conceptual Prior-Art Record* | v0.3, prior-art extendido |
+| **VSV (short)** | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) | *Volumetric Superfluid Vacuum (VSV): A Lightweight Conceptual Prior-Art Record* | v0.4, sincronizado con M00-M14 y sin $\phi$ en gravedad |
+| **VSV (ext)** | [`VSV/vsv_foundations_extended.tex`](VSV/vsv_foundations_extended.tex) | *Volumetric Superfluid Vacuum (VSV): An Extended Conceptual Prior-Art Record* | v0.4, sincronizado con M00-M14 y sin $\phi$ en gravedad |
 | **M00** | [`M00/M00_unified_effective_action.tex`](M00/M00_unified_effective_action.tex) | *An Effective Unified Action for the Saturated Superfluid Vacuum: Transverse Shear, Longitudinal Bogoliubov Dispersion, and Open Couplings* | v0.1, accion cuadratica unificada |
 | **M01** | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) | *An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors* | Compilado PDF, condicional |
 | **M02** | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) | *Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$* | Compilado PDF, condicional |

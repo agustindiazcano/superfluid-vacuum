@@ -26,7 +26,7 @@
     \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
 }
 
-\date{Version 0.3 --- March 2026}
+\date{Version 0.4, March 2026}
 
 \newtheorem{remark}{Remark}
 
@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{center}
-\small DOI: \href{https://doi.org/10.5281/zenodo.19011253}{10.5281/zenodo.19011253}
+\small Reserved DOI: \href{https://doi.org/10.5281/zenodo.19011253}{10.5281/zenodo.19011253}
 \end{center}
 
 \begin{abstract}
@@ -395,7 +395,7 @@ attempt to use the same substrate across microphysical and macrophysical
 domains.
 
 That distinction --- between generic medium background and specifically VSV
-architecture --- is essential to the honesty and usefulness of the present
+architecture) is essential to the precision and usefulness of the present
 prior-art note.
 
 \section{Transition to the Next Part}
@@ -577,11 +577,13 @@ structures, compact objects, interaction kernels, and cosmological extremes.
 The framework therefore treats finite-core organization as a general ontological
 discipline, not a local technical correction.
 
-\subsection*{4. Non-resonant structure as a stability principle}
+\subsection*{4. Non-resonant structure as a vortex-stability hypothesis}
 
 A fourth distinctive element is the conceptual role given to non-resonant
-organization, including the repeated use of golden-ratio-based or otherwise
-non-resonant closures in recurrent and vortical structures. Whether every such
+organization in confined vortical structures (M04--M05). In the updated v0.4
+architecture, golden-ratio/KAM non-resonance closures are isolated strictly to
+this internal vortex-stability subproblem and removed from macroscopic
+gravitational and thermodynamic laws (M06--M10). Whether every such
 closure ultimately survives further scrutiny is a separate question. What
 matters here is that VSV systematically treats resonance avoidance as a real
 structural ingredient of stability, rather than as a secondary aesthetic motif.
@@ -1843,6 +1845,26 @@ into propagation, residual structure, and asymptotic or wave-related phenomena.
 In the architecture of the program, these notes are important because they test
 whether the framework can genuinely remain cross-domain, rather than succeeding
 only in a narrow gravitational niche.
+
+\subsection*{M00 and M12--M14: unified action, empirical benchmarks, and formal verification}
+
+Beyond M01--M11, the program now includes:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{M00:} a unified effective action combining MacCullagh
+    rotational elasticity, the exclusion potential $\mathcal{U}(\rho)$, and
+    Madelung quantum pressure;
+    \item \textbf{M12:} empirical cosmological testing against Pantheon+SH0ES
+    with full STAT+SYS covariance (with SNIa time dilation, CMB, and BAO
+    tracked as open filters);
+    \item \textbf{M13:} explicit exclusion EoS with the bound-state Gr\"uneisen
+    window $0 \le \beta < 3/13$ and dimensionally consistent Madelung
+    quantum-pressure energy density $w_Q \propto 1/r^4$;
+    \item \textbf{M14:} a 175-galaxy SPARC radial rotation-curve benchmark
+    comparing Newtonian baryons, MOND RAR, and 1-parameter VSV saturation;
+    \item \textbf{Formal and symbolic verification:} automated SymPy/SciPy
+    tests (\texttt{verification/}) and Lean~4 proofs (\texttt{formal/})
+    certifying the algebraic cores of M01, M03, M07, and M13.
+\end{enumerate}
 
 \subsection*{Why the modular form matters}
 

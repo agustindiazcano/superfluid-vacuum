@@ -25,7 +25,7 @@
     \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
 }
 
-\date{Version 0.3 --- March 2026}
+\date{Version 0.4, March 2026}
 
 \newtheorem{remark}{Remark}
 
@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{center}
-\small DOI: \href{https://doi.org/10.5281/zenodo.19011253}{10.5281/zenodo.19011253}
+\small Reserved DOI: \href{https://doi.org/10.5281/zenodo.19011253}{10.5281/zenodo.19011253}
 \end{center}
 
 \begin{abstract}
@@ -95,9 +95,9 @@ organization capable of generating those effects.
 
 \section{Research Context and Prior Traditions}
 
-The central intuition of VSV --- namely, that the vacuum may be more
+The central intuition of VSV (namely, that the vacuum may be more
 fruitfully modeled as a structured physical medium than as an empty passive
-background --- does not emerge in isolation. It belongs to a broader family of
+background) does not emerge in isolation. It belongs to a broader family of
 research traditions that have explored related ideas from different directions.
 
 First, the analogue-gravity program has shown that fluid systems, condensates,
@@ -121,9 +121,9 @@ by Sinha, Sivaram, and Sudarshan, the condensed-matter and emergent-vacuum
 program associated with Volovik, and more recent superfluid-vacuum approaches
 such as that of Zloshchastiev.
 
-Third, condensate-based and hydrodynamic quantum analogues --- including
+Third, condensate-based and hydrodynamic quantum analogues (including
 Bose--Einstein-condensate models, pilot-wave hydrodynamics, walking-droplet
-systems, and related resonant-wave platforms --- have reinforced the broader
+systems, and related resonant-wave platforms) have reinforced the broader
 methodological lesson that phenomena often regarded as intrinsically mysterious
 at the formal level may sometimes admit more concrete mechanical
 interpretations when a structured medium is introduced.
@@ -221,8 +221,9 @@ substrate may be used to interpret, within a unified picture, the following:
     \item finite-core regularization through an incompressibility or exclusion
     floor, replacing divergent point-like singularities by saturated states;
 
-    \item non-resonant geometric organization, including a privileged role for
-    golden-ratio closures in recurrent or vortical structures;
+    \item non-resonant geometric organization, restricted specifically to the
+    internal vortex-ring stability subproblem (M04--M05) and not applied as a
+    multiplicative factor in macroscopic gravitational laws;
 
     \item dark-matter-like phenomenology as an emergent consequence of pressure
     gradients, flow organization, and large-scale medium structure rather than
@@ -501,7 +502,6 @@ S            &: \text{local saturation variable},\\
 S_{\max}     &: \text{maximum saturation level},\\
 \rho_m       &: \text{medium density},\\
 \omega       &: \text{local vorticity, spin, or rotational scale},\\
-\phi         &: \text{geometric phase factor, often associated with the golden ratio},\\
 \nu          &: \text{effective viscosity or damping scale},\\
 \Psi_{\mathrm{vac}} &: \text{vacuum pressure scale}.
 \end{align*}
@@ -534,14 +534,14 @@ is always the same: interaction and structure remain finite near the core.
 
 A generic interaction pattern of the framework is that the force response is
 proportional to a pressure gradient, a displaced or effective coupling volume,
-and a geometric modulation factor. In symbolic form:
+and a regime-dependent regularizing kernel. In symbolic form:
 \[
 \mathbf{F}_{\mathrm{eff}}
 \propto
--(\nabla P_m)\,V_d\,\mathcal{R}(r,\Pi,\phi),
+-(\nabla P_m)\,V_d\,\mathcal{R}(r,\Pi),
 \]
 where $\mathcal{R}$ denotes a regularizing or closure factor depending on the
-specific regime under study.
+specific regime under study (with no golden-ratio factor in macroscopic gravity).
 
 \subsection*{Saturation and exclusion closures}
 
@@ -558,13 +558,33 @@ level, this is recorded simply as the idea that the medium may support both
 long-range and finite-range effective regimes depending on its state and the
 sector under consideration.
 
-\subsection*{Non-resonant geometric closure}
+\subsection*{Non-resonant geometric closure (vortex subproblem only)}
 
-The framework also includes geometric closures associated with non-resonant
-organization of recurrent or vortical structures. In the companion work this is
-expressed in more detail through golden-ratio constructions. Here it is enough
-to note that VSV links stability not only to energy and geometry, but also to
-resonance structure.
+Within the confined vortex-ring branch (M04--M05), the framework also studies
+Diophantine/KAM-type non-resonant phase closures as a testable spectral
+stability hypothesis. This closure is isolated from macroscopic gravity and
+thermodynamics (M06--M10).
+
+\section{Program Coverage and Verification Infrastructure (M00--M14)}
+
+The technical M-series accompanying this conceptual record currently spans:
+\begin{itemize}
+    \item \textbf{M00:} unified macroscopic effective action combining
+    MacCullagh rotational elasticity, the exclusion potential $\mathcal{U}(\rho)$,
+    and Madelung quantum pressure.
+    \item \textbf{M01--M05:} exclusion floor ($\widehat{\Pi}=1/4$), Helmholtz/Yukawa
+    screening, Kepler void bound, and hollow-core vortex stability.
+    \item \textbf{M06--M11:} pressure-driven gravity, Plummer regularization,
+    conditional perihelion correction ($\gamma=1/6$), vacuum Maxwell sector,
+    kinematic acoustic metric, and hydrodynamic gravitational memory.
+    \item \textbf{M12--M14:} empirical Pantheon+SH0ES (STAT+SYS) cosmological
+    test (M12), explicit exclusion EoS with bound-state Gr\"uneisen window
+    $0 \le \beta < 3/13$ and Madelung $1/r^4$ gradient density (M13), and the
+    175-galaxy SPARC rotation-curve benchmark (M14).
+    \item \textbf{Verification:} automated symbolic and dimensional tests in
+    \texttt{verification/test\_vsv\_math.py} (SymPy/SciPy/pytest) and formal
+    proofs in Lean~4 (\texttt{formal/VSVFormal/}) covering M01, M03, M07, and M13.
+\end{itemize}
 
 \section{Phenomena Covered by the Framework}
 

@@ -43,6 +43,11 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
      - BTFR (`Table1.mrt`, 87 galaxias Q=1): pendiente `0.2598 +/- 0.0081`, `R = 0.9614`.
      - Alerta fisica registrada: la ley simple $g(g-g_{\mathrm{bar}})=g_{\mathrm{bar}}g_{\mathrm{sat}}$ deja $\Delta g/g \approx 2\times 10^{-8}$ en 1 AU y $\Delta g \approx 10^{-10}\,\mathrm{m/s^2}$ en Saturno (tensa cotas de Cassini; requiere interpolacion de corte mas rapido en $g \gg g_{\mathrm{sat}}$).
 
+7. **Sincronizacion de `VSV/` (v0.4) y benchmarks limpios (`EXEC_05`):**
+   - Actualizados `VSV/vsv_foundations_short.tex` y `VSV/vsv_foundations_extended.tex` a v0.4: eliminado $\phi$ de la fuerza macroscopica, agregada cobertura de `M00`, `M12`-`M14`, `SymPy` y `Lean 4`, DOI marcado como `Reserved DOI`, y limpiados guiones largos y `honesty`.
+   - Auditado `VLU_test05/galactic_engine.py`: generaba datos sinteticos (*mock*) desde su propia formula VL para compararse contra MOND/LCDM; descartado frente al benchmark real SPARC de `M14`.
+   - Agregados `*.fits` y `*.bsp` a `.gitignore`, y creados `experiments/solar_system/solar_system_benchmark_jax.py` (0 parametros por planeta contra NASA JPL DE421), `experiments/galactic_mass/cosmosweb_mass_benchmark.py` (split 50/50 sin *data leakage*) y `plans/EXEC_05_SOLAR_SYSTEM_AND_MASS_BENCHMARKS.md`.
+
 ---
 
 ## Proximo paso recomendado al retomar
