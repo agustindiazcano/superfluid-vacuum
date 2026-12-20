@@ -33,7 +33,7 @@
     \small ORCID (Lucas): \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}
 }
 
-\date{Version 0.1 --- March 2026}
+\date{Version 0.2, December 2026}
 
 \begin{document}
 
@@ -61,9 +61,14 @@ dimensionally consistent $1/r^4$ effective density profile of M13.
 
 We also delimit explicitly what $\mathcal{L}_{\mathrm{VSV}}$ does not yet
 resolve: the geometric origin of $\widehat{\Pi}=1/4$ remains an external
-closure (M01, M03), and reconciling the longitudinal speed $c_L$ with both the
-M08 polytropic fit ($\gamma = 1/6$) and M09 macroscopic incompressibility
-remains an open problem.
+closure (M01, M03). Version 0.2 adds the organizing structure shared by all
+modules: a short-range amplitude sector (static density response screened at
+the healing length, M01--M07, M13) and a long-range phase sector (gapless flow
+$\mathbf{v} = \nabla\theta$, M07 far field, M08 Route~B, M10--M12, M14). It
+also records two consistency conditions that link them: the Bernoulli
+pressure of the inflow reproduces the $1/r$ pressure of M07 with
+$\mathcal{K} = G\rho_0$, and Cassini requires either $\mu_m \propto \rho$ or
+$c_L \gtrsim 147\,c$.
 \end{abstract}
 
 \tableofcontents
@@ -72,11 +77,12 @@ remains an open problem.
 
 \section{Introduction}
 
-A recurring structural limitation of the early VSV M-series (M06--M13) is the
+A recurring structural limitation of the early VSV M-series (M06--M13) was the
 use of distinct medium equations of state across different papers:
 strict incompressibility in M09, a polytropic closure $P_m = \kappa\rho_m^\gamma$
-with $\gamma = 1/6$ in M08, and an explicit hard-core exclusion potential
-$\mathcal{U}(\rho)$ in M13.
+with $\gamma = 1/6$ in M08 v0.5 (falsified against DE421 and replaced by
+acoustic-metric geodesics in M08 v0.6), and an explicit hard-core exclusion
+potential $\mathcal{U}(\rho)$ in M13.
 
 The purpose of M00 is to place these linearized regimes inside a single
 effective continuum action so that shared parameters, exact decouplings, and
@@ -195,25 +201,105 @@ used in M13.
     with $G = \mathcal{K}/\rho_0$. Deriving the finite-core Plummer profile
     directly from the nonlinear Euler--Lagrange equation of \eqref{eq:U_excl}
     remains open.
-    \item \textbf{Polytropic perihelion tension (M08):} In \eqref{eq:L_quad},
-    the transverse speed $c = \sqrt{\mu_m/\rho_0}$ and the longitudinal speed
-    $c_L = \sqrt{\rho_0\mathcal{U}''(\rho_0)}$ are independent parameters.
-    While this removes the contradiction $c_L = c \implies \gamma = 1$,
-    reconciling the M08 effective polytropic slope ($\gamma = 1/6$, $c_L = c/\sqrt{6}$)
-    with both the M13 window $0 \le \beta < 3/13$ and observational bounds on
-    longitudinal vacuum modes remains open.
+    \item \textbf{Perihelion (M08, resolved in v0.6):} the polytropic slope
+    $\gamma = 1/6$ and $c_L = c/\sqrt{6}$ are no longer used. Massive bodies
+    follow timelike geodesics of the M10 acoustic metric, which gives
+    $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$ and $43''$/century with
+    no free parameter. In \eqref{eq:L_quad}, $c$ and $c_L$ remain independent;
+    their relation is now constrained by Section~\ref{sec:sectors}.
     \item \textbf{Optical acoustic metric (M10) and memory (M11):} Perturbing
     the transverse sector on a nontrivial background flow $\mathbf{v}_0(\mathbf{r})$
     generates the Painlev\'e--Gullstrand acoustic line element conditionally on
     the background flow profiles.
     \item \textbf{External closures:} The exclusion floor $\widehat{\Pi}=1/4$
-    (M01, M03), vortex stability (M05), and cosmological redshift tests (M12)
-    are not yet derived dynamically from \eqref{eq:L_unified}.
+    (M01, M03), vortex stability (M05), and the galactic closure of M14
+    ($g_{\mathrm{sat}}$, $g_{\mathrm{cut}}$) are not yet derived dynamically
+    from \eqref{eq:L_unified}. The static tired-light branch of M12 is
+    falsified (EXEC\_04).
 \end{enumerate}
+
+\section{Two Sectors: Short-Range Amplitude and Long-Range Phase}
+\label{sec:sectors}
+
+Writing the condensate in Madelung form $\psi = \sqrt{\rho}\,e^{i\theta}$,
+with $\mathbf{v} = (\hbar/m)\nabla\theta$, separates two physically distinct
+responses of the same medium.
+
+\begin{proposition}[Static screening is not a dynamical gap]
+\label{prop:screening}
+For a static external potential $V_{\mathrm{ext}}$, the linearized density
+response obeys
+$c_L^2\,\delta\rho - \frac{\hbar^2}{4m^2}\nabla^2\delta\rho = -\rho_0 V_{\mathrm{ext}}$,
+whose Green's function decays as $e^{-r/\xi}/r$ with
+$\xi = \hbar/(2mc_L)$. The same operator yields the gapless dynamical branch
+\eqref{eq:bogoliubov_disp}, $\omega \to c_L k$ as $k \to 0$.
+\end{proposition}
+
+Hence the amplitude sector is short range in its \emph{static} response, which
+is the common content of the exclusion floor (M01--M03), the Yukawa operator of
+M02, the regular core of M07 (\texttt{verification/solve\_m07\_core\_bvp.py}) and
+the quantization profiles of M13. It does not by itself produce $1/r$ gravity
+(\texttt{formal/VSVFormal/M00\_YukawaSeparation.lean}), and the Lean result
+must be read as static screening, not as a massive phonon.
+
+\begin{proposition}[Phase sector and the Newtonian pressure of M07]
+\label{prop:bernoulli}
+A steady irrotational inflow $\mathbf{v} = -\sqrt{2\mu/r}\,\hat{\mathbf{r}}$
+(M10) obeys the Bernoulli relation $h(\rho) + \tfrac12 v^2 = \mathrm{const}$,
+which gives
+\begin{equation}
+    \Delta P(r) = -\frac{\rho_0\,\mu}{r},
+    \qquad
+    \frac{\delta\rho}{\rho_0} = -\frac{\mu}{r\,c_L^2}.
+\end{equation}
+This is the far field of the M07 pressure $\Psi_{\mathrm{vac}} - \mathcal{K}M/r$
+with $\mathcal{K} = G\rho_0$, i.e.\ the identification $G = \mathcal{K}/\rho_0$
+of M07. The Archimedes force $-\nabla P\,V_d$ with $V_d = m/\rho_0$ is then
+$-G M m/r^2$.
+\end{proposition}
+
+The long-range sector is therefore the phase flow, not the density amplitude.
+The same flow structure appears in M08 (geodesics), M10 (metric), M11
+(Lagrangian drift), M12 and M14.
+
+\begin{proposition}[Hubble flow is flat FLRW]
+\label{prop:flrw}
+For $\mathbf{v} = H(t)\,\mathbf{r}$, the substitution
+$\mathbf{r} = a(t)\boldsymbol{\chi}$ with $\dot a/a = H$ turns the acoustic
+line element $-c^2dt^2 + |d\mathbf{r} - \mathbf{v}\,dt|^2$ into
+$-c^2dt^2 + a(t)^2|d\boldsymbol{\chi}|^2$, and the Euler acceleration of the
+flow is $(\ddot a/a)\,\mathbf{r}$. This is the starting point of the M12 pivot.
+\end{proposition}
+
+\begin{remark}[Consistency conditions linking the sectors]
+\label{rem:consistency}
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Transverse speed.} With $c^2 = \mu_m(\rho)/\rho$ and
+    $s = d\ln\mu_m/d\ln\rho$, the Bernoulli stratification of
+    Proposition~\ref{prop:bernoulli} gives
+    $\gamma_{\mathrm{eff}} = 1 - (1-s)c^2/(2c_L^2)$
+    (\texttt{verification/test\_ppn\_m00.py}). Cassini requires
+    $|1-s|\,c^2/c_L^2 < 4.6\times10^{-5}$: either $\mu_m \propto \rho$ or
+    $c_L \gtrsim 147\,c$, which leaves the causal window $\alpha \le 1$ of
+    \texttt{M00\_StabilityCausality.lean}. We adopt $\mu_m \propto \rho$ as the
+    working hypothesis; deriving it is open.
+    \item \textbf{Mass flux.} Both the inflow ($\nabla\cdot\mathbf{v} \propto -r^{-3/2}$)
+    and the Hubble flow ($\nabla\cdot\mathbf{v} = 3H$) require a source term
+    in the continuity equation. The two fluxes balance at
+    $r_0 = (2\mu/H_0^2)^{1/3}$, about $1.4\,\mathrm{Mpc}$ for
+    $1.5\times10^{12}\,M_\odot$, the scale of the Local Group zero-velocity
+    surface. Superposing the flows gives the McVittie metric.
+    \item \textbf{No spin-2 sector.} \eqref{eq:L_quad} propagates one spin-0
+    and one spin-1 mode. Gravitational waves with two tensor polarizations,
+    the quadrupole formula of binary pulsars and $|c_{\mathrm{GW}} - c|/c < 10^{-15}$
+    (GW170817) are not yet accounted for. This is the main structural gap of
+    the gravity sector.
+\end{enumerate}
+\end{remark}
 
 \begin{thebibliography}{99}
 \bibitem{M01} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{An Exclusion Floor in Incompressible Media (M01)}, preprint, 2026.
-\bibitem{M08} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{A Polytropic Medium Correction to Emergent Newtonian Gravity (M08)}, preprint, 2026.
+\bibitem{M08} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{Mercury's Perihelion in VSV: A No-Go Theorem for Static Polytropic Closures and the Acoustic-Metric Geodesic Route (M08)}, preprint, 2026.
 \bibitem{M09} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium (M09)}, preprint, 2026.
 \bibitem{M13} A.~Diaz-Cano and L.~B.~Diaz-Cano, \emph{Emergent Quantization Without Axiomatic Constitutive Profiles (M13)}, preprint, 2026.
 \end{thebibliography}

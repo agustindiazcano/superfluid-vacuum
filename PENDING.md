@@ -17,6 +17,9 @@ Leyenda:
   - [x] Verificados $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$, perihelio $42.98''$/siglo y nueva cota Cassini del factor conforme $|\eta| < 1.15\times 10^{-5}$ (`verification/test_ppn_m00.py`, 5 passed, agregado al CI).
   - [ ] Hulse-Taylor: calcular $\dot{P}_b$ con modo longitudinal con brecha ($m_L = 1/\xi_h$) y confirmar supresion de radiacion dipolar escalar.
   - [ ] Derivar el flujo PG $\mathbf{v}(r) \propto r^{-1/2}$ desde `M00` (hoy viola continuidad con $\rho$ uniforme: requiere sumidero distribuido).
+- [ ] **Sector spin-2 ausente en `M00`** (ver [`plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md`](plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md) §3.6): sin el, no hay ondas gravitacionales tensoriales, formula de cuadrupolo (Hulse-Taylor) ni GW170817. Bloquea todo test de pulsares y GW.
+- [ ] **Condicion Bernoulli-Cassini** (`M00` Remark consistency, `M08` Remark Bernoulli): justificar $\mu_m \propto \rho$ (velocidad de la luz independiente de la estratificacion) o aceptar $c_L \gtrsim 147\,c$ y revisar `M00_StabilityCausality.lean`.
+- [ ] **`M14` como ecuacion de campo (QUMOND) con EFE:** hoy es algebraica e identica a MOND "simple" para $g \ll g_{\mathrm{cut}}$; re-correr DF2/DF4 y SPARC con la version de campo.
 - [x] **Derivar el perfil de nucleo finito sin postular Plummer a mano (`M07` + `M00`)** -> ver [`plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md`](plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md):
   - [x] Resuelta la BVP no lineal (`verification/solve_m07_core_bvp.py`, `scipy.integrate.solve_bvp`) para $\beta \in [0, 0.22]$: confirma nucleo finito regular $f(0)^2 > 0.25$ y error relativo de Plummer `2.20%` en $\beta = 0.20$.
   - [x] Verificada cola asintotica estrictamente Yukawa ($k_{\mathrm{eff}} = 1.0000$, coincidiendo con `M02`); gravedad $1/r$ requiere modo hidrodinamico/acustico sin brecha de masa ($m_g = 0$).
@@ -45,9 +48,12 @@ Leyenda:
   - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra DE421 (10 anos, Ruta B + barrido $g_{\mathrm{cut}}$).
   - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb (`experiments/galactic_mass/results_summary.csv`).
   - [x] Corrido `experiments/galactic_mass/jades_mass_benchmark.py` sobre 190,695 galaxias JADES GOODS-S v5.0 (`experiments/galactic_mass/jades_mass_summary.csv`).
-- [ ] **Ejecutar bateria ampliada de tests con datasets reales publicos** -> ver [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md):
+- [x] **Auditoria de coherencia M00-M14 + VSV (2026-12-20):** corregidos `M00` (v0.2), `M08`, `M09`, `M10`, `M13`, `M14` (v0.2), `VSV` short/extended, README, AGENTS (regla de coherencia). Ver `plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md`.
+- [ ] **Teoremas candidatos de `EXEC_07` §3:** (1) Bernoulli-Cassini en Lean; (2) Friedmann desde Euler del flujo de Hubble; (3) existencia/unicidad QUMOND para `M14`; (5) no-go del factor conforme ($\rho\Gamma_0 = 2$ imposible para $\beta \ge 0$).
+- [ ] Renombrar en `formal/VSVFormal/M00_YukawaSeparation.lean` "mass gap" -> "static screening" (la rama de Bogoliubov no tiene brecha).
+- [ ] **Ejecutar bateria ampliada de tests con datasets reales publicos** (priorizada en `EXEC_07` §4: QUMOND+EFE, binarias Gaia DR3 El-Badry 2021, lensing KiDS-1000, ETNOs, superficie de velocidad cero) -> ver [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md):
   - [ ] Cumulos de galaxias (CLASH / Tian et al. 2020 / HIFLUGCS) para `M14`.
-  - [ ] Binarias abiertas (*Wide Binaries*, Gaia DR3: Chae 2023 / Banik et al. 2024) para acotar $g_{\mathrm{cut}}$ y EFE.
+  - [ ] Binarias abiertas (*Wide Binaries*, Gaia DR3: Chae 2023 / Banik et al. 2024) para testear la funcion "simple" + EFE (no acotan $g_{\mathrm{cut}}$: $g \sim 10^{-10} \ll g_{\mathrm{cut}}$).
   - [ ] Lente gravitacional fuerte galactico (SLACS / BELLS) para acoplar `M10` + `M14`.
   - [ ] Timing de pulsares binarios (Doble Pulsar PSR J0737-3039 y Hulse-Taylor PSR B1913+16).
   - [ ] Ondas gravitacionales (GWTC-3 / GW170817: $|c_{\mathrm{GW}}-c|/c < 10^{-15}$ y memoria `M11`).

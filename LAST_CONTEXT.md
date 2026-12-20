@@ -83,10 +83,18 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
    - `verification/test_ppn_m00.py` (5 passed) agregado a `.github/workflows/verify.yml`.
    - Nota: la segunda ola de 5 subagentes Gemini (EFT sin fantasmas, referee PRD, FLRW/DESI, M05 espectral, pipeline Gaia/ETNOs) se corto por cuota y **no dejo resultados en el repo**.
 
+12. **Auditoria de coherencia M00-M14 + VSV (`plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md`):**
+   - Estructura comun: amplitud $\rho$ (corto alcance, $\xi_h$; M01-M07, M13) / fase $\theta$ (largo alcance, sin brecha; M07 lejano, M08, M10-M12, M14) / transversal (M09, M10). Escrita en `M00` v0.2 (Sec. "Two Sectors").
+   - Resultados nuevos: Bernoulli del flujo PG = presion $1/r$ de M07 con $\mathcal{K} = G\rho_0$; flujo de Hubble = FLRW plano exacto; cota Bernoulli-Cassini $\gamma_{eff} = 1-(1-s)c^2/2c_L^2$ (test en `verification/test_ppn_m00.py`, 6 passed); balance de flujos en $r_0 = (2GM/H_0^2)^{1/3} \approx 1.4$ Mpc.
+   - Errores corregidos: "brecha de masa" -> apantallamiento estatico (fonones sin brecha; corregido el bullet de pulsares de M08); M14 declarado identico a MOND "simple" + corte y sin EFE; M13 (signo de la metrica PG, citas a M12, "teorema" de $\widehat\Pi$); referencias al politropo en M00/M09/M10/VSV/README/AGENTS.
+   - Actualizados y compilados sin errores: `M00` v0.2, `M08`, `M09`, `M10`, `M13`, `M14` v0.2, `VSV` short (tabla de estado) y extended (puntos vulnerables concretos). README reescrito; AGENTS con regla obligatoria de coherencia entre modulos.
+   - Hueco estructural principal: **no hay sector spin-2** (GW, Hulse-Taylor, GW170817).
+
 ---
 
 ## Proximo paso recomendado al retomar
 
-1. **Push de los commits locales** a `origin/main` (estaban 6+ commits adelante).
-2. **Redactar `M12` como cosmologia FLRW acustica en expansion** (tras el veredicto definitivo de `EXEC_04`) y compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M14`.
-3. **Bateria ampliada de datasets reales** (`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`): binarias abiertas Gaia DR3 (para estrechar $g_{\mathrm{cut}} \in [10^{-8}, 5.6\times 10^{-7}]\,\mathrm{m/s^2}$), lensing fuerte SLACS/BELLS (`M10`+`M14`), Doble Pulsar PSR J0737-3039, GW170817/GWTC-3 y enanas LITTLE THINGS.
+1. **Teoremas rapidos de `EXEC_07` §3:** Bernoulli-Cassini y no-go del factor conforme en Lean; Friedmann desde Euler (M12).
+2. **`M14` en forma de campo (QUMOND) con EFE** y re-correr DF2/DF4 + binarias Gaia DR3 (El-Badry 2021).
+3. **Redactar `M12` como cosmologia FLRW acustica en expansion** (tras el veredicto definitivo de `EXEC_04`) y compilar PDFs actualizados de `VSV/`, `M00`, `M05`-`M14`.
+4. **Bateria ampliada de datasets reales** (`plans/EXEC_07_COHERENCE_THEOREMS_PREDICTIONS.md` §4 y `plans/EXPERIMENTS_AND_MATH_ROADMAP.md`): binarias abiertas Gaia DR3 (testean funcion "simple" + EFE, no $g_{\mathrm{cut}}$), lensing fuerte SLACS/BELLS (`M10`+`M14`), Doble Pulsar PSR J0737-3039, GW170817/GWTC-3 y enanas LITTLE THINGS.

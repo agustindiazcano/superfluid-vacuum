@@ -10,7 +10,9 @@ Checks:
 3. Isotropic expansion gives gamma_PPN = beta_PPN = 1 (no free parameter).
 4. A density-dependent conformal factor Omega^2(rho) is invisible to light but
    renormalizes G for matter: gamma_eff = 1 - 2 eta + O(eta^2); Cassini => |eta| < 1.15e-5.
-5. Static 1/r^3 closure (v0.5 of M08): perihelion calibration eps c^2 = 6 mu shifts the
+5. Bernoulli stratification of the inflow with c^2 = mu_m(rho)/rho gives
+   gamma_eff = 1 - (1 - s) c^2 / (2 c_L^2), s = dln mu_m / dln rho.
+6. Static 1/r^3 closure (v0.5 of M08): perihelion calibration eps c^2 = 6 mu shifts the
    circular mean motion by +6 mu/(a c^2) while harmonic 1PN gives -3 mu/(a c^2).
 """
 
@@ -100,6 +102,22 @@ def test_conformal_factor_cassini_bound():
     cassini = 2.3e-5
     eta_max = cassini / 2
     assert abs(eta_max - 1.15e-5) < 1e-12
+
+
+def test_bernoulli_transverse_speed_cassini():
+    """Bernoulli stratification of the PG inflow + c^2 = mu_m(rho)/rho (M9)."""
+    cL, s, b = sp.symbols("c_L s b", positive=True)
+    v2 = 2 * mu / r
+    drho_over_rho = -(v2 / 2) / cL**2  # h + v^2/2 = const, dh = cL^2 drho/rho
+    dln_c2 = (s - 1) * drho_over_rho
+    n_minus_1 = -dln_c2 / 2  # n = c0/c
+    K = sp.simplify(-n_minus_1 * r)  # n - 1 = -K/r
+    extra_deflection = -2 * K / b
+    total = 4 * mu / (b * c**2) + extra_deflection
+    gamma_eff = sp.simplify(total / (2 * mu / (b * c**2)) - 1)
+    assert sp.simplify(gamma_eff - (1 - (1 - s) * c**2 / (2 * cL**2))) == 0
+    # Cassini with s = 0: c_L / c > 1/sqrt(2 * 2.3e-5) ~ 147
+    assert abs(1 / math.sqrt(2 * 2.3e-5) - 147.44) < 0.01
 
 
 def test_static_closure_mean_motion_mismatch():

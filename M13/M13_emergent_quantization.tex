@@ -129,9 +129,10 @@ argument proceeds in three steps:
     such a defect is not postulated---it is a measured consequence of the defect's pressure field.
 
   \item If the vacuum is modelled as a superfluid with a volumetric incompressibility floor
-    $\Pf = 1/4$ (the VSV framework, derived geometrically for $D=3$ spatial dimensions as
-    $\Pf = 1/(D+1)$~\cite{VSV_M1,VSV_M12}), then the constitutive profile~\eqref{eq:white_ansatz}
-    emerges as a \emph{theorem} of the far-field elastic response, as we now demonstrate.
+    $\Pf = 1/4$ (the VSV framework, obtained for $D=3$ spatial dimensions as
+    $\Pf = 1/(D+1)$ under the closure of~\cite{VSV_M1}), then the constitutive
+    profile~\eqref{eq:white_ansatz} emerges as a conditional far-field result of the elastic
+    response, as we now demonstrate.
 \end{enumerate}
 
 %=============================================================
@@ -292,8 +293,9 @@ Corollary~\ref{cor:admissibility} guarantees $\Gamma_0 > 0$, hence $C > 0$.
 Equation~\eqref{eq:coulomb_profile} matches the constitutive form of White et al.~\cite{White2026},
 with $C$ expressed in terms of $(\czero, \Kcal, \Gamma_0, M)$. Note that the $1/r$ radial
 dependence is not created from nothing: it is inherited from the Plummer pressure potential
-\eqref{eq:Plummer}, which represents the static Green's function of a localized mass sink in
-three dimensions.
+\eqref{eq:Plummer}. In the unified action (M00 v0.2) this $1/r$ far field is the Bernoulli
+pressure $\Delta P = -\rho_0 G M/r$ of the long-range phase flow; the static density response
+of the exclusion EoS alone would be screened at the healing length (Yukawa).
 \end{remark}
 
 %=============================================================
@@ -436,19 +438,21 @@ measurable in the laboratory~\cite{Weinfurtner2011}.
 In the VSV framework, the Plummer pressure profile~\eqref{eq:Plummer} generates an effective
 acoustic metric
 \begin{equation}
-  ds^2_{\mathrm{eff}} = -\!\left(\czero^2 - v^2\right)dt^2 + 2\mathbf{v}\cdot d\mathbf{x}\,dt
+  ds^2_{\mathrm{eff}} = -\!\left(\czero^2 - v^2\right)dt^2 - 2\mathbf{v}\cdot d\mathbf{x}\,dt
                         + d\mathbf{x}^2,
 \end{equation}
-which reproduces Newtonian gravity in the weak-field limit~\cite{VSV_M12}. The curvature of
+which reproduces Newtonian gravity in the weak-field limit and, for the Painlev\'e--Gullstrand
+inflow, the 1PN Solar System tests (M10, M8 v0.6). The curvature of
 general relativity is reinterpreted as a pressure gradient in the VSV substrate---an ontological
 shift from abstract geometry to physical hydrodynamics.
 
-\subsection{The Incompressibility Floor as a Dimensional Theorem}
+\subsection{The Incompressibility Floor as a Dimensional Closure}
 
-The value $\Pf = 1/4$ is not a tuned parameter. It is derived as $\Pf = 1/(D+1)$ for $D=3$
-spatial dimensions from the geometric constraint that vortex-sponge ground state stability requires
-the excluded volume fraction to equal the inverse of the spatial dimension plus one~\cite{VSV_M1}.
-This connects the floor directly to the dimensionality of space.
+The value $\Pf = 1/4$ is not fitted to data. It follows as $\Pf = 1/(D+1)$ for $D=3$ from the
+mesoscopic load-partition closure of M1~\cite{VSV_M1}, and M3 shows it is the largest unit
+fraction below the Kepler void fraction. Both steps are conditional closures, not theorems of
+continuum mechanics; they connect the floor to the dimensionality of space under those
+assumptions.
 
 %=============================================================
 \section{Discussion}
@@ -457,8 +461,8 @@ This connects the floor directly to the dimensionality of space.
 \subsection{What This Work Establishes}
 
 \begin{enumerate}
-  \item[\textbf{E1.}] The Coulomb profile $1/\cs^2 \propto 1/r$ of White et al.\ is a far-field
-    theorem of elastic deformation in a VSV substrate (Theorem~\ref{thm:coulomb}). No electrostatic
+  \item[\textbf{E1.}] The Coulomb profile $1/\cs^2 \propto 1/r$ of White et al.\ is a conditional
+    far-field result of elastic deformation in a VSV substrate (Proposition~\ref{thm:coulomb}). No electrostatic
     analogy is required.
 
   \item[\textbf{E2.}] The density profile $\reff \propto 1/r^4$ of White et al.\ is the far-field
@@ -502,8 +506,12 @@ of this general hydrodynamics.
     fixed by an independent observable.
 
   \item[\textbf{L2.}] The derivation is non-relativistic and adopts the Plummer defect potential
-    \eqref{eq:Plummer} as input. Reconciling this exclusion equation of state with the polytropic
-    closure of M8 and the incompressible transverse sector of M9 remains open.
+    \eqref{eq:Plummer} as input. The polytropic closure of M8 has been retired (M8 v0.6). The
+    $1/r$ pressure depression used here is the Bernoulli pressure of the long-range phase
+    flow (M00, Proposition on the phase sector), not a static density response, which the
+    exclusion EoS screens at the healing length. Reconciling the resulting
+    $\delta\rho/\rho_0 = -\mu/(rc_L^2)$ with Cassini requires $\mu_m \propto \rho$ in the
+    transverse sector of M9 (M00).
 
   \item[\textbf{L3.}] Conjectures~\ref{conj:finestructure} and~\ref{conj:spin} are not yet
     theorems: the Widnall--Tsai numerical computation remains open (see M5).
@@ -578,10 +586,6 @@ A.~Diaz-Cano and L.~B.~Diaz-Cano,
 ``A Regularized Pressure Potential in a Superfluid-Medium Interaction Model (M7),''
 preprint (2026).
 
-\bibitem{VSV_M12}
-A.~Diaz-Cano and L.~B.~Diaz-Cano,
-``Cosmological Redshift and Pantheon+ Empirical Fit in the VSV Framework (M12),''
-preprint (2026).
 
 \end{thebibliography}
 

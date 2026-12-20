@@ -1852,18 +1852,30 @@ Beyond M01--M11, the program now includes:
 \begin{enumerate}[label=\arabic*.]
     \item \textbf{M00:} a unified effective action combining MacCullagh
     rotational elasticity, the exclusion potential $\mathcal{U}(\rho)$, and
-    Madelung quantum pressure;
-    \item \textbf{M12:} empirical cosmological testing against Pantheon+SH0ES
-    with full STAT+SYS covariance (with SNIa time dilation, CMB, and BAO
-    tracked as open filters);
+    Madelung quantum pressure. Its v0.2 separates a short-range amplitude
+    sector (static response screened at the healing length: M01--M07, M13)
+    from a long-range phase sector (gapless flow $\mathbf{v} = \nabla\theta$:
+    M07 far field, M08, M10--M12, M14). The Bernoulli pressure of the flow
+    reproduces the $1/r$ pressure of M07 with $\mathcal{K} = G\rho_0$;
+    \item \textbf{M08 v0.6:} the static polytropic closure ($\gamma = 1/6$) is
+    excluded by a no-go theorem and by DE421; massive bodies follow timelike
+    geodesics of the M10 acoustic metric ($\gamma_{\mathrm{PPN}} =
+    \beta_{\mathrm{PPN}} = 1$, no free parameter);
+    \item \textbf{M12:} the static tired-light branch is falsified (SNIa time
+    dilation at $200\sigma$, CMB/Etherington, Pantheon+ STAT+SYS with DESI DR1
+    BAO); a Hubble flow $\mathbf{v} = H\mathbf{r}$ gives flat FLRW exactly,
+    which is the pivot;
     \item \textbf{M13:} explicit exclusion EoS with the bound-state Gr\"uneisen
     window $0 \le \beta < 3/13$ and dimensionally consistent Madelung
     quantum-pressure energy density $w_Q \propto 1/r^4$;
-    \item \textbf{M14:} a 175-galaxy SPARC radial rotation-curve benchmark
-    comparing Newtonian baryons, MOND RAR, and 1-parameter VSV saturation;
-    \item \textbf{Formal and symbolic verification:} automated SymPy/SciPy
-    tests (\texttt{verification/}) and Lean~4 proofs (\texttt{formal/})
-    certifying the algebraic cores of M01, M03, M07, and M13.
+    \item \textbf{M14:} the superfluid-normal cutoff closure. For full
+    condensate fraction it coincides with the MOND ``simple'' interpolating
+    function; the cutoff $g_{\mathrm{cut}} \in [10^{-8}, 5.6\times10^{-7}]\,
+    \mathrm{m/s^2}$ is what is specific to VSV and passes Cassini and DE421.
+    Clusters retain the MOND deficit (factor $2.73$);
+    \item \textbf{Formal and symbolic verification:} SymPy/SciPy tests
+    (\texttt{verification/}), JAX integration against DE421, and ten Lean~4
+    modules without \texttt{sorry} (\texttt{formal/}).
 \end{enumerate}
 
 \subsection*{Why the modular form matters}
@@ -2204,6 +2216,21 @@ The present vulnerable points of the program include, among others:
     sufficiently stabilized;
     \item and the need to separate suggestive phenomenology from robust
     predictive success.
+\end{enumerate}
+
+Concretely, as of December 2026:
+\begin{enumerate}[label=\arabic*.]
+    \item the unified action has no spin-2 sector, so gravitational waves,
+    their two tensor polarizations and the binary-pulsar quadrupole formula
+    are not yet described;
+    \item the Painlev\'e--Gullstrand inflow and the Hubble flow both require
+    a source term in the continuity equation;
+    \item Cassini requires the transverse speed to be insensitive to the
+    Bernoulli density stratification ($\mu_m \propto \rho$), unless the
+    longitudinal speed exceeds $147\,c$;
+    \item on galactic scales the closure reduces to a known MOND
+    interpolating function, so its distinct predictions lie at
+    $g \sim g_{\mathrm{cut}}$ and in cosmology.
 \end{enumerate}
 
 These are not reasons to dismiss the program outright. But they are reasons to

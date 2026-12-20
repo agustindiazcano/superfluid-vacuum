@@ -571,20 +571,42 @@ The technical M-series accompanying this conceptual record currently spans:
 \begin{itemize}
     \item \textbf{M00:} unified macroscopic effective action combining
     MacCullagh rotational elasticity, the exclusion potential $\mathcal{U}(\rho)$,
-    and Madelung quantum pressure.
+    and Madelung quantum pressure; it separates a short-range amplitude sector
+    from a long-range phase (flow) sector.
     \item \textbf{M01--M05:} exclusion floor ($\widehat{\Pi}=1/4$), Helmholtz/Yukawa
     screening, Kepler void bound, and hollow-core vortex stability.
     \item \textbf{M06--M11:} pressure-driven gravity, Plummer regularization,
-    conditional perihelion correction ($\gamma=1/6$), vacuum Maxwell sector,
-    kinematic acoustic metric, and hydrodynamic gravitational memory.
-    \item \textbf{M12--M14:} empirical Pantheon+SH0ES (STAT+SYS) cosmological
-    test (M12), explicit exclusion EoS with bound-state Gr\"uneisen window
-    $0 \le \beta < 3/13$ and Madelung $1/r^4$ gradient density (M13), and the
-    175-galaxy SPARC rotation-curve benchmark (M14).
-    \item \textbf{Verification:} automated symbolic and dimensional tests in
-    \texttt{verification/test\_vsv\_math.py} (SymPy/SciPy/pytest) and formal
-    proofs in Lean~4 (\texttt{formal/VSVFormal/}) covering M01, M03, M07, and M13.
+    perihelion from acoustic-metric geodesics (M08 v0.6; the earlier
+    polytropic closure $\gamma = 1/6$ is falsified against NASA JPL DE421),
+    vacuum Maxwell sector, kinematic acoustic metric, and hydrodynamic
+    gravitational memory.
+    \item \textbf{M12--M14:} cosmological filters (M12: static tired light
+    falsified by SNIa time dilation, CMB/Etherington and Pantheon+ + DESI BAO;
+    pivot to an acoustic FLRW flow), explicit exclusion EoS with bound-state
+    Gr\"uneisen window $0 \le \beta < 3/13$ and Madelung $1/r^4$ gradient
+    density (M13), and the superfluid-normal cutoff closure tested on SPARC,
+    DE421 and CLASH (M14).
+    \item \textbf{Verification:} SymPy/SciPy tests (\texttt{verification/}),
+    a JAX $N$-body integrator against DE421, and ten Lean~4 modules without
+    \texttt{sorry} (\texttt{formal/VSVFormal/}).
 \end{itemize}
+
+\subsection*{Current status in one table}
+
+\begin{center}
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\toprule
+Domain & Status & Main open point \\
+\midrule
+Solar System (1PN) & Passes: $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$, $43''$/century (M08, M10) & Inflow $\mathbf{v}(r)$ not derived; needs a distributed sink \\
+Galaxies & SPARC fit equal to MOND ``simple'' function plus a cutoff (M14) & Field equation with EFE; $g_{\mathrm{sat}}$ from M00 \\
+Clusters & Deficit factor $2.73$ (as MOND) & Extra component or phase \\
+Cosmology & Static redshift falsified (M12) & Acoustic FLRW dynamics \\
+Gravitational waves & Not yet described & No spin-2 sector in M00 \\
+Microphysics & Conditional closures (M01--M07, M13) & $\widehat{\Pi} = 1/4$ not derived \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Phenomena Covered by the Framework}
 

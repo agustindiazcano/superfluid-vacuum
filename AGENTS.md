@@ -45,7 +45,7 @@ Leer antes de editar o redactar cualquier documento:
 - [`README.md`](README.md): resumen publico del programa, estructura actual y limites.
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): reglas metodologicas obligatorias (18 reglas: parsimonia, falsabilidad, etiquetado de claims).
 - [`PLAN.md`](PLAN.md): hoja de ruta tecnica en 4 fases (correcciones, accion unificada M00, derivaciones numericas, validacion Lean 4 / SymPy).
-- [`plans/`](plans/): planes de ejecucion detallados (`EXEC_01` a `EXEC_06`), [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md) y [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md).
+- [`plans/`](plans/): planes de ejecucion detallados (`EXEC_01` a `EXEC_07`; `EXEC_07` = auditoria de coherencia, teoremas candidatos y experimentos predictivos), [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md) y [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md).
 - [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de todo lo pendiente.
 - [`LAST_CONTEXT.md`](LAST_CONTEXT.md): resumen del ultimo estado y punto de partida para retomar sesiones.
 - [`index.md`](index.md): indice con resumenes/abstracts de `VSV` y la serie `M01`-`M13`.
@@ -75,7 +75,7 @@ superfluid-vacuum/
 │   ├── vsv_foundations_short.tex/.pdf
 │   └── vsv_foundations_extended.tex/.pdf
 │
-├── M00/                                # M00: Accion efectiva unificada (M08/M09/M13)
+├── M00/                                # M00: Accion efectiva unificada (sectores amplitud/fase/transversal)
 │   └── M00_unified_effective_action.tex
 ├── M01/M01_v01/                        # M01: Piso de exclusion (D+1 sectores)
 │   └── M01_exclusion_floor_v01.tex/.pdf
@@ -93,7 +93,7 @@ superfluid-vacuum/
 │   └── M06_pressure_interaction_law.tex
 ├── M07/                                # M07: Potencial de Plummer y recuperacion newtoniana
 │   └── M07_regularized_pressure_potential.tex
-├── M08/                                # M08: Correccion politropica y perihelio de Mercurio
+├── M08/                                # M08: No-go politropo estatico + perihelio por geodesicas acusticas (Ruta B)
 │   └── M08_polytropic_perihelion.tex
 ├── M09/                                # M09: Sector transversal tipo MacCullagh (Maxwell)
 │   └── M09_transverse_maxwell_recovery.tex
@@ -101,30 +101,33 @@ superfluid-vacuum/
 │   └── M10_acoustic_metric_lensing.tex
 ├── M11/                                # M11: Memoria gravitacional y simetria BMS
 │   └── M11_gravitational_memory.tex
-├── M12/                                # M12: Test empirico cosmologico (Pantheon+SH0ES)
-│   ├── LIGHT2.py                       # Script principal de ajuste (covarianza STAT+SYS)
+├── M12/                                # M12: Filtros cosmologicos duros (tired light falsado -> FLRW acustico)
+│   ├── test_cosmology_hard_filters.py  # SNIa time dilation, CMB/Etherington, Pantheon+ + DESI BAO
+│   ├── LIGHT2.py                       # Ajuste Pantheon+ historico (covarianza STAT+SYS)
 │   ├── light3.py                       # Script auxiliar
 │   ├── Pantheon+SH0ES.dat / .cov       # Dataset real Pantheon+ (cov ~33 MB)
 │   └── M12_pantheon_fit_v*.png         # Graficos de resultados (ultimo: v4)
 ├── M13/                                # M13: Cuantizacion emergente y EoS explicita
 │   └── M13_emergent_quantization.tex
-├── M14/                                # M14: Benchmark galactico SPARC (175 galaxias, 3389 puntos)
-│   ├── sparc_benchmark.py
+├── M14/                                # M14: Cierre superfluido-normal (fluid+cutoff)
+│   ├── M14_superfluid_phase_cutoff.tex # Manuscrito
+│   ├── sparc_benchmark.py              # SPARC 175 galaxias; sparc_ml_marginalized_audit.py (M/L)
+│   ├── cluster_benchmark_clash.py      # CLASH 20 cumulos; df2_efe_gate.py (EFE)
 │   └── SPARC_MassModels/               # Catalogo real SPARC (Table1.mrt + 175 *_rotmod.dat)
-├── verification/                       # Suite SymPy/SciPy/pytest (test_vsv_math.py)
-├── experiments/                        # Benchmarks JAX Sistema Solar (DE421) y masa galactica (FITS)
-├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_06)
-└── formal/                             # Pruebas formales en Lean 4 (VSVFormal, lake build)
+├── verification/                       # pytest: test_vsv_math.py, test_ppn_m00.py; solve_m07_core_bvp.py
+├── experiments/                        # JAX Sistema Solar (DE421), ETNO/Voyager, COSMOSWeb/JADES
+├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_07)
+└── formal/                             # Lean 4 (VSVFormal, 10 modulos, 0 sorry, lake build)
 ```
 
 ---
 
 ## 4.1 Stack de verificacion y simulacion
 
-- **Pruebas formales:** Lean 4 (`elan` / `lake`) en `formal/` para certificar teoremas algebraicos, de signo, cotas y optimizacion (`M01`, `M03`, `M07`, `M13`).
+- **Pruebas formales:** Lean 4 (`elan` / `lake`) en `formal/` para certificar teoremas algebraicos, de signo, cotas y optimizacion (`M00`, `M01`, `M03`, `M07`, `M08`, `M12`, `M13`, `M14`; 10 modulos).
 - **Verificacion simbolica y dimensional:** Python + `SymPy` + `pytest` (en `verification/`).
 - **PDEs y estabilidad espectral:** `JAX` (DNS en `test.py`) y `Dedalus` (autovalores Chebyshev para `M05`).
-- **Fits empiricos:** `SciPy` / `emcee` sobre datasets reales (`Pantheon+SH0ES` en `M12`, futuro `SPARC` en `M14`).
+- **Fits empiricos:** `SciPy` / `emcee` sobre datasets reales (`Pantheon+SH0ES` + `DESI DR1 BAO` en `M12`, `SPARC` + `CLASH` en `M14`, `DE421` en `experiments/solar_system/`).
 
 ---
 
@@ -132,9 +135,9 @@ superfluid-vacuum/
 
 | Modulo | Archivo principal | Titulo | Estado |
 | :--- | :--- | :--- | :--- |
-| **VSV (short)** | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) | *Volumetric Superfluid Vacuum (VSV): A Lightweight Conceptual Prior-Art Record* | v0.4, sincronizado con M00-M14 y sin $\phi$ en gravedad |
-| **VSV (ext)** | [`VSV/vsv_foundations_extended.tex`](VSV/vsv_foundations_extended.tex) | *Volumetric Superfluid Vacuum (VSV): An Extended Conceptual Prior-Art Record* | v0.4, sincronizado con M00-M14 y sin $\phi$ en gravedad |
-| **M00** | [`M00/M00_unified_effective_action.tex`](M00/M00_unified_effective_action.tex) | *An Effective Unified Action for the Saturated Superfluid Vacuum: Transverse Shear, Longitudinal Bogoliubov Dispersion, and Open Couplings* | v0.1, accion cuadratica unificada |
+| **VSV (short)** | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) | *Volumetric Superfluid Vacuum (VSV): A Lightweight Conceptual Prior-Art Record* | v0.5, sincronizado con M00 v0.2, M08 v0.6, M12 y M14 v0.2 (tabla de estado) |
+| **VSV (ext)** | [`VSV/vsv_foundations_extended.tex`](VSV/vsv_foundations_extended.tex) | *Volumetric Superfluid Vacuum (VSV): An Extended Conceptual Prior-Art Record* | v0.5, sincronizado con M00 v0.2, M08 v0.6, M12 y M14 v0.2 (puntos vulnerables concretos) |
+| **M00** | [`M00/M00_unified_effective_action.tex`](M00/M00_unified_effective_action.tex) | *An Effective Unified Action for the Saturated Superfluid Vacuum: Transverse Shear, Longitudinal Bogoliubov Dispersion, and Open Couplings* | v0.2: sectores amplitud/fase, Bernoulli = M07, condiciones de consistencia (Cassini, flujo, spin-2) |
 | **M01** | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) | *An Exclusion Floor in Incompressible Media: A Conditional Variational Closure in $D+1$ Sectors* | Compilado PDF, condicional |
 | **M02** | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) | *Dimensional Screening in an Effective Incompressible Medium: A Conditional Screening Law $\lambda=\ell_0\sqrt{D+1}$* | Compilado PDF, condicional |
 | **M03** | [`M03/M03_kepler_void_fraction.tex`](M03/M03_kepler_void_fraction.tex) | *A Geometric Consistency Bound for an Effective Exclusion Parameter in $\mathbb{R}^3$: Admissibility of $\Pi=1/4$ under the Kepler Void Fraction* | Compilado PDF, condicional |
@@ -142,13 +145,13 @@ superfluid-vacuum/
 | **M05** | [`M05/M05_hollow_core_spectral.tex`](M05/M05_hollow_core_spectral.tex) | *An Exploratory Hollow-Core Spectral Problem for Vortex Stability: A Hydrodynamic Program for Swirl Selection and Probe-Dependent Effective Radii* | Borrador tecnico + apendice variacional |
 | **M06** | [`M06/M06_pressure_interaction_law.tex`](M06/M06_pressure_interaction_law.tex) | *A Pressure-Driven Interaction Law in a Regularized Incompressible Medium: Contact-Limit Consistency and a Constitutive Unification of Two Regimes* | v0.4 (sin $\phi$), revisar circularidad Prop. 7.1 |
 | **M07** | [`M07/M07_regularized_pressure_potential.tex`](M07/M07_regularized_pressure_potential.tex) | *A Regularized Pressure Potential in a Superfluid-Medium Interaction Model: Newtonian Recovery, Finite-Core Behavior, and Empirical Calibration* | v0.4 (sin $\phi$), calibrado con $r_p$ |
-| **M08** | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) | *A Polytropic Medium Correction to Emergent Newtonian Gravity: A Conditional Account of Mercury's Perihelion Precession in VSV* | v0.4 ($\gamma=1/6$, sin $\phi$), tension abierta con $c_s$ |
+| **M08** | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) | *Mercury's Perihelion in VSV: A No-Go Theorem for Static Polytropic Closures and the Acoustic-Metric Geodesic Route* | v0.6: Ruta B, $\gamma_{\mathrm{PPN}}=\beta_{\mathrm{PPN}}=1$; abierto $\dot P_b$ y flujo PG |
 | **M09** | [`M09/M09_transverse_maxwell_recovery.tex`](M09/M09_transverse_maxwell_recovery.tex) | *A MacCullagh-Type Transverse Sector in a Saturated Incompressible Medium: A Conditional Recovery of the Vacuum Maxwell Equations* | v0.3, cierre condicional |
 | **M10** | [`M10/M10_acoustic_metric_lensing.tex`](M10/M10_acoustic_metric_lensing.tex) | *An Effective Acoustic Metric in a Saturated Superfluid Medium: Conditional Recovery of Light Deflection and Frame-Dragging Kinematics* | v0.4, condicional (flujos como hipotesis) |
 | **M11** | [`M11/M11_gravitational_memory.tex`](M11/M11_gravitational_memory.tex) | *A Hydrodynamic Reinterpretation of Gravitational Memory: Displacement Drift, Residual Vorticity, and BMS-like Symmetry in a Saturated Medium* | v0.2, reinterpretacion efectiva |
-| **M12** | [`M12/LIGHT2.py`](M12/LIGHT2.py) | *Cosmological Redshift & Pantheon+ Empirical Fit (STAT+SYS)* | Solo codigo/plots, manuscrito pendiente |
+| **M12** | [`M12/test_cosmology_hard_filters.py`](M12/test_cosmology_hard_filters.py) | *Cosmological Hard Filters (SNIa time dilation, CMB, Pantheon+ + DESI BAO)* | Tired light falsado; pivote FLRW acustico (M00 Prop. Hubble flow); manuscrito pendiente |
 | **M13** | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) | *Emergent Quantization Without Axiomatic Constitutive Profiles: Unifying the Dynamic-Vacuum Acoustic Model with the Volumetric Superfluid Vacuum (VSV)* | EoS explicita, signo ($0\le\beta<3/13$) y dimensiones ($w_Q$) corregidos |
-| **M14** | [`M14/sparc_benchmark.py`](M14/sparc_benchmark.py) | *SPARC Galactic Rotation Curve Benchmark (175 galaxies, 3389 radial points)* | Codigo + datos reales SPARC, manuscrito pendiente |
+| **M14** | [`M14/M14_superfluid_phase_cutoff.tex`](M14/M14_superfluid_phase_cutoff.tex) | *M14: Superfluid-Normal Phase Cutoff Closure for Galactic Rotation Curves, Solar System Bounds, and Galaxy Clusters* | v0.2: identidad con MOND "simple" declarada; pendiente ecuacion de campo con EFE |
 
 ---
 
@@ -159,6 +162,8 @@ superfluid-vacuum/
    - No guardar transcripciones crudas de chats dentro de archivos `.tex`.
    - Mantener consistentes los autores y ORCIDs en todos los manuscritos.
    - Actualizar [`index.md`](index.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), [`PENDING.md`](PENDING.md) y [`LAST_CONTEXT.md`](LAST_CONTEXT.md) cada vez que se cierre un avance o se agregue/renombre un modulo.
+   - **Coherencia entre modulos (obligatorio):** cuando un modulo cambia un resultado, un titulo, una hipotesis o un estado (falsado, pivotado, resuelto), buscar con `grep` todas sus menciones en `M00`-`M14`, `VSV/`, `README.md` e `index.md` y actualizarlas en el mismo commit. Lectura comun: sector amplitud (corto alcance, $\xi_h$) vs. sector fase (largo alcance, $\mathbf{v}=\nabla\theta$) vs. sector transversal (luz); ver `M00` Sec. "Two Sectors". Un mismo simbolo debe significar lo mismo en todos los modulos (ej. $\mathcal{K} = G\rho_0$, signo $-2\mathbf{v}\cdot d\mathbf{x}\,dt$ de la metrica PG, $\widehat{\Pi}$ adimensional vs. $\Pi$ en m$^2$).
+   - Recompilar el PDF de cada `.tex` modificado y verificar 0 referencias indefinidas.
 3. **Politica de commits con avances de cambios (Git):**
    - Cada avance concreto y verificable debe quedar registrado en un **commit atomico y descriptivo** (no acumular cambios grandes sin historial).
    - Usar prefijos claros estilo Conventional Commits orientados a investigacion:

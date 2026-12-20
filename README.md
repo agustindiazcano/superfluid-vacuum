@@ -1,6 +1,6 @@
 # Volumetric Superfluid Vacuum (VSV)
 
-Research program exploring whether gravitation, localized matter structures, transverse wave propagation, effective quantization, and cosmological observables can be modeled as regimes of a single physical substrate: a saturated incompressible superfluid medium with a volumetric exclusion floor ($\widehat{\Pi} = 1/(D+1)$, giving $\widehat{\Pi} = 1/4$ in $D = 3$).
+Research program exploring whether gravitation, localized matter structures, transverse wave propagation, effective quantization, and cosmological observables can be modeled as regimes of a single physical substrate: a saturated superfluid medium with a volumetric exclusion floor ($\widehat{\Pi} = 1/(D+1)$, giving $\widehat{\Pi} = 1/4$ in $D = 3$).
 
 ## Status
 
@@ -8,10 +8,33 @@ This repository contains an active, modular research program. It is **not** a cl
 
 Open mathematical errors, cross-module tensions, and negative or unfavorable empirical results are tracked in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
 
+### Organizing structure (M00 v0.2)
+
+All modules are read as two sectors of one condensate $\psi = \sqrt{\rho}\,e^{i\theta}$:
+
+| Sector | Range | Modules |
+| :--- | :--- | :--- |
+| Amplitude $\rho$ (static response screened at the healing length $\xi_h$) | Short | M01-M07 cores, M13 quantization |
+| Phase $\theta$ (gapless flow $\mathbf{v} = \nabla\theta$) | Long | M07 far field (Bernoulli pressure, $\mathcal{K} = G\rho_0$), M08, M10, M11, M12, M14 |
+| Transverse shear $\mathbf{u}_\perp$ | Long | M09 (light), M10 (lensing) |
+
+### Where the program stands (December 2026)
+
+| Domain | Result | Main open point |
+| :--- | :--- | :--- |
+| Solar System 1PN | $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$ and $43''$/century from acoustic-metric geodesics (M08 v0.6); static polytrope falsified against NASA JPL DE421 | Inflow $\mathbf{v}(r)$ not derived; needs a distributed sink |
+| Galaxies (SPARC) | Cutoff closure fits better than MOND RAR ($\Delta\mathrm{BIC} = -191.5$, robust to $M/L$) | It equals the MOND "simple" function for $g \ll g_{\mathrm{cut}}$; field equation with EFE pending |
+| Outer Solar System | Window $10^{-8} \lesssim g_{\mathrm{cut}} \le 5.6\times10^{-7}\,\mathrm{m/s^2}$ (SPARC + DE421 + Cassini) | ETNO / Voyager tests |
+| Clusters (CLASH) | Deficit factor $2.73$, same as MOND | Extra component or phase |
+| Cosmology (M12) | Static tired light falsified (SNIa time dilation, CMB, Pantheon+ + DESI BAO) | Acoustic FLRW dynamics |
+| Gravitational waves | Not described | No spin-2 sector in M00 |
+
 ## Key Documentation
 
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): methodological rules, claim taxonomy, and falsifiability requirements.
-- [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md): current physical inconsistencies (EoS mismatch across M08/M09/M13, sign and dimensional bugs in M13, circularities, and Pantheon+ comparison).
+- [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md): open physical inconsistencies, corrected errors, and circularities.
+- [`PENDING.md`](PENDING.md) and [`LAST_CONTEXT.md`](LAST_CONTEXT.md): prioritized work list and latest session state.
+- [`plans/`](plans/): execution plans `EXEC_01`-`EXEC_07` with acceptance and falsification criteria.
 - [`index.md`](index.md): abstracts and summaries of all modules.
 - [`AGENTS.md`](AGENTS.md): repository tree, document catalog, style prohibitions, and commit workflow.
 - [`CITATION.cff`](CITATION.cff): citation metadata.
@@ -21,12 +44,15 @@ Open mathematical errors, cross-module tensions, and negative or unfavorable emp
 ```text
 .
 ├── VSV/                # Conceptual prior-art records (short and extended)
-├── M01/ ... M11/       # Modular technical notes (exclusion floor, gravity, Maxwell, acoustic metric, memory)
-├── M12/                # Pantheon+SH0ES cosmological fit (full STAT+SYS covariance) and plots
-├── M13/                # Explicit EoS and emergent acoustic quantization note
-├── bottle*.py          # Exploratory numerical simulations
-├── test.py             # Auxiliary numerical tests
-└── extract_info.py     # Script generating index.md summaries
+├── M00/                # Unified effective action (amplitude, phase and transverse sectors)
+├── M01/ ... M11/       # Technical notes (exclusion floor, screening, gravity, Maxwell, acoustic metric, memory)
+├── M12/                # Cosmological hard filters (Pantheon+, DESI BAO, SNIa time dilation, CMB)
+├── M13/                # Explicit exclusion EoS and emergent acoustic quantization
+├── M14/                # Superfluid-normal cutoff closure: SPARC, CLASH, DF2/DF4 EFE gate
+├── experiments/        # JAX Solar System vs. DE421, ETNO/Voyager, COSMOSWeb/JADES mass benchmarks
+├── verification/       # SymPy/SciPy tests (pytest) and M07 core BVP solver
+├── formal/             # Lean 4 proofs (10 modules, no sorry)
+└── plans/              # Execution plans and roadmaps
 ```
 
 ## M-Series Overview
@@ -34,6 +60,7 @@ Open mathematical errors, cross-module tensions, and negative or unfavorable emp
 | Module | Topic | Main File |
 | :--- | :--- | :--- |
 | **VSV** | Conceptual prior-art records (short & extended) | [`VSV/vsv_foundations_short.tex`](VSV/vsv_foundations_short.tex) |
+| **M00** | Unified effective action; amplitude/phase sectors and consistency conditions | [`M00/M00_unified_effective_action.tex`](M00/M00_unified_effective_action.tex) |
 | **M01** | Exclusion floor ($\Pi = 1/(D+1)$) variational closure | [`M01/M01_v01/M01_exclusion_floor_v01.tex`](M01/M01_v01/M01_exclusion_floor_v01.tex) |
 | **M02** | Modified Helmholtz / Yukawa screening ($\lambda = \ell_0\sqrt{D+1}$) | [`M02/M02_dimensional_screening.tex`](M02/M02_dimensional_screening.tex) |
 | **M03** | Kepler/Hales void-fraction admissibility bound in $\mathbb{R}^3$ | [`M03/M03_kepler_void_fraction.tex`](M03/M03_kepler_void_fraction.tex) |
@@ -41,22 +68,23 @@ Open mathematical errors, cross-module tensions, and negative or unfavorable emp
 | **M05** | Hollow-core vortex spectral stability and variational appendix | [`M05/M05_hollow_core_spectral.tex`](M05/M05_hollow_core_spectral.tex) |
 | **M06** | Pressure-driven interaction law and contact-limit consistency | [`M06/M06_pressure_interaction_law.tex`](M06/M06_pressure_interaction_law.tex) |
 | **M07** | Plummer-regularized potential, Newtonian limit, and $r_p$ calibration | [`M07/M07_regularized_pressure_potential.tex`](M07/M07_regularized_pressure_potential.tex) |
-| **M08** | Polytropic medium correction and Mercury perihelion ($\gamma = 1/6$) | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) |
+| **M08** | No-go for static polytropic closures; perihelion from acoustic-metric geodesics | [`M08/M08_polytropic_perihelion.tex`](M08/M08_polytropic_perihelion.tex) |
 | **M09** | MacCullagh-type transverse sector and vacuum Maxwell recovery | [`M09/M09_transverse_maxwell_recovery.tex`](M09/M09_transverse_maxwell_recovery.tex) |
 | **M10** | Acoustic metric kinematics: lensing and Lense-Thirring hypotheses | [`M10/M10_acoustic_metric_lensing.tex`](M10/M10_acoustic_metric_lensing.tex) |
 | **M11** | Hydrodynamic reinterpretation of gravitational memory and BMS | [`M11/M11_gravitational_memory.tex`](M11/M11_gravitational_memory.tex) |
-| **M12** | Pantheon+SH0ES SNIa empirical fit (STAT+SYS covariance) | [`M12/LIGHT2.py`](M12/LIGHT2.py) |
+| **M12** | Cosmological hard filters; pivot from tired light to acoustic FLRW | [`M12/test_cosmology_hard_filters.py`](M12/test_cosmology_hard_filters.py) |
 | **M13** | Explicit exclusion EoS and emergent quantization mapping | [`M13/M13_emergent_quantization.tex`](M13/M13_emergent_quantization.tex) |
+| **M14** | Superfluid-normal cutoff closure for galaxies, Solar System, and clusters | [`M14/M14_superfluid_phase_cutoff.tex`](M14/M14_superfluid_phase_cutoff.tex) |
 
-## Empirical Benchmark (M12)
+## Verification
 
-The script [`M12/LIGHT2.py`](M12/LIGHT2.py) tests VSV distance-modulus parametrizations directly against the Pantheon+SH0ES dataset using the full STAT+SYS covariance matrix:
+```bash
+python -m pytest verification/test_vsv_math.py verification/test_ppn_m00.py -v
+python verification/solve_m07_core_bvp.py
+cd formal && lake build
+```
 
-- **$\Lambda$CDM (2 params):** $\chi^2/\mathrm{dof} = 0.8839$, $\mathrm{AIC} = 1407.7$
-- **VSV-$\beta$ (2 params, $\beta \approx 0.710$):** $\chi^2/\mathrm{dof} = 0.8895$, $\mathrm{AIC} = 1416.6$ ($\Delta\mathrm{AIC} = +8.9$)
-- **VSV pure (1 param):** $\chi^2/\mathrm{dof} = 0.951$, $\mathrm{AIC} = 1512.7$ ($\Delta\mathrm{AIC} = +105.0$)
-
-$\Lambda$CDM outperforms the current VSV parametrizations on Pantheon+ alone, and harder cosmological tests (SNIa time dilation, CMB blackbody spectrum, BAO) remain open.
+The same checks run in GitHub Actions ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)).
 
 ## Authors
 

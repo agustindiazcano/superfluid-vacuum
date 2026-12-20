@@ -12,13 +12,13 @@
 
 \title{M14: Superfluid-Normal Phase Cutoff Closure for Galactic Rotation Curves, Solar System Bounds, and Galaxy Clusters in Volumetric Superfluid Vacuum (VSV)}
 \author{Agust\'in Diaz-Cano\thanks{Universidad Tecnol\'ogica Nacional (UTN). ORCID: \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X}} \and Lucas Benjam\'in Diaz-Cano\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}}}
-\date{December 2026 (v0.1)}
+\date{December 2026 (v0.2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We formulate a two-scale constitutive closure (\texttt{VSV fluid+cutoff}) for the gravitational response of a saturated superfluid vacuum substrate in the presence of baryonic gravitational gradients $g_{\mathrm{bar}} = |\nabla \Phi_{\mathrm{bar}}|$. Modeling the transition between a coherent superfluid phonon phase ($g_{\mathrm{bar}} \ll g_{\mathrm{cut}}$) and a depaired normal phase ($g_{\mathrm{bar}} \gg g_{\mathrm{cut}}$) yields $g_{\mathrm{eff}}(g_{\mathrm{bar}}) = g_{\mathrm{bar}} + \Delta g_{\mathrm{sat}}(g_{\mathrm{bar}})\exp(-g_{\mathrm{bar}}/g_{\mathrm{cut}})$, where $\Delta g_{\mathrm{sat}}(g_{\mathrm{bar}}) = \frac{1}{2}(\sqrt{g_{\mathrm{bar}}^2 + 4 g_{\mathrm{bar}} g_{\mathrm{sat}}} - g_{\mathrm{bar}})$. We test this closure against three real datasets: (i) the full SPARC catalog (175 galaxies, 3,389 radial points), where the global two-parameter fit ($g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$) achieves $\mathrm{RMSE} = 22.81\,\mathrm{km/s}$ and $\mathrm{RAR} = 0.1955\,\mathrm{dex}$, improving over $\Lambda$CDM abundance matching ($\Delta\mathrm{BIC} = -543{,}920$) and MOND RAR ($\Delta\mathrm{BIC} = -191.5$); (ii) 11-body JAX symplectic integration against NASA JPL DE421 ephemerides (10 yr) and Cassini Saturn tracking, which fixes the observational window $10^{-8}\,\mathrm{m/s^2} \lesssim g_{\mathrm{cut}} \le 5.6 \times 10^{-7}\,\mathrm{m/s^2}$; and (iii) 20 massive CLASH galaxy clusters (Tian et al.\ 2020), where the SPARC-calibrated closure underpredicts cluster accelerations by a factor of $2.73$ ($\mathrm{RMS} = 0.436\,\mathrm{dex}$), matching the standard cluster missing-mass residual of MOND and indicating either a thermal normal-fluid shift on Mpc scales or an additional collisionless dark component.
+We formulate a two-scale constitutive closure (\texttt{VSV fluid+cutoff}) for the gravitational response of a saturated superfluid vacuum substrate in the presence of baryonic gravitational gradients $g_{\mathrm{bar}} = |\nabla \Phi_{\mathrm{bar}}|$. Modeling the transition between a coherent superfluid phonon phase ($g_{\mathrm{bar}} \ll g_{\mathrm{cut}}$) and a depaired normal phase ($g_{\mathrm{bar}} \gg g_{\mathrm{cut}}$) yields $g_{\mathrm{eff}}(g_{\mathrm{bar}}) = g_{\mathrm{bar}} + \Delta g_{\mathrm{sat}}(g_{\mathrm{bar}})\exp(-g_{\mathrm{bar}}/g_{\mathrm{cut}})$, where $\Delta g_{\mathrm{sat}}(g_{\mathrm{bar}}) = \frac{1}{2}(\sqrt{g_{\mathrm{bar}}^2 + 4 g_{\mathrm{bar}} g_{\mathrm{sat}}} - g_{\mathrm{bar}})$. We test this closure against three real datasets: (i) the full SPARC catalog (175 galaxies, 3,389 radial points), where the global two-parameter fit ($g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$) achieves $\mathrm{RMSE} = 22.81\,\mathrm{km/s}$ and $\mathrm{RAR} = 0.1955\,\mathrm{dex}$, improving over $\Lambda$CDM abundance matching ($\Delta\mathrm{BIC} = -543{,}920$) and MOND RAR ($\Delta\mathrm{BIC} = -191.5$; for $f_s = 1$ the closure coincides with the MOND ``simple'' interpolating function, so this compares interpolating functions); (ii) 11-body JAX symplectic integration against NASA JPL DE421 ephemerides (10 yr) and Cassini Saturn tracking, which fixes the observational window $10^{-8}\,\mathrm{m/s^2} \lesssim g_{\mathrm{cut}} \le 5.6 \times 10^{-7}\,\mathrm{m/s^2}$; and (iii) 20 massive CLASH galaxy clusters (Tian et al.\ 2020), where the SPARC-calibrated closure underpredicts cluster accelerations by a factor of $2.73$ ($\mathrm{RMS} = 0.436\,\mathrm{dex}$), matching the standard cluster missing-mass residual of MOND and indicating either a thermal normal-fluid shift on Mpc scales or an additional collisionless dark component.
 \end{abstract}
 
 \section{Scope and Claim Classification}
@@ -73,6 +73,38 @@ For $0 < g_{\mathrm{sat}} \ll g_{\mathrm{cut}}$, Eq.~\eqref{eq:vsv_fluid_cutoff}
 \end{enumerate}
 \end{proposition}
 
+\begin{remark}[Identity with the MOND ``simple'' interpolating function]
+\label{rem:simple_mu}
+For $f_s = 1$, Eq.~\eqref{eq:vsv_saturation_quad} is algebraically identical to
+the MOND relation $g\,\mu(g/a_0) = g_{\mathrm{bar}}$ with the ``simple''
+interpolating function $\mu(x) = x/(1+x)$ and $a_0 = g_{\mathrm{sat}}$:
+$g^2/(g + a_0) = g_{\mathrm{bar}} \Leftrightarrow g(g - g_{\mathrm{bar}}) = g_{\mathrm{bar}} a_0$.
+The SPARC comparison against MOND RAR below is therefore a comparison between
+two MOND interpolating functions (simple versus McGaugh's exponential form),
+not between VSV and MOND as theories. The content specific to VSV is the
+condensate-fraction cutoff $f_s(g_{\mathrm{bar}})$: the simple function alone is
+excluded by Cassini \cite{Hees2016}, and the cutoff removes that obstruction
+with the window~\eqref{eq:g_cut_window}.
+\end{remark}
+
+\begin{remark}[Algebraic closure versus field equation]
+\label{rem:field}
+Eq.~\eqref{eq:vsv_fluid_cutoff} is a pointwise relation between field
+magnitudes. It does not conserve momentum for non-spherical systems and has no
+external field effect (EFE). A field form is required, e.g.\ the quasi-linear
+(QUMOND-type) equation
+\begin{equation}
+\nabla^2\Phi = \nabla\cdot\!\left[\nu\!\left(|\nabla\Phi_N|\right)\nabla\Phi_N\right],
+\qquad
+\nu(g) = 1 + \frac{\Delta g_{\mathrm{sat}}(g)\,e^{-g/g_{\mathrm{cut}}}}{g},
+\end{equation}
+whose well-posedness requires $d(g\nu)/dg > 0$. That is exactly the
+monotonicity condition certified in \texttt{formal/VSVFormal/M14\_MonotonicityBound.lean}
+(sufficient for $5g_{\mathrm{cut}} \ge g_{\mathrm{sat}}$). The NGC~1052-DF2
+test (\texttt{M14/df2\_efe\_gate.py}) shows that the EFE is mandatory: without it
+the closure is excluded at $3.7\sigma$.
+\end{remark}
+
 \section{Empirical Benchmarks and Observational Bounds}
 \label{sec:benchmarks}
 
@@ -99,7 +131,17 @@ Combined with SPARC inner disks ($g_{\mathrm{bar}} \lesssim 10^{-9}\,\mathrm{m/s
 \subsection{CLASH Galaxy Clusters (Tian et al.\ 2020)}
 Testing \texttt{VSV fluid+cutoff} with $g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$ fixed from SPARC on 20 massive CLASH clusters (\texttt{M14/cluster\_benchmark\_clash.py}) yields a mean residual ratio $\langle g_{\mathrm{obs}}/g_{\mathrm{pred}} \rangle = 2.73$ and $\mathrm{RMS} = 0.436\,\mathrm{dex}$ ($\chi^2/N = 22.96$), identical to MOND RAR ($2.73$, $0.436\,\mathrm{dex}$). Matching CLASH requires either an elevated cluster-scale $g_{\mathrm{sat,cl}} \approx 1.73 \times 10^{-9}\,\mathrm{m/s^2}$ ($\mathrm{RMS} = 0.096\,\mathrm{dex}$, $\chi^2/N = 0.79$) or an additional collisionless dark/normal-phase component on Mpc scales.
 
+\subsection{Robustness to the stellar mass-to-light ratio}
+Marginalizing per-galaxy $\Upsilon_{\mathrm{disk}}$ and $\Upsilon_{\mathrm{bulge}}$ with the Lelli et al.\ (2016) priors (\texttt{M14/sparc\_ml\_marginalized\_audit.py}, 153 galaxies, 3{,}168 points) keeps the preference for the closure over MOND RAR at $\Delta(\chi^2 + \mathrm{prior}) = -186.0$ ($g_{\mathrm{cut}} = 10^{-8}\,\mathrm{m/s^2}$). By Remark~\ref{rem:simple_mu}, this measures the shape of the interpolating function.
+
 \section{Open Limits}
-Two open problems remain before M14 can be considered a complete microphysical theory: (i) deriving the depairing law~\eqref{eq:superfluid_fraction} and the scale $g_{\mathrm{sat}}$ directly from the unified action M00, and (ii) resolving the factor-of-$2.7$ residual deficit in massive galaxy clusters without introducing ad hoc per-cluster tuning.
+Four open problems remain before M14 can be considered a complete microphysical theory: (i) deriving the depairing law~\eqref{eq:superfluid_fraction} and the scale $g_{\mathrm{sat}}$ directly from the unified action M00 (the numerical proximity $g_{\mathrm{sat}}/(cH_0) = 0.17$--$0.18$ for $H_0 = 67$--$73$ is noted but not used); (ii) replacing the algebraic closure by a field equation with an EFE (Remark~\ref{rem:field}); (iii) resolving the factor-of-$2.7$ residual deficit in massive galaxy clusters without ad hoc per-cluster tuning; and (iv) testing the regime $g_{\mathrm{bar}} \sim g_{\mathrm{cut}}$ ($10^{-8}$--$10^{-6}\,\mathrm{m/s^2}$, the outer Solar System at 30--400~AU and ETNOs), the only one where the closure differs from every MOND interpolating function (\texttt{experiments/solar\_system/etno\_voyager\_test\_jax.py}). Gaia wide binaries ($g \sim 10^{-10}$) lie far below $g_{\mathrm{cut}}$ and therefore test the simple-function shape plus the EFE, not $g_{\mathrm{cut}}$.
+
+\begin{thebibliography}{9}
+\bibitem{Hees2016}
+A.~Hees, B.~Famaey, G.~W.~Angus, and G.~Gentile,
+\emph{Combined Solar System and rotation curve constraints on MOND},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{455} (2016), 449--461.
+\end{thebibliography}
 
 \end{document}

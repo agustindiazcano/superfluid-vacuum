@@ -296,9 +296,24 @@ Cassini requires \(|\eta| < 1.15\times10^{-5}\).
 The stratification of v0.5, \(\delta\rho/\rho = -6\mu/(rc^2)\), would give
 \(|\eta| = O(1)\) and violate Cassini by about five orders of magnitude. Route~B
 therefore requires the medium to be incompressible at 1PN in the Solar System,
-which agrees with M9 and with a gapped longitudinal mode in M00
-(\texttt{formal/VSVFormal/M00\_YukawaSeparation.lean}). This is a quantitative
-consistency condition, not a free choice.
+which agrees with M9. This is a quantitative consistency condition, not a free
+choice.
+\end{remark}
+
+\begin{remark}[Bernoulli stratification and the transverse speed]
+\label{rem:bernoulli}
+A steady barotropic flow obeys \(h(\rho) + \tfrac12 v^2 = \mathrm{const}\).
+For the inflow \eqref{eq:PG} this gives \(\delta\rho/\rho_0 = -\mu/(rc_L^2)\),
+and the pressure depression \(\Delta P = -\rho_0\mu/r\) of M7 with
+\(\mathcal{K} = G\rho_0\). If the transverse speed obeys
+\(c^2 = \mu_m(\rho)/\rho\) (M9) with \(s = d\ln\mu_m/d\ln\rho\), light sees
+\(n - 1 = -(1-s)\mu/(2rc_L^2)\) on top of the metric, so
+\(\gamma_{\mathrm{eff}} = 1 - (1-s)\,c^2/(2c_L^2)\). Cassini then requires
+\(|1 - s|\,c^2/c_L^2 < 4.6\times10^{-5}\): either
+\(\mu_m \propto \rho\) (the light speed is independent of the medium state) or
+\(c_L \gtrsim 147\,c\), which violates the causal window
+\(c_L \le c\) of M00. This constraint is recorded in M00 as an open
+consistency condition.
 \end{remark}
 
 \subsection{Consequences for M9, M13 and binary pulsars}
@@ -310,11 +325,15 @@ consistency condition, not a free choice.
     (\(\alpha = c_{L,0}^2/c^2 \le 1\) for causal propagation).
     \item \textbf{M13.} The Gr\"uneisen window \(0 \le \beta < 3/13\) is
     unaffected.
-    \item \textbf{Binary pulsars.} If the longitudinal mode carries a mass gap
-    \(m_L = 1/\xi_h\) at microscopic scale, its emission at orbital frequencies
-    \(\omega \ll m_L c\) is suppressed as \(e^{-r/\xi_h}\), and there is no
-    extra scalar dipole radiation in PSR B1913+16. A quantitative check of
-    \(\dot{P}_b\) is still pending (EXEC\_01).
+    \item \textbf{Binary pulsars.} The healing length \(\xi_h\) screens the
+    \emph{static} density response (Yukawa tail, M00/M07), but the longitudinal
+    Bogoliubov branch \(\omega^2 = c_L^2k^2 + \hbar^2k^4/4m^2\) is gapless.
+    Orbital motion can therefore radiate longitudinal phonons at
+    \(\omega \sim 2\pi/P_b\) unless their coupling to matter vanishes at dipole
+    order. Whether VSV is compatible with PSR B1913+16 is open: it needs the
+    matter--phonon coupling and a quantitative \(\dot{P}_b\) (EXEC\_01). In
+    addition, M00 has no propagating spin-2 sector, so the GR quadrupole
+    formula is not yet reproduced.
 \end{enumerate}
 
 \section{Open problems}
