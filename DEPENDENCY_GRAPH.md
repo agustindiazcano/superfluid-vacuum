@@ -15,7 +15,7 @@ flowchart TD
   classDef partial fill:#fff3cd,stroke:#d39e00,stroke-width:2px,color:#856404;
   classDef open fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
 
-  M00["M00: Unified Effective Action"]:::partial
+  M00["M00: Unified Effective Action [Lean4]"]:::partial
   M01["M01: Exclusion Floor (D+1) [Lean4]"]:::verified
   M02["M02: Dimensional Screening"]:::partial
   M03["M03: Kepler Void Bound [Lean4]"]:::verified
@@ -27,9 +27,9 @@ flowchart TD
   M09["M09: Transverse Maxwell Sector"]:::partial
   M10["M10: Acoustic Metric 1PN & Lensing"]:::partial
   M11["M11: Gravitational Memory & BMS"]:::partial
-  M12["M12: Cosmology (Pantheon+ / BAO)"]:::open
+  M12["M12: Cosmology (Pantheon+ / BAO) [Lean4]"]:::open
   M13["M13: Emergent Quantization & EoS [Lean4]"]:::verified
-  M14["M14: Galactic SPARC Fluid+Cutoff"]:::partial
+  M14["M14: Galactic SPARC Fluid+Cutoff [Lean4]"]:::partial
 
   M00 --> M07
   M00 --> M09
@@ -58,7 +58,7 @@ flowchart TD
 
 | Module | Status | Lean 4 File (Theorems) | Pytest Coverage | LaTeX Labels |
 | :--- | :--- | :--- | :--- | ---: |
-| **M00** | Yellow (Partial/Cond.) | None | None | 10 |
+| **M00** | Yellow (Partial/Cond.) | `M00_YukawaSeparation.lean` (4 thms) | None | 10 |
 | **M01** | Green (Lean4+SymPy) | `M01_ExclusionFloor.lean` (6 thms) | `test_m01_exclusion_floor_unique_minimizer` | 3 |
 | **M02** | Yellow (Partial/Cond.) | None | None | 3 |
 | **M03** | Green (Lean4+SymPy) | `M03_KeplerBound.lean` (3 thms) | `test_m03_kepler_void_fraction_bound` | 7 |
@@ -70,6 +70,6 @@ flowchart TD
 | **M09** | Yellow (Partial/Cond.) | None | None | 16 |
 | **M10** | Yellow (Partial/Cond.) | None | None | 13 |
 | **M11** | Yellow (Partial/Cond.) | None | None | 10 |
-| **M12** | Red (Open/Migration) | None | None | 0 |
+| **M12** | Red (Open/Migration) | `M12_StaticNoGo.lean` (6 thms) | None | 0 |
 | **M13** | Green (Lean4+SymPy) | `M13_GruneisenSign.lean` (6 thms) | `test_m13_gruneisen_parameter_sign_window_and_dimensions` | 25 |
-| **M14** | Yellow (Partial/Cond.) | None | `test_m14_fluid_cutoff_asymptotics` | 10 |
+| **M14** | Yellow (Partial/Cond.) | `M14_MonotonicityBound.lean` (5 thms) | `test_m14_fluid_cutoff_asymptotics` | 10 |
