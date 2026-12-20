@@ -45,6 +45,7 @@ Leer antes de editar o redactar cualquier documento:
 - [`README.md`](README.md): resumen publico del programa, estructura actual y limites.
 - [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md): reglas metodologicas obligatorias (18 reglas: parsimonia, falsabilidad, etiquetado de claims).
 - [`PLAN.md`](PLAN.md): hoja de ruta tecnica en 4 fases (correcciones, accion unificada M00, derivaciones numericas, validacion Lean 4 / SymPy).
+- [`plans/`](plans/): planes de ejecucion detallados para cerrar brechas de estandar arXiv/PRD (`EXEC_01` a `EXEC_04`).
 - [`PENDING.md`](PENDING.md): lista priorizada con semaforo (🔴/🟡/🟢) de todo lo pendiente.
 - [`LAST_CONTEXT.md`](LAST_CONTEXT.md): resumen del ultimo estado y punto de partida para retomar sesiones.
 - [`index.md`](index.md): indice con resumenes/abstracts de `VSV` y la serie `M01`-`M13`.
@@ -108,6 +109,7 @@ superfluid-vacuum/
 ├── M13/                                # M13: Cuantizacion emergente y EoS explicita
 │   └── M13_emergent_quantization.tex
 ├── verification/                       # Suite SymPy/SciPy/pytest (test_vsv_math.py)
+├── plans/                              # Planes de ejecucion detallada (EXEC_01 a EXEC_04)
 └── formal/                             # Pruebas formales en Lean 4 (VSVFormal, lake build)
 ```
 

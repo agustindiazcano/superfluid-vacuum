@@ -24,8 +24,14 @@ Archivo de continuidad para retomar el trabajo en cualquier sesion nueva sin per
      - `VSVFormal/M03_KeplerBound.lean` (cota $1/4 < 1 - \pi/(3\sqrt{2}) < 1/3$ bajo cotas certificadas).
      - `VSVFormal/M07_PlummerPeak.lean` (signo de la derivada e identidad exacta $27 \Pi_c^2 r_*^2 = 4(r_*^2+\Pi_c)^3$).
      - `VSVFormal/M13_GruneisenSign.lean` (equivalencia universal de signo de $\Gamma_0$ y ventana 3D $\beta < 3/13$).
-5. **Gobernanza en `AGENTS.md`:**
-   - Agregada seccion `0` obligando a leer siempre `LAST_CONTEXT.md`, `PENDING.md` y documentos citados al iniciar cada sesion, y documentado el stack Lean 4 / SymPy / JAX / Dedalus.
+5. **Gobernanza y planes de ejecucion (estandar arXiv / PRD):**
+   - Agregada seccion `0` en `AGENTS.md` obligando a leer siempre `LAST_CONTEXT.md`, `PENDING.md` y documentos citados al iniciar cada sesion, y documentado el stack Lean 4 / SymPy / JAX / Dedalus.
+   - Creada la carpeta `plans/` con 4 planes ejecutables con criterios explicitos de aceptacion y falsacion:
+     - `plans/EXEC_01_LONGITUDINAL_AND_PPN.md` (tension $c_L$, Cassini PPN, Hulse-Taylor).
+     - `plans/EXEC_02_NONLINEAR_CORE_DERIVATION.md` (derivar nucleo finito via BVP de `M00` sin postular Plummer).
+     - `plans/EXEC_03_SPARC_GALACTIC_BENCHMARK.md` (benchmark galactico sobre SPARC vs. MOND y NFW -> candidato `M14`).
+     - `plans/EXEC_04_COSMOLOGY_HARD_TESTS.md` (dilatacion temporal SNIa, CMB FIRAS, DESI BAO -> aceptar o pivotar `M12`).
+   - Actualizado `PENDING.md` integrando todos los bloqueantes de nivel arXiv/PRD.
 
 ---
 
