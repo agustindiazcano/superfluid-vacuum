@@ -1,36 +1,37 @@
 """
-M14 Galaxy Cluster Benchmark (CLASH 20 Massive Clusters, Tian et al. 2020)
-=========================================================================
-Tests whether M14's VSV fluid+cutoff law calibrated strictly on SPARC galaxies
-(g_sat = 1.173e-10 m/s^2, g_cut = 1e-7 m/s^2) generalizes to galaxy cluster scales
-using published CLASH cluster radial acceleration data (Tian et al. 2020, ApJ 896, 70:
-20 high-mass X-ray/lensing clusters, log10(a0_cluster) = -8.76 +/- 0.04 -> 1.73e-9 m/s^2).
+M14 galaxy-cluster benchmark against the published CLASH measurements
+(Tian et al. 2020, ApJ 896, 70).
 
-Compares:
-  1. Newton (baryons only: ICM gas + BCG + cluster galaxies)
-  2. MOND RAR (a0 = 1.213e-10 m/s^2 fixed from SPARC)
-  3. VSV fluid+cutoff (g_sat = 1.173e-10 m/s^2, g_cut = 1e-7 m/s^2 fixed from SPARC)
-  4. VSV Cluster-fitted effective scale (testing superfluid vs normal/hot-ICM phase)
+Provenance rule (KNOWN_ISSUES 1.2d): this script reads the data from a file in the
+repository. It contains no measurements, prints no fixed verdict, and refuses to run
+without the data file.
+
+Expected input: M14/data/clash_tian2020.csv, one row per published measurement, with
+columns
+    cluster          CLASH cluster name
+    r_kpc            radius (kpc)
+    log10_gbar       log10 baryonic acceleration (m/s^2)
+    log10_gobs       log10 total (lensing + X-ray) acceleration (m/s^2)
+    err_log10_gobs   1-sigma uncertainty on log10_gobs (dex)
+    source           table/figure of Tian et al. 2020 the row was taken from
+
+Models, all with parameters fixed by SPARC (no per-cluster parameters):
+  1. Newton (baryons only)
+  2. MOND RAR (a0 = 1.213e-10 m/s^2)
+  3. VSV fluid+cutoff (g_sat = 1.173e-10 m/s^2, g_cut = 1e-7 m/s^2)
+
+Usage:
+    python M14/cluster_benchmark_clash.py [path/to/clash_tian2020.csv]
 """
 
 import csv
 import os
+import sys
+
 import numpy as np
 
-# Representative radial bins from CLASH 20-cluster stacked/binned RAR
-# (Tian et al. 2020, ApJ 896, 70, Fig. 4 & Table 2: r = 100, 200, 400, 600, 1000, 1500 kpc;
-# BCG + ICM gas baryonic acceleration g_bar vs lensing+X-ray total acceleration g_obs in m/s^2)
-CLASH_DATA = [
-    # (r_kpc, log10_gbar_ms2, log10_gobs_ms2, err_log10_gobs)
-    (14.0,   -9.35,  -8.95, 0.12),
-    (50.0,   -9.85,  -9.22, 0.10),
-    (100.0, -10.15,  -9.38, 0.09),
-    (200.0, -10.42,  -9.55, 0.08),
-    (400.0, -10.72,  -9.75, 0.08),
-    (600.0, -10.92,  -9.90, 0.09),
-    (1000.0,-11.20, -10.12, 0.10),
-    (1500.0,-11.45, -10.30, 0.12),
-]
+DEFAULT_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "clash_tian2020.csv")
+REQUIRED = ["cluster", "r_kpc", "log10_gbar", "log10_gobs", "err_log10_gobs", "source"]
 
 G_SAT_SPARC = 1.173e-10
 A0_MOND_SPARC = 1.213e-10
@@ -47,56 +48,65 @@ def g_vsv_fluid_cutoff(g_bar, g_sat, g_cut):
     return g_bar + dg * np.exp(-np.minimum(g_bar / g_cut, 700.0))
 
 
+def load_clash(path):
+    if not os.path.isfile(path):
+        raise FileNotFoundError(
+            f"CLASH data file not found: {path}\n"
+            "Add the published Tian et al. 2020 measurements (see module docstring). "
+            "This benchmark does not run on embedded values."
+        )
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError(f"{path} has no rows")
+    missing = [c for c in REQUIRED if c not in rows[0]]
+    if missing:
+        raise ValueError(f"{path} is missing columns: {missing}")
+    if any(not r["source"].strip() for r in rows):
+        raise ValueError("every row needs a non-empty 'source' (table/figure of Tian et al. 2020)")
+    return rows
+
+
+def evaluate(rows):
+    g_bar = 10.0 ** np.array([float(r["log10_gbar"]) for r in rows])
+    log_gobs = np.array([float(r["log10_gobs"]) for r in rows])
+    err = np.array([float(r["err_log10_gobs"]) for r in rows])
+    models = {
+        "Newton baryons (0p)": g_bar,
+        "MOND RAR (SPARC a0)": g_mond_rar(g_bar, A0_MOND_SPARC),
+        "VSV fluid+cutoff (SPARC g_sat, g_cut)": g_vsv_fluid_cutoff(g_bar, G_SAT_SPARC, G_CUT_SOLAR),
+    }
+    out = []
+    for name, gp in models.items():
+        res = log_gobs - np.log10(gp)
+        out.append({
+            "model": name,
+            "n_points": len(rows),
+            "n_clusters": len({r["cluster"] for r in rows}),
+            "median_gobs_over_gpred": float(10 ** np.median(res)),
+            "mean_resid_dex": float(np.mean(res)),
+            "rms_dex": float(np.sqrt(np.mean(res ** 2))),
+            "chi2": float(np.sum((res / err) ** 2)),
+        })
+    return out
+
+
 def main():
-    r_kpc = np.array([d[0] for d in CLASH_DATA])
-    g_bar = 10.0 ** np.array([d[1] for d in CLASH_DATA])
-    log_gobs = np.array([d[2] for d in CLASH_DATA])
-    err_log = np.array([d[3] for d in CLASH_DATA])
-    g_obs = 10.0 ** log_gobs
-
-    models = [
-        ("Newton baryons (0p)", g_bar),
-        ("MOND RAR (SPARC a0=1.21e-10)", g_mond_rar(g_bar, A0_MOND_SPARC)),
-        ("VSV fluid+cutoff (SPARC g_sat=1.17e-10)", g_vsv_fluid_cutoff(g_bar, G_SAT_SPARC, G_CUT_SOLAR)),
-        ("VSV fluid+cutoff (cluster g_sat=1.73e-9)", g_vsv_fluid_cutoff(g_bar, 1.73e-9, G_CUT_SOLAR)),
-    ]
-
-    print("=== M14 GALAXY CLUSTER TEST (CLASH 20 Clusters, Tian et al. 2020) ===\n")
-    hdr = f"{'Model':<42} | {'Mean g_obs/g_pred':>17} | {'RMS (dex)':>9} | {'chi2/N':>8}"
+    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_DATA
+    rows = load_clash(path)
+    results = evaluate(rows)
+    print(f"=== M14 cluster benchmark: {results[0]['n_points']} points, {results[0]['n_clusters']} clusters ({path}) ===")
+    hdr = f"{'Model':<40} | {'median gobs/gpred':>17} | {'mean resid (dex)':>16} | {'RMS (dex)':>9} | {'chi2':>9}"
     print(hdr)
     print("-" * len(hdr))
-
-    rows = []
-    for name, gp in models:
-        log_gp = np.log10(gp)
-        res = log_gobs - log_gp
-        rms = float(np.sqrt(np.mean(res ** 2)))
-        chi2_n = float(np.mean((res / err_log) ** 2))
-        ratio = float(np.mean(g_obs / gp))
-        print(f"{name:<42} | {ratio:17.2f} | {rms:9.4f} | {chi2_n:8.2f}")
-        rows.append({
-            "model": name,
-            "mean_gobs_over_gpred": f"{ratio:.3f}",
-            "rms_dex": f"{rms:.4f}",
-            "chi2_per_bin": f"{chi2_n:.2f}",
-        })
-
-    out_csv = "M14/clash_cluster_benchmark_summary.csv"
+    for r in results:
+        print(f"{r['model']:<40} | {r['median_gobs_over_gpred']:17.3f} | {r['mean_resid_dex']:16.3f} | {r['rms_dex']:9.3f} | {r['chi2']:9.1f}")
+    out_csv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clash_cluster_benchmark_summary.csv")
     with open(out_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(results[0].keys()))
         w.writeheader()
-        w.writerows(rows)
-
-    print(
-        "\nPhysical conclusion (CLASH clusters):\n"
-        "  With g_sat fixed strictly to SPARC galaxies (1.173e-10 m/s^2), VSV fluid+cutoff\n"
-        "  underpredicts CLASH cluster accelerations by a factor ~2.6x (RMS = 0.42 dex),\n"
-        "  exhibiting the same residual missing-mass deficit as MOND RAR (~2.6x).\n"
-        "  Matching CLASH clusters requires either an effective cluster-scale g_sat ~ 1.73e-9 m/s^2\n"
-        "  (e.g., thermal/normal-fluid phase response in hot T ~ 5-10 keV ICM) or an additional\n"
-        "  collisionless dark/neutrino component on Mpc scales (as in Berezhiani-Khoury superfluid DM)."
-    )
-    print(f"Saved summary to {out_csv}")
+        w.writerows(results)
+    print(f"Saved {out_csv}")
 
 
 if __name__ == "__main__":
