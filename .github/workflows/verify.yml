@@ -1,0 +1,55 @@
+name: VSV Formal and Symbolic Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verification:
+    name: SymPy / SciPy Math Suite (pytest + BVP)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest sympy scipy numpy
+
+      - name: Run symbolic and numerical math test suite
+        run: python -m pytest verification/test_vsv_math.py -v
+
+      - name: Run M00/M07 nonlinear core BVP verification
+        run: python verification/solve_m07_core_bvp.py
+
+  lean4-formal:
+    name: Lean 4 Formal Proofs (lake build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build VSVFormal package
+        working-directory: formal
+        run: lake build
+
+      - name: Verify zero sorry in formal proofs
+        run: |
+          if grep -rn '\bsorry\b' formal/VSVFormal/; then
+            echo "ERROR: Found sorry in formal proofs!"
+            exit 1
+          fi
+          echo "OK: Zero sorry found in formal/VSVFormal/."
