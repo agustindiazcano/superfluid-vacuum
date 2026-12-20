@@ -61,4 +61,4 @@ Seguir directamente [`plans/NEXT_SESSION_PLAN.md`](plans/NEXT_SESSION_PLAN.md):
 1. **Bloque 1:** implementar Sistema Solar VSV Ruta B (Luna + EIH 1PN completo + Yoshida 4to orden + barrido de $g_{\mathrm{cut}}$ contra NASA JPL DE421 + notebook Colab GPU).
 2. **Bloque 2:** formalizar el teorema de no-go de `M08` en Lean 4, derivar `VSV fluid+cutoff` desde transicion superfluido-normal y correr la BVP no lineal de `M00`/`M07` (`EXEC_02`).
 3. **Bloque 3:** configurar GitHub Actions CI (`lake build` + `pytest`) y grafo de dependencias (`leanblueprint` / Mermaid).
-4. **Bloque 4:** test de cumulos de galaxias (CLASH/Tian 2020) para `M14` y filtros cosmologicos duros (`EXEC_04`) para `M12`.
+4. **Bloque 4:** test de cumulos de galaxias (CLASH/Tian 2020) para `M14`, filtros cosmologicos duros (`EXEC_04`) para `M12`, y bateria ampliada de datasets publicos en [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md) (Gaia DR3 wide binaries, SLACS/BELLS, Doble Pulsar, GWTC-3, LITTLE THINGS).

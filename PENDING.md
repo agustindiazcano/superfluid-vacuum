@@ -43,6 +43,13 @@ Leyenda:
   - [x] Corrido `experiments/solar_system/solar_system_benchmark_jax.py` contra NASA JPL DE421 (10 anos) -> falsado `M08` estatico (`9,304.80 km` vs GR 1PN `0.74 km`).
   - [x] Corrido `experiments/galactic_mass/cosmosweb_mass_benchmark.py` sobre 496,730 galaxias COSMOSWeb ($0.5 < z \le 5.0$, 50% holdout sin *leakage*): MAD `0.2089 dex` (5p OLS multibanda) y `0.2877 dex` (3p fisico + colores), guardado en `experiments/galactic_mass/results_summary.csv`.
   - [ ] Extender el estimador limpio de masa $z \le 5$ al catalogo local de JADES (`hlsp_jades_...fits`).
+- [ ] **Ejecutar bateria ampliada de tests con datasets reales publicos** -> ver [`plans/EXPERIMENTS_AND_MATH_ROADMAP.md`](plans/EXPERIMENTS_AND_MATH_ROADMAP.md):
+  - [ ] Cumulos de galaxias (CLASH / Tian et al. 2020 / HIFLUGCS) para `M14`.
+  - [ ] Binarias abiertas (*Wide Binaries*, Gaia DR3: Chae 2023 / Banik et al. 2024) para acotar $g_{\mathrm{cut}}$ y EFE.
+  - [ ] Lente gravitacional fuerte galactico (SLACS / BELLS) para acoplar `M10` + `M14`.
+  - [ ] Timing de pulsares binarios (Doble Pulsar PSR J0737-3039 y Hulse-Taylor PSR B1913+16).
+  - [ ] Ondas gravitacionales (GWTC-3 / GW170817: $|c_{\mathrm{GW}}-c|/c < 10^{-15}$ y memoria `M11`).
+  - [ ] Galaxias enanas ultra-difusas (LITTLE THINGS / McConnachie) para *out-of-sample* de `M14` en $g_{\mathrm{bar}} \sim 10^{-12}\,\mathrm{m/s^2}$.
 - [ ] **Verificar cotas de invariancia de Lorentz y principio de equivalencia debil:**
   - [ ] Dispersión de fotones de alta energia (Fermi-LAT GRB) en el sector transversal de `M00`/`M09`.
   - [ ] Universalidad de caida libre (MICROSCOPE $< 10^{-15}$) para la definicion $V_d = m/\rho_m$ en `M07`.
