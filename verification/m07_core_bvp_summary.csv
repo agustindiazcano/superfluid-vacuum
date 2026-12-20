@@ -1,0 +1,7 @@
+beta,f0_sq,floor_ok,x_star,plummer_Pi_c,core_plummer_rel_rmse,tail_k_eff,tail_type
+0.000,0.578473,True,1.00342,1.22688,0.11830,0.99989,Yukawa exp(-x)/x
+0.050,0.586174,True,0.79933,0.91225,0.06659,0.99991,Yukawa exp(-x)/x
+0.100,0.592452,True,0.65527,0.76332,0.03453,0.99993,Yukawa exp(-x)/x
+0.150,0.597700,True,0.59525,0.66797,0.02356,0.99994,Yukawa exp(-x)/x
+0.200,0.602169,True,0.57124,0.60753,0.02198,0.99996,Yukawa exp(-x)/x
+0.220,0.603779,True,0.56524,0.59016,0.02235,0.99996,Yukawa exp(-x)/x

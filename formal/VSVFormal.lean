@@ -1,4 +1,5 @@
 import VSVFormal.M01_ExclusionFloor
 import VSVFormal.M03_KeplerBound
 import VSVFormal.M07_PlummerPeak
+import VSVFormal.M08_NoGoStatic
 import VSVFormal.M13_GruneisenSign

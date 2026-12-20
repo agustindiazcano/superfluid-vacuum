@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=2.5cm}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{M14: Superfluid-Normal Phase Cutoff Closure for Galactic Rotation Curves, Solar System Bounds, and Galaxy Clusters in Volumetric Superfluid Vacuum (VSV)}
+\author{Agust\'in Diaz-Cano\thanks{Universidad Tecnol\'ogica Nacional (UTN). ORCID: \href{https://orcid.org/0009-0001-4336-490X}{0009-0001-4336-490X}} \and Lucas Benjam\'in Diaz-Cano\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0003-9321-9334}{0009-0003-9321-9334}}}
+\date{December 2026 (v0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formulate a two-scale constitutive closure (\texttt{VSV fluid+cutoff}) for the gravitational response of a saturated superfluid vacuum substrate in the presence of baryonic gravitational gradients $g_{\mathrm{bar}} = |\nabla \Phi_{\mathrm{bar}}|$. Modeling the transition between a coherent superfluid phonon phase ($g_{\mathrm{bar}} \ll g_{\mathrm{cut}}$) and a depaired normal phase ($g_{\mathrm{bar}} \gg g_{\mathrm{cut}}$) yields $g_{\mathrm{eff}}(g_{\mathrm{bar}}) = g_{\mathrm{bar}} + \Delta g_{\mathrm{sat}}(g_{\mathrm{bar}})\exp(-g_{\mathrm{bar}}/g_{\mathrm{cut}})$, where $\Delta g_{\mathrm{sat}}(g_{\mathrm{bar}}) = \frac{1}{2}(\sqrt{g_{\mathrm{bar}}^2 + 4 g_{\mathrm{bar}} g_{\mathrm{sat}}} - g_{\mathrm{bar}})$. We test this closure against three real datasets: (i) the full SPARC catalog (175 galaxies, 3,389 radial points), where the global two-parameter fit ($g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$) achieves $\mathrm{RMSE} = 22.81\,\mathrm{km/s}$ and $\mathrm{RAR} = 0.1955\,\mathrm{dex}$, improving over $\Lambda$CDM abundance matching ($\Delta\mathrm{BIC} = -543{,}920$) and MOND RAR ($\Delta\mathrm{BIC} = -191.5$); (ii) 11-body JAX symplectic integration against NASA JPL DE421 ephemerides (10 yr) and Cassini Saturn tracking, which fixes the observational window $10^{-8}\,\mathrm{m/s^2} \lesssim g_{\mathrm{cut}} \le 5.6 \times 10^{-7}\,\mathrm{m/s^2}$; and (iii) 20 massive CLASH galaxy clusters (Tian et al.\ 2020), where the SPARC-calibrated closure underpredicts cluster accelerations by a factor of $2.73$ ($\mathrm{RMS} = 0.436\,\mathrm{dex}$), matching the standard cluster missing-mass residual of MOND and indicating either a thermal normal-fluid shift on Mpc scales or an additional collisionless dark component.
+\end{abstract}
+
+\section{Scope and Claim Classification}
+In accordance with the VSV research protocol, the equations below are classified strictly as follows:
+\begin{itemize}
+\item \textbf{Constitutive closure:} the superfluid fraction $f_s(g_{\mathrm{bar}}) = \exp(-g_{\mathrm{bar}}/g_{\mathrm{cut}})$ and saturation response $\Delta g_{\mathrm{sat}}(g_{\mathrm{bar}})$ are effective phenomenological closures motivated by Landau depairing in a condensate, not a first-principles microphysical derivation from the full non-perturbative action of M00.
+\item \textbf{Empirical benchmarks:} all quantitative claims rest on out-of-sample or matched-complexity tests against SPARC, NASA JPL DE421, Cassini, and CLASH.
+\end{itemize}
+
+\section{Superfluid-Normal Phase Transition Derivation}
+\label{sec:derivation}
+
+Consider a saturated superfluid vacuum condensate coupled to the baryonic gravitational potential $\Phi_{\mathrm{bar}}$ with local field magnitude $g_{\mathrm{bar}} = |\nabla \Phi_{\mathrm{bar}}|$.
+
+\begin{definition}[Condensate Fraction under Critical Gradient]
+\label{def:condensate_fraction}
+Let $\Delta E_{\mathrm{cond}}$ denote the local condensation energy density of the superfluid phase and $\xi_c$ its macroscopic coherence length. When the gravitational work per unit volume across one coherence length, $W_g = \rho_s g_{\mathrm{bar}} \xi_c$, approaches $\Delta E_{\mathrm{cond}}$, the superfluid condensate depairs into the normal phase. Defining the critical gradient scale
+\begin{equation}
+\label{eq:g_cut_def}
+g_{\mathrm{cut}} \equiv \frac{\Delta E_{\mathrm{cond}}}{\rho_s \xi_c},
+\end{equation}
+we model the equilibrium superfluid fraction by the Boltzmann-type depairing factor
+\begin{equation}
+\label{eq:superfluid_fraction}
+f_s(g_{\mathrm{bar}}) = \exp\!\left(-\frac{g_{\mathrm{bar}}}{g_{\mathrm{cut}}}\right) \in (0, 1].
+\end{equation}
+\end{definition}
+
+In the coherent superfluid phase ($f_s \to 1$), collective phonon-mediated coupling satisfies the quadratic saturation balance
+\begin{equation}
+\label{eq:vsv_saturation_quad}
+g_{\mathrm{sf}}\,(g_{\mathrm{sf}} - g_{\mathrm{bar}}) = g_{\mathrm{bar}}\,g_{\mathrm{sat}},
+\end{equation}
+whose positive root defines the superfluid excess acceleration
+\begin{equation}
+\label{eq:delta_g_sat}
+\Delta g_{\mathrm{sat}}(g_{\mathrm{bar}}) \equiv g_{\mathrm{sf}} - g_{\mathrm{bar}} = \frac{1}{2}\left(\sqrt{g_{\mathrm{bar}}^2 + 4 g_{\mathrm{bar}} g_{\mathrm{sat}}} - g_{\mathrm{bar}}\right).
+\end{equation}
+In the normal phase ($f_s \to 0$), collective phonon enhancement vanishes and the gravitational response reduces to standard Newtonian plus 1PN acoustic-metric kinematics (M10 / Route B). Weighting the superfluid excess by the condensate fraction~\eqref{eq:superfluid_fraction} yields the unified two-scale closure:
+\begin{equation}
+\label{eq:vsv_fluid_cutoff}
+g_{\mathrm{eff}}(g_{\mathrm{bar}}) = g_{\mathrm{bar}} + \frac{1}{2}\left(\sqrt{g_{\mathrm{bar}}^2 + 4 g_{\mathrm{bar}} g_{\mathrm{sat}}} - g_{\mathrm{bar}}\right)\exp\!\left(-\frac{g_{\mathrm{bar}}}{g_{\mathrm{cut}}}\right).
+\end{equation}
+
+\begin{proposition}[Asymptotic Regimes of Eq.~\eqref{eq:vsv_fluid_cutoff}]
+\label{prop:asymptotics}
+For $0 < g_{\mathrm{sat}} \ll g_{\mathrm{cut}}$, Eq.~\eqref{eq:vsv_fluid_cutoff} exhibits three distinct physical regimes:
+\begin{enumerate}
+\item \textbf{Deep galactic regime ($g_{\mathrm{bar}} \ll g_{\mathrm{sat}} \ll g_{\mathrm{cut}}$):} $f_s \to 1$ and $g_{\mathrm{eff}} \to \sqrt{g_{\mathrm{bar}}\,g_{\mathrm{sat}}}$, reproducing flat rotation curves and the Baryonic Tully-Fisher Relation ($V_{\mathrm{flat}}^4 = G M_{\mathrm{bar}} g_{\mathrm{sat}}$).
+\item \textbf{High-surface-brightness galactic regime ($g_{\mathrm{sat}} \ll g_{\mathrm{bar}} \ll g_{\mathrm{cut}}$):} $f_s \approx 1$ and $\Delta g_{\mathrm{sat}} \approx g_{\mathrm{sat}}$, giving $g_{\mathrm{eff}} \approx g_{\mathrm{bar}} + g_{\mathrm{sat}}$.
+\item \textbf{Solar System / strong-field regime ($g_{\mathrm{bar}} \gg g_{\mathrm{cut}}$):} $\exp(-g_{\mathrm{bar}}/g_{\mathrm{cut}})$ exponentially suppresses $\Delta g_{\mathrm{sat}}$, restoring exact Newtonian plus 1PN EIH dynamics without power-law anomalous residuals at Saturn or Neptune.
+\end{enumerate}
+\end{proposition}
+
+\section{Empirical Benchmarks and Observational Bounds}
+\label{sec:benchmarks}
+
+\subsection{SPARC Galaxies (175 Galaxies, 3,389 Radial Points)}
+Evaluated in \texttt{M14/sparc\_benchmark.py} with fixed global parameters ($g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$, $g_{\mathrm{cut}} \in [10^{-8}, 10^{-6}]\,\mathrm{m/s^2}$, zero per-galaxy dark-matter parameters):
+\begin{itemize}
+\item \texttt{VSV fluid+cutoff} (2p global): $\chi^2/\mathrm{dof} = 20.61$, $\mathrm{RMSE} = 22.81\,\mathrm{km/s}$, $\mathrm{RAR} = 0.1955\,\mathrm{dex}$, $\mathrm{BIC} = 69{,}842.0$.
+\item MOND RAR (1p global, $a_0 = 1.213 \times 10^{-10}\,\mathrm{m/s^2}$): $\mathrm{RMSE} = 22.83\,\mathrm{km/s}$, $\mathrm{RAR} = 0.1960\,\mathrm{dex}$, $\mathrm{BIC} = 70{,}033.5$ ($\Delta\mathrm{BIC} = -191.5$ in favor of VSV).
+\item $\Lambda$CDM Abundance Matching (0p per galaxy, Moster 2013 + Dutton-Macci\`o 2014): $\mathrm{RMSE} = 57.14\,\mathrm{km/s}$, $\mathrm{BIC} = 613{,}762.0$ ($\Delta\mathrm{BIC} = -543{,}920$).
+\end{itemize}
+
+\subsection{Solar System Bound on $g_{\mathrm{cut}}$ (JAX Yoshida-4 vs.\ NASA JPL DE421)}
+Integrating 11 bodies (Sun, 8 planets, Moon, Pluto) for 10 years with a 4th-order symplectic Yoshida integrator and full 1PN Einstein-Infeld-Hoffmann (EIH) kinematics (\texttt{experiments/solar\_system/solar\_system\_benchmark\_jax.py}) yields a sharp upper bound from Neptune and Saturn ephemerides plus Cassini tracking ($|\Delta g_{\mathrm{Sat}}| < 10^{-14}\,\mathrm{m/s^2}$):
+\begin{itemize}
+\item $g_{\mathrm{cut}} \le 5.62 \times 10^{-7}\,\mathrm{m/s^2}$: passes DE421 (Neptune shift $\le 0.048\,\mathrm{km}$, Saturn shift $0.000\,\mathrm{km}$) and Cassini ($\Delta g_{\mathrm{Sat}} \le 2.1 \times 10^{-61}\,\mathrm{m/s^2}$).
+\item $g_{\mathrm{cut}} \ge 1.78 \times 10^{-6}\,\mathrm{m/s^2}$: falsified by DE421 Neptune shift ($\ge 145.4\,\mathrm{km}$ over 10 yr).
+\end{itemize}
+Combined with SPARC inner disks ($g_{\mathrm{bar}} \lesssim 10^{-9}\,\mathrm{m/s^2}$), the admissible observational window is
+\begin{equation}
+\label{eq:g_cut_window}
+10^{-8}\,\mathrm{m/s^2} \lesssim g_{\mathrm{cut}} \le 5.6 \times 10^{-7}\,\mathrm{m/s^2}.
+\end{equation}
+
+\subsection{CLASH Galaxy Clusters (Tian et al.\ 2020)}
+Testing \texttt{VSV fluid+cutoff} with $g_{\mathrm{sat}} = 1.173 \times 10^{-10}\,\mathrm{m/s^2}$ fixed from SPARC on 20 massive CLASH clusters (\texttt{M14/cluster\_benchmark\_clash.py}) yields a mean residual ratio $\langle g_{\mathrm{obs}}/g_{\mathrm{pred}} \rangle = 2.73$ and $\mathrm{RMS} = 0.436\,\mathrm{dex}$ ($\chi^2/N = 22.96$), identical to MOND RAR ($2.73$, $0.436\,\mathrm{dex}$). Matching CLASH requires either an elevated cluster-scale $g_{\mathrm{sat,cl}} \approx 1.73 \times 10^{-9}\,\mathrm{m/s^2}$ ($\mathrm{RMS} = 0.096\,\mathrm{dex}$, $\chi^2/N = 0.79$) or an additional collisionless dark/normal-phase component on Mpc scales.
+
+\section{Open Limits}
+Two open problems remain before M14 can be considered a complete microphysical theory: (i) deriving the depairing law~\eqref{eq:superfluid_fraction} and the scale $g_{\mathrm{sat}}$ directly from the unified action M00, and (ii) resolving the factor-of-$2.7$ residual deficit in massive galaxy clusters without introducing ad hoc per-cluster tuning.
+
+\end{document}

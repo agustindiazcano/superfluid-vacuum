@@ -92,6 +92,36 @@ def test_m08_binet_precession_and_sound_speed_ratio():
     assert sol_gamma == [sp.Rational(1, 6)]
 
 
+def test_m08_no_go_static_vs_gr_1pn():
+    """M08 No-Go: static 1/r^3 calibrated to 43''/century shifts circular n^2 by +6*mu/(a*c^2),
+    opposite to GR 1PN's -3*mu/(a*c^2), tripling the mean-motion error vs Newton."""
+    mu, a, c = sp.symbols("mu a c", positive=True)
+    eps = 6 * mu / c**2
+    shift_static = eps / a
+    # GR 1PN harmonic circular acceleration: -(4*mu/a - v^2)/(c^2) with v^2 = mu/a
+    shift_gr = -(4 * mu / a - mu / a) / c**2
+    assert sp.simplify(shift_static - 6 * mu / (a * c**2)) == 0
+    assert sp.simplify(shift_gr + 3 * mu / (a * c**2)) == 0
+    # Mismatch |static - GR| = 3 * |Newton - GR|
+    assert sp.simplify((shift_static - shift_gr) / (0 - shift_gr)) == 3
+
+
+def test_m14_fluid_cutoff_asymptotics():
+    """M14: VSV fluid+cutoff recovers sqrt(g_bar*g_sat) in deep galactic regime and
+    passes Cassini bound (<1e-14 m/s^2) at Saturn for g_cut <= 5.6e-7 m/s^2."""
+    g_sat = 1.173e-10
+    g_cut = 1.0e-7
+    # Deep galactic limit: g_bar << g_sat << g_cut
+    g_deep = 1.0e-12
+    dg_deep = 0.5 * (np.sqrt(g_deep**2 + 4.0 * g_deep * g_sat) - g_deep) * np.exp(-g_deep / g_cut)
+    g_eff_deep = g_deep + dg_deep
+    assert np.isclose(g_eff_deep, np.sqrt(g_deep * g_sat), rtol=0.06)
+    # Saturn (9.5 AU): g_bar = 6.57e-5 m/s^2 >> g_cut
+    g_saturn = 6.57e-5
+    dg_saturn = 0.5 * (np.sqrt(g_saturn**2 + 4.0 * g_saturn * g_sat) - g_saturn) * np.exp(-min(g_saturn / g_cut, 700.0))
+    assert dg_saturn < 1.0e-14
+
+
 def test_m13_gruneisen_parameter_sign_window_and_dimensions():
     """M13 Thm 2.1 & Cor 2.1: verify Gamma_0 formula, bound 0 <= beta < 3/13, and Madelung w_Q dimensions."""
     rho, rsat, lam, mu, Pi_hat = sp.symbols("rho rsat lam mu Pi_hat", positive=True)
